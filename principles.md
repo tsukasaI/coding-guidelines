@@ -1,7 +1,12 @@
 ---
 paths:
   - "**/*.ts"
+  - "**/*.mts"
+  - "**/*.cts"
   - "**/*.tsx"
+  - "**/tsconfig*.json"
+  - "**/go.mod"
+  - "**/Cargo.toml"
   - "**/*.js"
   - "**/*.jsx"
   - "**/*.mjs"
