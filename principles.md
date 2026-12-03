@@ -1,3 +1,30 @@
+---
+paths:
+  - "**/*.ts"
+  - "**/*.mts"
+  - "**/*.cts"
+  - "**/*.tsx"
+  - "**/tsconfig*.json"
+  - "**/go.mod"
+  - "**/Cargo.toml"
+  - "**/*.js"
+  - "**/*.jsx"
+  - "**/*.mjs"
+  - "**/*.cjs"
+  - "**/*.go"
+  - "**/*.rs"
+  - "**/*.py"
+  - "**/*.rb"
+  - "**/*.lua"
+  - "**/*.nix"
+  - "**/*.sh"
+  - "**/*.bash"
+  - "**/*.zsh"
+  - "**/*.sql"
+  - "**/*.vue"
+  - "**/*.svelte"
+---
+
 # Principles
 
 Language-agnostic rules that every guide in this repository specializes.
