@@ -8,7 +8,9 @@
 //
 // `configs/v2` is eslint-plugin-solid's Solid 2 preset (sets
 // `settings.solid.version: 2` and enables the 2.0 rules); `configs/v2-strict`
-// is its stricter variant.
+// is its stricter variant. `v2-strict` additionally errors on module-scope
+// reactive primitives (`no-module-scope-reactive-primitive`), which
+// frontend/solid.md allows for client-only state, hence `v2`.
 //
 // npm install -D eslint eslint-plugin-solid typescript-eslint typescript@6
 
@@ -18,10 +20,7 @@ import tseslint from "typescript-eslint";
 export default [
   {
     files: ["**/*.{ts,tsx}"],
-    languageOptions: {
-      parser: tseslint.parser,
-      parserOptions: { ecmaFeatures: { jsx: true } },
-    },
     ...solid,
+    languageOptions: { ...solid.languageOptions, parser: tseslint.parser },
   },
 ];

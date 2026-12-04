@@ -55,9 +55,9 @@ Ref: You Might Not Need an Effect
   the framework's caching and Suspense/streaming, and duplicates state the
   data layer already owns. Use the framework's data-loading primitive
   (server loading, a query library, `load`, an async `createMemo` under
-  `<Loading>` — see the
-  framework guide). Sole exception: the single centralized custom hook that
-  `frontend/react.md` allows in a tiny app with no other server-state needs.
+  `<Loading>` — see the framework guide). Sole exception: the single
+  centralized custom hook that `frontend/react.md` allows in a tiny app with
+  no other server-state needs.
 
 Ref: You Might Not Need an Effect, "Fetching data"
 (https://react.dev/learn/you-might-not-need-an-effect); SvelteKit loading

@@ -2,8 +2,9 @@
 
 Specializes `principles.md`, `languages/typescript.md`, and
 `frontend/common.md` for Solid.
-Baseline: solid-js 2.0+ (DOM APIs from `@solidjs/web`; set
-`jsxImportSource: "@solidjs/web"`), TypeScript strict. This guide covers 2.0
+Baseline: solid-js 2.0+ (DOM APIs from `@solidjs/web`; set `"jsx":
+"preserve"` and `"jsxImportSource": "@solidjs/web"` in tsconfig), built with
+`@solidjs/vite-plugin` 3.x, TypeScript strict. This guide covers 2.0
 only: 1.x APIs are removed, not deprecated (see anti-pattern 6).
 
 The one mental model that prevents most bugs: **components run once**. There
@@ -145,9 +146,10 @@ Solid 2.0 cheatsheet (https://cdn.jsdelivr.net/npm/solid-js@2.0.4/CHEATSHEET.md)
   state scoped to a subtree with multiple instances (each provider is its own
   scope; a module-level signal would be accidentally shared).
 - The context object is the provider: `<ThemeCtx value={theme}>`, not
-  `<ThemeCtx.Provider>`. `useContext` throws `ContextNotFoundError` when no
-  provider is mounted, and `undefined` is not a valid context value (use
-  `null` for an optional one).
+  `<ThemeCtx.Provider>`. `useContext` throws `ContextNotFoundError` when the
+  context has no default and no provider is mounted
+  (`createContext<T>(defaultValue)` still returns the default), and
+  `undefined` is not a valid context value (use `null` for an optional one).
 - Server data stays in async memos (`frontend/common.md`).
 
 Ref: Solid 2.0 migration guide, context
@@ -203,7 +205,14 @@ createRoot (https://docs.solidjs.com/reference/reactive-utilities/create-root).
    `use:` directives. All are removed in 2.0 (replacements: async memo,
    `merge` / `omit`, draft setters, microtask batching + `flush()`,
    `Loading` / `Errored`, `For keyed={false}`, `<Ctx value>`, `onSettled`,
-   `class` with object/array values, `ref` directive factories).
+   `class` with object/array values, `ref` directive factories). Also
+   removed or moved: imports from `solid-js/web` (now `@solidjs/web`) and
+   `solid-js/store` (now `solid-js`); `produce` (draft setters are the
+   default); `unwrap` (`snapshot`); `on`, `createComputed`, `createMutable`;
+   `startTransition` / `useTransition`; `SuspenseList` (`Reveal`);
+   `createSelector` (`createProjection`); `onError` / `catchError`
+   (`Errored`, or the effect `error` option). Not exhaustive: see
+   MIGRATION.md; `solid/removed-api` in `configs/v2` flags the rest.
 7. **Writes in owned scopes**: setting a signal or store from a memo, an
    effect's `compute`, or a component body. It throws in dev
    (`REACTIVE_WRITE_IN_OWNED_SCOPE`); move the write to a handler or the

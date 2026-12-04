@@ -10,9 +10,9 @@
 # public API like any other caller (languages/rust.md "Testing"), so in
 # helpers use `?`/`.get()` or #[expect(lint, reason = "...")]. rust-clippy
 # PR #16786 ("Detect integration tests in `is_in_test`") merged 2026-09-07
-# (Rust 1.100); #13981 is still open and on 0.1.100 helpers in `tests/` of
-# workspace members are still linted (patterns/tooling.md "Tool status");
-# re-check on toolchain bumps.
+# (Rust 1.100); #13981 is still open and coverage of `tests/` helpers,
+# examples/ and benches/ is unconfirmed on current stable
+# (patterns/tooling.md "Tool status"); re-check before relaxing the deny.
 
 allow-unwrap-in-tests = true
 allow-expect-in-tests = true
