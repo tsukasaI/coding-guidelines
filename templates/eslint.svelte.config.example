@@ -10,7 +10,8 @@
 // Shape follows the eslint-plugin-svelte user guide, "TypeScript project":
 // https://sveltejs.github.io/eslint-plugin-svelte/user-guide/
 // (the guide's `@eslint/js` and `globals` entries are left out: this file
-// only closes the Svelte lint gap, and oxlint owns the rest).
+// closes the Svelte lint gap and supplies the two type-aware rules tsgolint
+// cannot run on TS 6.x; oxlint owns the rest).
 //
 // npm install -D eslint eslint-plugin-svelte typescript-eslint svelte typescript@6
 
@@ -34,13 +35,15 @@ export default defineConfig(
     },
   },
   // Type-aware rules, enabled one by one instead of `recommendedTypeChecked`
-  // (oxlint owns the rest). They need type information, hence projectService
-  // for plain `.ts` files too (`.svelte` files get it from the block above).
+  // (other type-aware rules are not run on TS 6.x). They need type
+  // information, hence projectService for plain `.ts` files too.
+  // Other `.ts` files outside the tsconfig must be added to its `include` or
+  // to `ignores`.
   {
-    files: ["**/*.ts", "**/*.svelte"],
+    files: ["**/*.ts", "**/*.mts", "**/*.cts", "**/*.svelte", "**/*.svelte.js"],
     languageOptions: {
       parserOptions: {
-        projectService: true,
+        projectService: { allowDefaultProject: ["*.config.ts"] },
         extraFileExtensions: [".svelte"],
       },
     },
