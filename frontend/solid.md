@@ -2,8 +2,9 @@
 
 Specializes `principles.md`, `languages/typescript.md`, and
 `frontend/common.md` for Solid.
-Baseline: solid-js 1.9+ (2.0 is a release candidate; this guide targets 1.9),
-TypeScript strict.
+Baseline: solid-js 2.0+ (DOM APIs from `@solidjs/web`; set
+`jsxImportSource: "@solidjs/web"`), TypeScript strict. This guide covers 2.0
+only: 1.x APIs are removed, not deprecated (see anti-pattern 6).
 
 The one mental model that prevents most bugs: **components run once**. There
 is no re-render. Reactivity lives in signals and the tracking scopes that read
@@ -26,39 +27,51 @@ TypeScript 6.x (`patterns/tooling.md` "TypeScript version vs. TS-API tools").
   (`const p = { ...props }`): both read the reactive getters once, severing
   reactivity. Access `props.x` inside the tracking scope that needs it.
   JSX spread (`<input {...rest} />`) is fine — the compiler keeps it reactive.
-- Defaults and splitting MUST go through `mergeProps` / `splitProps`, which
-  preserve getter reactivity.
+- Defaults and splitting MUST go through `merge` / `omit`, which preserve
+  getter reactivity. They replace 1.x `mergeProps` / `splitProps`. Unlike
+  `mergeProps`, an explicit `undefined` in `merge` overrides the earlier value
+  instead of being skipped.
 
 ```tsx
 // Bad: destructuring reads once at setup; UI never updates
 function Price({ amount, currency }: PriceProps) { ... }
 
-// Good: keep the props object; defaults via mergeProps
+// Good: keep the props object; defaults via merge
 function Price(raw: PriceProps) {
-  const props = mergeProps({ currency: "USD" }, raw);
+  const props = merge({ currency: "USD" }, raw);
   return <span>{format(props.amount, props.currency)}</span>;
 }
 ```
 
 - Use `<For>` instead of `array.map` in JSX: it updates the list
-  fine-grained, where `.map` loses that granularity. Prefer `<Show>` / `<Switch>` over ternaries for conditional
+  fine-grained, where `.map` loses that granularity. By default the callback
+  receives the item as a value and the index as an accessor;
+  `<For keyed={false}>` (item as accessor, stable index) replaces the removed
+  `<Index>`. Prefer `<Show>` / `<Switch>` over ternaries for conditional
   rendering; the docs present `<Show>` as similar to the ternary, so this is
   a readability convention (fallbacks, narrowing), not a performance rule.
   NEVER early-return from a component body based on a signal; the condition
   would be read once, untracked.
 
-Ref: Props (https://docs.solidjs.com/concepts/components/props);
-Conditional rendering
-(https://docs.solidjs.com/concepts/control-flow/conditional-rendering).
+Ref: Solid 2.0 migration guide
+(https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md);
+Props (https://docs.solidjs.com/concepts/components/props); Conditional
+rendering (https://docs.solidjs.com/concepts/control-flow/conditional-rendering).
 
 ## State management
 
 - `createSignal` for atomic values; `createStore` for nested/keyed state with
-  fine-grained updates (`setState("todos", i, "done", true)`).
-- Store mutation through path setters is idiomatic, not a violation of the
-  TS guide's immutability rule: the store proxy IS the reactive store, and
-  path setters are how fine-grained updates propagate. Plain domain objects
-  outside signals/stores stay immutable.
+  fine-grained updates.
+- Writes are batched to the next microtask: a read right after a write still
+  sees the old value. `batch` is gone; call `flush()` only where code must
+  observe the write synchronously (tests, DOM measurement).
+- Store setters are draft-first: `setStore(s => { s.todos[i].done = true; })`.
+  The 1.x path form (`setStore("todos", i, "done", true)`) is removed. NEVER
+  mutate the store read proxy outside a setter (dev diagnostic
+  `STORE_WRITE_OUTSIDE_SETTER`).
+- Draft mutation inside a store setter is idiomatic, not a violation of the
+  TS guide's immutability rule: the setter draft IS how fine-grained updates
+  propagate. Plain domain objects outside signals/stores stay immutable.
 - Derive, don't sync (`frontend/common.md`) — and in Solid, "derive" means
   *a function*:
 
@@ -69,7 +82,7 @@ const [items, setItems] = createSignal<Item[]>([]);
 const total = items().reduce((s, i) => s + i.price, 0);
 
 // Bad: effect writing a signal to derive state
-createEffect(() => setTotal(items().reduce((s, i) => s + i.price, 0)));
+createEffect(() => items().reduce((s, i) => s + i.price, 0), (sum) => setTotal(sum));
 
 // Good: plain derived function — cheap computation
 const total = () => items().reduce((s, i) => s + i.price, 0);
@@ -80,71 +93,93 @@ const total = createMemo(() => items().reduce((s, i) => s + i.price, 0));
 
 - Plain derived functions re-run per read; `createMemo` caches and recomputes
   once per dependency change. Default to the plain function; memoize when the
-  computation is expensive or read from multiple tracking scopes.
-- `createEffect` is for side effects on external systems (DOM measurement,
-  imperative libs, logging); derive with memos, not effect-set signals.
+  computation is expensive or read from multiple tracking scopes. The second
+  argument of `createMemo` is an options object, not an initial value.
+- `createEffect(compute, effect)` is split: `compute` tracks dependencies,
+  `effect` performs the side effect and returns its cleanup. Use it for side
+  effects on external systems (DOM measurement, imperative libs, logging);
+  derive with memos, not effect-set signals. Component setup/teardown that
+  was `onMount` is `onSettled` (it can return a cleanup).
+- NEVER write a signal or store inside a memo, an effect's `compute`, or a
+  component body: dev builds throw `REACTIVE_WRITE_IN_OWNED_SCOPE`. Write from
+  event handlers, actions, or an effect's `effect` function.
 - Colocate signals in the component or primitive that owns them; lift to a
-  shared custom primitive or module-level signal only when actually shared.
+  shared custom primitive only when actually shared.
 
-Ref: Memos (https://docs.solidjs.com/concepts/derived-values/memos);
-Effects (https://docs.solidjs.com/concepts/effects); Stores
-(https://docs.solidjs.com/concepts/stores).
+Ref: Solid 2.0 migration guide
+(https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md);
+Solid 2.0 dev diagnostics
+(https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/08-dev-diagnostics.md);
+Solid 2.0 cheatsheet (https://cdn.jsdelivr.net/npm/solid-js@2.0.4/CHEATSHEET.md).
 
 ## Data fetching
 
-- Async data goes through `createResource` (or the framework's loader —
-  SolidStart route `preload`/`query`): it ties the request to a source signal,
-  re-fetches when it changes, and integrates with `<Suspense>` and
-  `<ErrorBoundary>`.
-- NEVER fetch inside `createEffect` (`frontend/common.md`); the docs position
-  `createResource` as the alternative. The fetcher calls the typed API port.
+- Async data is an async `createMemo` (a computation that returns a promise)
+  read under `<Loading fallback={...}>`: it ties the request to the signals it
+  reads and re-fetches when they change. `createResource` is removed.
+- `isPending(() => order())` reports an in-flight update while stale data is
+  still shown (initial readiness is `<Loading>`'s job); `refresh(order)`
+  refetches.
+- NEVER fetch inside `createEffect` (`frontend/common.md`); the async memo is
+  the alternative. The memo calls the typed API port.
 
 ```tsx
-const [order] = createResource(orderId, (id) => api.fetchOrder(id));
-// <Suspense fallback={<Spinner/>}> {order()?.total} </Suspense>
+const order = createMemo(() => api.fetchOrder(orderId()));
+// <Loading fallback={<Spinner />}> {order().total} </Loading>
 ```
 
-Ref: createResource
-(https://docs.solidjs.com/reference/basic-reactivity/create-resource).
+Ref: Solid 2.0 migration guide, async data
+(https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md);
+Solid 2.0 cheatsheet (https://cdn.jsdelivr.net/npm/solid-js@2.0.4/CHEATSHEET.md).
 
 ## Context and global state
 
-- Module-level signals/stores are Solid's simplest global state: a
-  `createStore` exported from a plain TS module is fine for genuinely global
-  client state — fine-grained subscriptions mean no over-render tax. Such
-  state is UI state, not a dependency: services and ports are still injected
-  (next bullet), which keeps principles.md's global-state ban intact.
+- Module-level signals/stores are shared by every request under SSR: keep
+  them for client-only UI state. State that must be per-request (or per
+  subtree) lives in a context provider (the cheatsheet places state in
+  providers, not module scope, for SSR). Such state is UI state, not a
+  dependency: services and ports are still injected (next bullet), which keeps
+  principles.md's global-state ban intact.
 - Use context (`createContext`/`useContext`) for injection — services, API
   ports, theme, current user — provided at the composition root; and for
   state scoped to a subtree with multiple instances (each provider is its own
   scope; a module-level signal would be accidentally shared).
-- Server data stays in resources/route loaders (`frontend/common.md`).
+- The context object is the provider: `<ThemeCtx value={theme}>`, not
+  `<ThemeCtx.Provider>`. `useContext` throws `ContextNotFoundError` when no
+  provider is mounted, and `undefined` is not a valid context value (use
+  `null` for an optional one).
+- Server data stays in async memos (`frontend/common.md`).
 
-Ref: Context (https://docs.solidjs.com/concepts/context); Stores
-(https://docs.solidjs.com/concepts/stores). Using context as the
-composition-root conduit is a house rule.
+Ref: Solid 2.0 migration guide, context
+(https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md);
+Solid 2.0 cheatsheet (https://cdn.jsdelivr.net/npm/solid-js@2.0.4/CHEATSHEET.md).
+Using context as the composition-root conduit is a house rule.
 
 ## Error handling
 
-- Expected failures are values: resources expose `error`; render failure
-  branches with `<Show>`/`<Switch>` as ordinary UI states.
-- Wrap routable regions in `<ErrorBoundary fallback={...}>` so a thrown bug
-  degrades a panel, not the app. Handler errors are handled in the handler.
+- Expected failures are values: model them in the typed API port's result and
+  render failure branches with `<Show>`/`<Switch>` as ordinary UI states.
+- Wrap routable regions in `<Errored fallback={err => <p>{err().message}</p>}>`
+  (the fallback receives the error as an accessor) so a thrown bug degrades a
+  panel, not the app. Boundaries recover automatically; there is no
+  `resetErrorBoundaries`. Handler errors are handled in the handler.
 
-Ref: ErrorBoundary
-(https://docs.solidjs.com/reference/components/error-boundary);
-createResource (https://docs.solidjs.com/reference/basic-reactivity/create-resource).
+Ref: Solid 2.0 migration guide, `Errored`
+(https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md).
 Treating expected failures as values is a house rule.
 
 ## Testing
 
 - Domain logic: plain TS unit tests, no Solid involved.
-- Custom primitives: test inside `createRoot` so ownership/disposal work.
+- Custom primitives: test inside `createRoot` so ownership/disposal work, and
+  call `flush()` after writes before asserting (writes apply on the next
+  microtask).
 - Components: render and assert on accessible output; fake at the
   port/network seam per `frontend/common.md`.
 
-Ref: Solid Testing (https://docs.solidjs.com/guides/testing); createRoot
-(https://docs.solidjs.com/reference/reactive-utilities/create-root).
+Ref: Solid 2.0 migration guide, batching
+(https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md);
+createRoot (https://docs.solidjs.com/reference/reactive-utilities/create-root).
 
 ## Anti-patterns AI agents produce in Solid
 
@@ -157,8 +192,19 @@ Ref: Solid Testing (https://docs.solidjs.com/guides/testing); createRoot
    updates. Ternaries instead of `<Show>` are a readability matter, not a
    performance one.
 4. **Fetching in effects**: `createEffect` + loading/error signals instead of
-   `createResource`; races, no Suspense integration.
+   an async memo under `<Loading>`; races, no `<Loading>` integration.
 5. **Signal-call amnesia**: passing `items` where `items()` is needed (or
    calling it once and storing the result), then "reactivity doesn't work".
    A signal is a getter; read it where you need tracking, pass the getter
    where the callee needs to track.
+6. **1.x APIs from training data**: `createResource`, `mergeProps` /
+   `splitProps`, path-style store setters, `batch`, `Suspense` /
+   `ErrorBoundary`, `Index`, `Context.Provider`, `onMount`, `classList` and
+   `use:` directives. All are removed in 2.0 (replacements: async memo,
+   `merge` / `omit`, draft setters, microtask batching + `flush()`,
+   `Loading` / `Errored`, `For keyed={false}`, `<Ctx value>`, `onSettled`,
+   `class` with object/array values, `ref` directive factories).
+7. **Writes in owned scopes**: setting a signal or store from a memo, an
+   effect's `compute`, or a component body. It throws in dev
+   (`REACTIVE_WRITE_IN_OWNED_SCOPE`); move the write to a handler or the
+   effect function.

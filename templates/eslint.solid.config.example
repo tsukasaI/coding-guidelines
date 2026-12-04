@@ -6,9 +6,13 @@
 // stay on TypeScript 6.x (patterns/tooling.md "TypeScript version vs.
 // TS-API tools"); pin `typescript` to ^6 below.
 //
+// `configs/v2` is eslint-plugin-solid's Solid 2 preset (sets
+// `settings.solid.version: 2` and enables the 2.0 rules); `configs/v2-strict`
+// is its stricter variant.
+//
 // npm install -D eslint eslint-plugin-solid typescript-eslint typescript@6
 
-import solid from "eslint-plugin-solid/configs/typescript";
+import solid from "eslint-plugin-solid/configs/v2";
 import tseslint from "typescript-eslint";
 
 export default [
