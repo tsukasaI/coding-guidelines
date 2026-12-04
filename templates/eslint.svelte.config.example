@@ -33,4 +33,20 @@ export default defineConfig(
       },
     },
   },
+  // Type-aware rules, enabled one by one instead of `recommendedTypeChecked`
+  // (oxlint owns the rest). They need type information, hence projectService
+  // for plain `.ts` files too (`.svelte` files get it from the block above).
+  {
+    files: ["**/*.ts", "**/*.svelte"],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        extraFileExtensions: [".svelte"],
+      },
+    },
+    rules: {
+      "@typescript-eslint/no-floating-promises": "error",
+      "@typescript-eslint/switch-exhaustiveness-check": "error",
+    },
+  },
 );
