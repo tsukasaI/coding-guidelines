@@ -136,6 +136,43 @@ Ref: Async reactivity (https://docs.solidjs.com/concepts/async-reactivity);
 `<Loading>` (https://docs.solidjs.com/reference/solid-js/components-jsx/loading);
 Solid 2.0 cheatsheet (https://cdn.jsdelivr.net/npm/solid-js@2.0.4/CHEATSHEET.md).
 
+## Server rendering and server functions
+
+- SSR and server functions come from `@solidjs/vite-plugin` 3 start mode
+  (`solid({ start: true, ssr: true, serverFunctions: true })`). Released
+  SolidStart 2.x runs on Solid 1 only; start mode is not SolidStart, so a
+  SolidStart app migrates into a new start-mode app rather than upgrading.
+  The plugin marks `serverFunctions` experimental.
+- A server function is a function whose first statement is `"use server"`
+  (or every export of a module that starts with it). Pass data as
+  arguments; capturing a variable from an enclosing function is a compile
+  error.
+- Every server function is a public HTTP endpoint. Type its input as
+  `unknown`, validate it with a schema inside the body, and authorize from
+  `getRequestEvent()?.locals` (set by middleware), NEVER from an argument
+  such as `userId`. Checks go inside the `"use server"` body: HTTP dispatch
+  skips a wrapper around a function-level declaration (module-level
+  `"use server"` registers the wrapper's result instead).
+- Keep the default same-origin check on. It is not authorization. Reads
+  declared with `GET()` skip it, so declare `GET()` only for safe,
+  idempotent reads.
+- Keep DB clients and secrets in server-only modules: a value reference
+  outside a `"use server"` body keeps the import in the client bundle.
+  Server env comes from `virtual:solid-env/server`, never a `VITE_`
+  variable.
+- Read server data the same way as any async data: an async memo over the
+  server function under `<Loading>`. A `Date`, `Map`, `Set` or typed array
+  in the arguments throws until the client entry calls
+  `enableRichArguments()`; prefer plain JSON arguments.
+- Module-level state is shared across requests (next section).
+
+Ref: From SolidStart
+(https://docs.solidjs.com/migration/from-solid-start); Server functions
+(https://docs.solidjs.com/building-apps/server-functions); Arguments and
+security
+(https://docs.solidjs.com/building-apps/server-functions/arguments-and-security);
+Start mode (https://docs.solidjs.com/reference/vite-plugin-solid/start).
+
 ## Context and global state
 
 - Module-level signals/stores are shared by every request under SSR: keep
