@@ -8,9 +8,10 @@
 
 [lints.rust]
 unsafe_code = "forbid"
-# No missing_docs and no clippy::missing_errors_doc: they force a doc comment
-# on every public item, and docs that restate the signature are worse than none
-# (languages/rust.md "Documentation").
+# No missing_docs (it forces a doc comment on every public item; the same
+# goes for clippy::missing_errors_doc on every public Result fn): docs that
+# restate the signature are worse than none (languages/rust.md
+# "Documentation").
 
 [lints.clippy]
 correctness = { level = "deny", priority = -1 }
@@ -54,7 +55,7 @@ clone_on_ref_ptr = "warn"
 redundant_clone = "warn"
 
 # Google Rust Style Guide rules (see languages/rust.md "API design",
-# "Implementation", "Documentation").
+# "Implementation").
 # missing_panics_doc: pedantic, public fns that can panic need `# Panics`.
 missing_panics_doc = "warn"
 # fn_params_excessive_bools: pedantic, use an enum instead of bool flags.

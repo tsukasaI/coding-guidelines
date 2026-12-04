@@ -333,9 +333,10 @@ other Rust features (https://google.github.io/styleguide/rustguide.html).
   `# Panics` for a public fn that can panic on bad input, `# Safety` for every
   `unsafe` one, and `# Errors` only when the error type doesn't already say
   when each variant is returned. (enforced: `clippy::missing_panics_doc`,
-  `clippy::missing_safety_doc`.) No lint enforces `# Errors`: the clippy lint
-  for it would demand a doc comment on every public fn that returns a
-  `Result`.
+  `clippy::missing_safety_doc`.) Those two lints fire on every exported fn
+  that may panic or is `unsafe`, documented or not, so such a fn always gets
+  a doc comment. No lint enforces `# Errors`: the clippy lint for it would
+  demand a doc comment on every public fn that returns a `Result`.
 - Where a doc comment shows how to use a non-trivial API, make the example
   runnable (doctests are tests).
 - NEVER write docs that restate the item name ("Returns the id." on `id()`)

@@ -39,10 +39,7 @@ linters:
 
   settings:
     staticcheck:
-      # v2 does NOT default to "all" — must be explicit. -ST1000: no
-      # required package comment (a doc comment goes on public API only when
-      # the signature doesn't say enough).
-      checks: ["all", "-ST1000"]
+      checks: ["all"]   # v2 does NOT default to "all" — must be explicit
 
     govet:
       enable:
@@ -91,7 +88,7 @@ linters:
 
     revive:
       rules:
-        # revive's default rules (less package-comments), listed explicitly because setting
+        # revive's 23 default rules, listed explicitly because setting
         # `settings.revive.rules` at all replaces the defaults rather than
         # adding to them.
         - name: blank-imports
@@ -106,6 +103,7 @@ linters:
         - name: exported              # enforced: go.md "NEVER stutter"
         - name: increment-decrement
         - name: indent-error-flow
+        - name: package-comments
         - name: range
         - name: receiver-naming
         - name: redefines-builtin-id
@@ -116,7 +114,6 @@ linters:
         - name: unused-parameter
         - name: var-declaration
         - name: var-naming
-        # package-comments is omitted from the defaults: no required package comment.
         # Additions beyond the defaults:
         - name: unhandled-error
 

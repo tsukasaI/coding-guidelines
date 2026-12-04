@@ -74,7 +74,8 @@ carve-out `typescript-eslint` would need (see "TypeScript version vs.
 TS-API tools" below). Use `strict-type-checked` + `stylistic-type-checked`
 as the reference severity bar for "maximal strictness". The oxlint
 ESLint-plugin compatibility layer is unproven: treat it as not
-load-bearing. Biome has its own type-aware inference and framework
+load-bearing, except for `eslint-plugin-solid` (verified, see the "oxlint
+Solid plugin" row in "Tool status"; pin oxlint). Biome has its own type-aware inference and framework
 lint domains (see "Tool status"), so it is the fallback if oxlint's
 plugin layer proves unstable for a project — not a co-equal default.
 Maturity, coverage numbers, and dates are in "Tool status"; re-check them on

@@ -6,7 +6,7 @@
 // This file is JSONC (comments allowed) despite the `.json` name — do NOT
 // validate it with `jq` (strict JSON only); use `oxlint` itself.
 //
-// npm install -D oxlint eslint-plugin-solid
+// npm install -D oxlint oxlint-tsgolint eslint-plugin-solid typescript@7
 //
 // oxlint's JS-plugin layer is alpha (patterns/tooling.md "Tool status"): pin
 // oxlint and re-run lint after upgrading it.
@@ -24,8 +24,8 @@
   // Without this block the rules run in Solid 1.x mode.
   "settings": { "solid": { "version": 2 } },
   "rules": {
-    // The `v2` preset turns the core rule off in favour of
-    // `solid/no-unassigned-vars`; oxlint's native one would double-report.
+    // The core rule can't see Solid's `ref={el}` assignment and would
+    // false-positive; `solid/no-unassigned-vars` replaces it (as in `v2`).
     "no-unassigned-vars": "off",
 
     "solid/jsx-no-duplicate-props": "error",
