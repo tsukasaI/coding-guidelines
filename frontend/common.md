@@ -42,8 +42,8 @@ Ref: house rule (no external source).
 
 Ref: You Might Not Need an Effect
 (https://react.dev/learn/you-might-not-need-an-effect); Svelte `$derived`
-(https://svelte.dev/docs/svelte/$derived); Solid memos
-(https://docs.solidjs.com/concepts/derived-values/memos).
+(https://svelte.dev/docs/svelte/$derived); Solid derived values
+(https://docs.solidjs.com/concepts/reactivity).
 
 ## Data fetching
 
@@ -61,9 +61,9 @@ Ref: You Might Not Need an Effect
 
 Ref: You Might Not Need an Effect, "Fetching data"
 (https://react.dev/learn/you-might-not-need-an-effect); SvelteKit loading
-data (https://svelte.dev/docs/kit/load); Solid 2.0 async memo
-(https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md). The
-typed API port requirement is a house rule.
+data (https://svelte.dev/docs/kit/load); Solid async reactivity
+(https://docs.solidjs.com/concepts/async-reactivity). The typed API port
+requirement is a house rule.
 
 ## Injection and global state
 
@@ -79,7 +79,7 @@ typed API port requirement is a house rule.
 Ref: Passing Data Deeply with Context
 (https://react.dev/learn/passing-data-deeply-with-context); SvelteKit state
 management (https://svelte.dev/docs/kit/state-management); Solid context
-(https://docs.solidjs.com/concepts/context). Treating context as the
+(https://docs.solidjs.com/concepts/components-and-jsx). Treating context as the
 composition-root conduit is a house rule.
 
 ## Testing
