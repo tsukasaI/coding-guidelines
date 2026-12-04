@@ -2,8 +2,8 @@
 
 Specializes `principles.md`, `languages/typescript.md`, and
 `frontend/common.md` for Solid.
-Baseline: solid-js 2.0+ (DOM APIs from `@solidjs/web`; set `"jsx":
-"preserve"` and `"jsxImportSource": "@solidjs/web"` in tsconfig), built with
+Baseline: solid-js 2.0+ (DOM APIs from `@solidjs/web`; set
+`"jsx": "preserve"` and `"jsxImportSource": "@solidjs/web"` in tsconfig), built with
 `@solidjs/vite-plugin` 3.x, TypeScript strict. This guide covers 2.0
 only: 1.x APIs are removed, not deprecated (see anti-pattern 6).
 
@@ -54,10 +54,11 @@ function Price(raw: PriceProps) {
   NEVER early-return from a component body based on a signal; the condition
   would be read once, untracked.
 
-Ref: Solid 2.0 migration guide
-(https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md);
-Props (https://docs.solidjs.com/concepts/components/props); Conditional
-rendering (https://docs.solidjs.com/concepts/control-flow/conditional-rendering).
+Ref: From Solid 1.x (https://docs.solidjs.com/migration/from-solid-1);
+Components and JSX, "Props" and "Conditional content"
+(https://docs.solidjs.com/concepts/components-and-jsx); `merge`
+(https://docs.solidjs.com/reference/solid-js/stores/merge); `omit`
+(https://docs.solidjs.com/reference/solid-js/stores/omit).
 
 ## State management
 
@@ -107,9 +108,11 @@ const total = createMemo(() => items().reduce((s, i) => s + i.price, 0));
 - Colocate signals in the component or primitive that owns them; lift to a
   shared custom primitive only when actually shared.
 
-Ref: Solid 2.0 migration guide
-(https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md);
-Solid 2.0 dev diagnostics
+Ref: From Solid 1.x (https://docs.solidjs.com/migration/from-solid-1);
+Reactivity, "Derived values" (https://docs.solidjs.com/concepts/reactivity);
+`createEffect`
+(https://docs.solidjs.com/reference/solid-js/reactivity/create-effect); Stores
+(https://docs.solidjs.com/concepts/stores); Solid 2.0 dev diagnostics
 (https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/08-dev-diagnostics.md);
 Solid 2.0 cheatsheet (https://cdn.jsdelivr.net/npm/solid-js@2.0.4/CHEATSHEET.md).
 
@@ -129,8 +132,8 @@ const order = createMemo(() => api.fetchOrder(orderId()));
 // <Loading fallback={<Spinner />}> {order().total} </Loading>
 ```
 
-Ref: Solid 2.0 migration guide, async data
-(https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md);
+Ref: Async reactivity (https://docs.solidjs.com/concepts/async-reactivity);
+`<Loading>` (https://docs.solidjs.com/reference/solid-js/components-jsx/loading);
 Solid 2.0 cheatsheet (https://cdn.jsdelivr.net/npm/solid-js@2.0.4/CHEATSHEET.md).
 
 ## Context and global state
@@ -152,8 +155,9 @@ Solid 2.0 cheatsheet (https://cdn.jsdelivr.net/npm/solid-js@2.0.4/CHEATSHEET.md)
   `undefined` is not a valid context value (use `null` for an optional one).
 - Server data stays in async memos (`frontend/common.md`).
 
-Ref: Solid 2.0 migration guide, context
-(https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md);
+Ref: Components and JSX, "Context"
+(https://docs.solidjs.com/concepts/components-and-jsx); `useContext`
+(https://docs.solidjs.com/reference/solid-js/components-context/use-context);
 Solid 2.0 cheatsheet (https://cdn.jsdelivr.net/npm/solid-js@2.0.4/CHEATSHEET.md).
 Using context as the composition-root conduit is a house rule.
 
@@ -166,8 +170,8 @@ Using context as the composition-root conduit is a house rule.
   panel, not the app. Boundaries recover automatically; there is no
   `resetErrorBoundaries`. Handler errors are handled in the handler.
 
-Ref: Solid 2.0 migration guide, `Errored`
-(https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md).
+Ref: Boundaries (https://docs.solidjs.com/concepts/boundaries); `<Errored>`
+(https://docs.solidjs.com/reference/solid-js/components-jsx/errored).
 Treating expected failures as values is a house rule.
 
 ## Testing
@@ -179,9 +183,9 @@ Treating expected failures as values is a house rule.
 - Components: render and assert on accessible output; fake at the
   port/network seam per `frontend/common.md`.
 
-Ref: Solid 2.0 migration guide, batching
-(https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md);
-createRoot (https://docs.solidjs.com/reference/reactive-utilities/create-root).
+Ref: Testing (https://docs.solidjs.com/guides/testing); `createRoot`
+(https://docs.solidjs.com/reference/solid-js/advanced/owner-introspection/create-root);
+From Solid 1.x (https://docs.solidjs.com/migration/from-solid-1).
 
 ## Anti-patterns AI agents produce in Solid
 
@@ -212,7 +216,7 @@ createRoot (https://docs.solidjs.com/reference/reactive-utilities/create-root).
    `startTransition` / `useTransition`; `SuspenseList` (`Reveal`);
    `createSelector` (`createProjection`); `onError` / `catchError`
    (`Errored`, or the effect `error` option). Not exhaustive: see
-   MIGRATION.md; `solid/removed-api` in `configs/v2` flags the rest.
+   https://docs.solidjs.com/migration/from-solid-1; `solid/removed-api` in `configs/v2` flags the rest.
 7. **Writes in owned scopes**: setting a signal or store from a memo, an
    effect's `compute`, or a component body. It throws in dev
    (`REACTIVE_WRITE_IN_OWNED_SCOPE`); move the write to a handler or the
