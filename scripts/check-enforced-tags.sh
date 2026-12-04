@@ -94,16 +94,24 @@ enabled_lines() {
 }
 
 exists() {
-  local tok=$1 rule
+  local tok=$1 rule key allow
   case $tok in
     revive.*)
       rule=$(re_escape "${tok#revive.}")
       in_templates "name: ${rule}([[:space:]]|\$)" ;;
     clippy::*)
       rule=${tok#clippy::}
-      default_group_clippy "$rule" ||
-        enabled_lines "^($(re_escape "$rule")|$(re_escape "${rule//_/-}"))[[:space:]]*=" \
-          '=[[:space:]]*("allow"|\{[^}]*level[[:space:]]*=[[:space:]]*"allow")' ;;
+      key="^($(re_escape "$rule")|$(re_escape "${rule//_/-}"))[[:space:]]*="
+      # Anchored on the key's first `=`: value is "allow"/'allow', or a table
+      # whose `level` is allow. Not a bare `= "allow"` anywhere on the line.
+      allow="^[^=]*=[[:space:]]*([\"']allow[\"']|\\{[^}]*level[[:space:]]*=[[:space:]]*[\"']allow[\"'])"
+      if default_group_clippy "$rule"; then
+        # `-D warnings` covers it unless the template lists it only as allow.
+        [[ -z $(grep -E -- "$key" <<<"$TEMPLATES" || true) ]] ||
+          enabled_lines "$key" "$allow"
+      else
+        enabled_lines "$key" "$allow"
+      fi ;;
     */*)
       rule=$(re_escape "$tok")
       enabled_lines "\"${rule}\"" \
