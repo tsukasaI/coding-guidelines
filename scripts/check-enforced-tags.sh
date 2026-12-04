@@ -12,6 +12,11 @@
 # whitespace). Known limitation: `/* ... */` block comments are not stripped,
 # and a ` #` or ` //` inside a quoted string is treated as a comment start.
 #
+# A rule whose template entry switches it off counts as absent: oxlint/eslint
+# `"plugin/rule": "off"` (also `0`, `"allow"`, `["off", ...]`) and cargo
+# `clippy_lint = "allow"` / `{ level = "allow", ... }`. Known limitation: an
+# array value whose "off" sits on a later line is not recognised.
+#
 # Tag formats handled (tags may span lines and contain nested parentheses):
 #   (enforced: `typescript/no-explicit-any` in `templates/...`)
 #   (enforced, partial: `errname` covers ...; `errorlint` ...)
@@ -79,6 +84,15 @@ in_templates() { grep -qE -- "$1" <<<"$TEMPLATES"; }
 # ERE metacharacter they can contain.
 re_escape() { printf '%s' "${1//./[.]}"; }
 
+# True when some template line matches $1 and does not match the disabled
+# pattern $2. Captured into a variable: `grep -q` in a pipeline would SIGPIPE
+# the upstream grep under pipefail.
+enabled_lines() {
+  local hits
+  hits=$(grep -E -- "$1" <<<"$TEMPLATES" | grep -vE -- "$2" || true)
+  [[ -n $hits ]]
+}
+
 exists() {
   local tok=$1 rule
   case $tok in
@@ -88,9 +102,12 @@ exists() {
     clippy::*)
       rule=${tok#clippy::}
       default_group_clippy "$rule" ||
-        in_templates "^($(re_escape "$rule")|$(re_escape "${rule//_/-}"))[[:space:]]*=" ;;
+        enabled_lines "^($(re_escape "$rule")|$(re_escape "${rule//_/-}"))[[:space:]]*=" \
+          '=[[:space:]]*("allow"|\{[^}]*level[[:space:]]*=[[:space:]]*"allow")' ;;
     */*)
-      grep -qF -- "\"${tok}\"" <<<"$TEMPLATES" ;;
+      rule=$(re_escape "$tok")
+      enabled_lines "\"${rule}\"" \
+        "\"${rule}\"[[:space:]]*:[[:space:]]*(\\[[[:space:]]*)?(\"(off|allow)\"|0)([^A-Za-z0-9_]|\$)" ;;
     *)
       grep -qFw -- "$tok" <<<"$TEMPLATES" ;;
   esac
