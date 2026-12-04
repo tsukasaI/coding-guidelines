@@ -37,13 +37,13 @@ export default defineConfig(
   // Type-aware rules, enabled one by one instead of `recommendedTypeChecked`
   // (other type-aware rules are not run on TS 6.x). They need type
   // information, hence projectService for plain `.ts` files too.
-  // Other `.ts` files outside the tsconfig must be added to its `include` or
-  // to `ignores`.
+  // `.ts` files outside the tsconfig must be added to its `include` or to
+  // `ignores`.
   {
     files: ["**/*.ts", "**/*.mts", "**/*.cts", "**/*.svelte", "**/*.svelte.js"],
     languageOptions: {
       parserOptions: {
-        projectService: { allowDefaultProject: ["*.config.ts"] },
+        projectService: true,
         extraFileExtensions: [".svelte"],
       },
     },
