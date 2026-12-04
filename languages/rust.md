@@ -322,9 +322,14 @@ other Rust features (https://google.github.io/styleguide/rustguide.html).
 
 ## Documentation
 
-- Every public item gets a `///` doc comment; modules and crates get `//!`.
-  Write Markdown with full sentences. Implementation notes use `//`.
-  (enforced: `missing_docs`, rustc, in `[lints.rust]`.)
+- In a library crate consumed by other teams or crates, every public item
+  gets a `///` doc comment; modules and crates get `//!`. Enable rustc's
+  `missing_docs` in `[lints.rust]` there to enforce it. In an application crate,
+  including a workspace-internal crate only the same application uses, leave
+  `missing_docs` off and write a doc comment only when the signature doesn't
+  tell the caller what they need: preconditions, units, ownership, or the
+  port contract an adapter implementer must honor. Write Markdown with full
+  sentences. Implementation notes use `//`.
 - Document the failure contract: `# Errors` for every `Result`-returning
   public fn, `# Panics` for every one that can panic on bad input, `# Safety`
   for every `unsafe` one. (enforced: `clippy::missing_errors_doc`,
@@ -332,7 +337,8 @@ other Rust features (https://google.github.io/styleguide/rustguide.html).
 - Include runnable examples for non-trivial public APIs (doctests are tests).
 - NEVER write docs that restate the item name ("Returns the id." on `id()`)
   or explain language basics. A one-line doc that adds no information is
-  worse than `#[expect(missing_docs, reason = "...")]` on a self-evident item.
+  worse than none: in a library crate, put `#[expect(missing_docs, reason =
+  "...")]` on a self-evident item instead.
 - Prefer plain doc comments over macro-generated documentation.
 
 Ref: The rustdoc book, documentation tests
@@ -409,7 +415,9 @@ are house rules.
   locally overridden by `#[allow(unsafe_code)]` (that's the point), so a
   real exception means downgrading the crate-wide lint to `deny` instead.
 - Lints added for the Google Rust Style Guide rules: `[lints.rust]
-  missing_docs`; `missing_panics_doc`, `fn_params_excessive_bools` (bool
+  missing_docs` (library crates consumed by other teams only, like
+  `exhaustive_enums` below; the template ships it commented out);
+  `missing_panics_doc`, `fn_params_excessive_bools` (bool
   flags), `ref_option` (`&Option<T>` params), `needless_for_each` (all
   pedantic); `string_add`, `undocumented_unsafe_blocks` (only live under the `unsafe_code`
   exception) (all restriction); and `disallowed-methods` for
