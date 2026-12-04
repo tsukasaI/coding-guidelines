@@ -70,15 +70,14 @@ pre-commit:
       # switch-exhaustiveness-check (needs the oxlint-tsgolint devDependency).
       # --type-check also reports TypeScript compiler errors, so tsconfig.json
       # is a real gate (languages/typescript.md). Projects pinned to TS 6.x
-      # (Svelte, Solid) add a separate `npx --no -- tsc --noEmit` or
-      # `npx --no -- svelte-check` job instead.
+      # (Svelte) add a separate `npx --no -- svelte-check` job instead.
       # --deny-warnings: a rule downgraded to "warn" must still fail the hook
       run: npx --no -- oxlint --type-aware --type-check --deny-warnings -c .oxlintrc.json {staged_files}
     - name: eslint
-      # Svelte and Solid projects only: eslint-plugin-svelte /
-      # eslint-plugin-solid stay on ESLint (patterns/tooling.md "Framework
-      # gaps"). Delete this job in other projects.
-      glob: "{*.svelte,*.svelte.ts,*.svelte.js,*.tsx,*.jsx}"
+      # Svelte projects only: eslint-plugin-svelte stays on ESLint
+      # (patterns/tooling.md "Framework gaps"). Solid runs eslint-plugin-solid
+      # inside ts-lint via oxlint's jsPlugins. Delete this job in other projects.
+      glob: "{*.svelte,*.svelte.ts,*.svelte.js}"
       run: npx --no -- eslint --max-warnings 0 {staged_files}
     - name: ts-layout-ban
       # typescript.md "group by domain feature, not by kind" — no linter

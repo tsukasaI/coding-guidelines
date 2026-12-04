@@ -34,9 +34,10 @@ modules of functions and plain data, not class hierarchies.
 - Projects whose tooling consumes the TS programmatic API (`typescript-eslint`,
   `svelte-check`, Vue/Astro/MDX integrations, Angular template checking,
   webpack loaders, language-service plugins) SHOULD stay on 6.x until a
-  stable API ships. Concretely, Svelte and Solid projects (ESLint via
-  `templates/eslint.*.config.example`) MUST stay on 6.x; React and backend
-  projects, linted by oxlint + tsgolint, use TS 7. See `patterns/tooling.md`
+  stable API ships. Concretely, Svelte projects (ESLint via
+  `templates/eslint.svelte.config.example`) MUST stay on 6.x; React, Solid
+  (eslint-plugin-solid through oxlint's `jsPlugins`) and backend projects,
+  linted by oxlint + tsgolint, use TS 7. See `patterns/tooling.md`
   "TypeScript version vs. TS-API tools".
 - NEVER use `any` in first-party code; use `unknown` and narrow. `as` casts
   need a comment justifying why narrowing is impossible; `as const` and

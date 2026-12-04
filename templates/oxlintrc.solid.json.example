@@ -1,0 +1,61 @@
+// For Solid projects. Copy templates/oxlintrc.json.example to
+// `.oxlintrc.base.json`, then copy this file to `.oxlintrc.json` at the
+// project root. It extends the base and runs eslint-plugin-solid through
+// oxlint's `jsPlugins` layer, so the project needs no ESLint, no
+// typescript-eslint and can stay on TypeScript 7.
+// This file is JSONC (comments allowed) despite the `.json` name — do NOT
+// validate it with `jq` (strict JSON only); use `oxlint` itself.
+//
+// npm install -D oxlint eslint-plugin-solid
+//
+// oxlint's JS-plugin layer is alpha (patterns/tooling.md "Tool status"): pin
+// oxlint and re-run lint after upgrading it.
+//
+// `.oxlintrc.json` cannot import the plugin's JS preset, so the rules are
+// listed by hand. They mirror eslint-plugin-solid 0.20.1 `configs/v2`
+// (Solid 2 preset); re-sync the list when upgrading the plugin. These are
+// the `configs/v2` rules; `configs/v2-strict` additionally errors on
+// module-scope reactive primitives (`no-module-scope-reactive-primitive`),
+// which frontend/solid.md allows for client-only state, hence `v2`.
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "extends": ["./.oxlintrc.base.json"],
+  "jsPlugins": ["eslint-plugin-solid"],
+  // Without this block the rules run in Solid 1.x mode.
+  "settings": { "solid": { "version": 2 } },
+  "rules": {
+    // The `v2` preset turns the core rule off in favour of
+    // `solid/no-unassigned-vars`; oxlint's native one would double-report.
+    "no-unassigned-vars": "off",
+
+    "solid/jsx-no-duplicate-props": "error",
+    "solid/jsx-no-undef": "error",
+    "solid/jsx-uses-vars": "error",
+    "solid/no-unassigned-vars": "error",
+    "solid/no-unknown-namespaces": "error",
+    "solid/validate-jsx-nesting": "error",
+    "solid/no-innerhtml": "error",
+    "solid/jsx-no-script-url": "error",
+    "solid/components-return-once": "warn",
+    "solid/no-destructure": "error",
+    "solid/prefer-for": "error",
+    "solid/reactivity": "warn",
+    "solid/event-handlers": "error",
+    "solid/imports": "warn",
+    "solid/style-prop": "warn",
+    "solid/no-react-specific-props": "error",
+    "solid/self-closing-comp": "warn",
+    "solid/removed-api": "error",
+    "solid/no-single-arg-create-effect": "error",
+    "solid/no-store-mutation-outside-setter": "error",
+    "solid/no-write-in-pure-computation": "error",
+    "solid/no-unused-signal": "warn",
+    "solid/no-accessor-as-prop": "error",
+    "solid/no-boolean-enumerated-attribute": "error",
+    "solid/prefer-structured-class": "warn",
+    "solid/valid-use-server": "error",
+    "solid/require-async-server-function": "error",
+    "solid/no-invalid-server-capture": "error",
+    "solid/no-browser-globals-in-server-function": "error"
+  }
+}

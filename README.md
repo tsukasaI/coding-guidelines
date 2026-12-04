@@ -103,10 +103,10 @@ scripts/check-enforced-tags.sh  checks (enforced: ...) tags name real template r
 templates/golangci.yaml.example  Go lint config
 templates/cargo-lints.toml.example, clippy.toml.example, rustfmt.toml.example, deny.toml.example
                          Rust lint, format and dependency config
-templates/oxlintrc.json.example, oxlintrc.react.json.example, oxfmtrc.json.example, tsconfig.json.example
-                         TypeScript / React lint, format and compiler config
-templates/eslint.svelte.config.example, eslint.solid.config.example
-                         ESLint fallback for Svelte / Solid template linting
+templates/oxlintrc.json.example, oxlintrc.react.json.example, oxlintrc.solid.json.example, oxfmtrc.json.example, tsconfig.json.example
+                         TypeScript / React / Solid lint, format and compiler config
+templates/eslint.svelte.config.example
+                         ESLint fallback for Svelte template linting
 templates/lefthook.yaml.example pre-commit hooks for a project
 templates/gitleaks.toml.example secret-scanning config for a project
 lefthook.yaml            this repo's own pre-commit hooks
