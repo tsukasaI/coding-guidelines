@@ -3,9 +3,8 @@
 # settings and nothing else. max_width = 100 is rustfmt's default, so it
 # is not repeated here.
 
-# Observed warning as nightly-only on stable rustfmt despite upstream marking
-# it stable; see patterns/tooling.md "Tool status". Run `cargo fmt --check`
-# once after copying; if it warns, don't add this file.
+# Stable: applied with no warning on stable rustfmt 1.10.0
+# (patterns/tooling.md "Tool status").
 hex_literal_case = "Lower"
 
 # Nightly-only (rustfmt "Stable: No"). Uncomment only if the project
