@@ -309,11 +309,13 @@ Ref: Google Go Style Guide, best practices, test doubles
   `templates/golangci.yaml.example`.
 - v2 merged `gosimple` and `stylecheck` into `staticcheck`; do not enable
   them separately. `staticcheck` does NOT default to its full check set,
-  `settings.staticcheck.checks: ["all"]` must be explicit.
+  `settings.staticcheck.checks: ["all"]` must be explicit (the template
+  subtracts only ST1000, see next bullet).
 - A doc comment goes on an exported name only when its signature doesn't
   already tell the caller what they need; no lint requires one. The template
-  turns on golangci-lint's `comments` exclusion preset, which drops the
-  missing-comment and comment-form findings of `revive` and `staticcheck`.
+  excludes only the missing-comment findings (revive's "should have comment"
+  texts, staticcheck ST1000), not golangci-lint's whole `comments` preset:
+  a comment that exists is still checked for form.
 - `linters.settings.govet.enable: [shadow]` catches shadowed variables. Keep it
   enabled per the maximal-strictness stance; suppress a single case with
   `//nolint:govet` plus a reason (see `nolintlint` below), don't disable

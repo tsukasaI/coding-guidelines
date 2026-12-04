@@ -29,17 +29,21 @@ linters:
     - nolintlint                 # enforced: go.md "suppressions MUST carry a reason"
 
   exclusions:
-    # Doc comments are not required on every exported name. The preset drops
-    # revive's missing-comment and comment-form findings (exported and
-    # package comments) and staticcheck ST1000/ST1020/ST1021/ST1022
-    # (https://golangci-lint.run/docs/linters/false-positives/); revive's
-    # `exported` rule stays on for stutter.
-    presets:
-      - comments
+    # Doc comments are not required on every exported name, so drop only
+    # revive's missing-comment findings (texts as in golangci-lint's
+    # `comments` preset, https://golangci-lint.run/docs/linters/false-positives/).
+    # The preset itself is not used: it also drops form checks on comments
+    # that do exist (ST1020-ST1022, "should be of the form") and its list
+    # changes with upstream. revive's `exported` rule stays on for stutter.
+    rules:
+      - linters: [revive]
+        text: "exported (.+) should have comment( \\(or a comment on this block\\))? or be unexported|should have a package comment"
 
   settings:
     staticcheck:
-      checks: ["all"]   # v2 does NOT default to "all" — must be explicit
+      # v2 does NOT default to "all" — must be explicit. -ST1000: no required
+      # package comment (see exclusions above).
+      checks: ["all", "-ST1000"]
 
     govet:
       enable:
@@ -57,8 +61,11 @@ linters:
       allow-unused: false
 
     errcheck:
-      # check-blank stays default (false): an explicit `_ = f()` with a
-      # comment remains legal per go.md's error-handling section.
+      # check-blank stays at its default (false), written out so this key is
+      # not null (`golangci-lint config verify` rejects a null): an explicit
+      # `_ = f()` with a comment remains legal per go.md's error-handling
+      # section.
+      check-blank: false
       # exclude-functions is for named error-returning functions the project
       # never wants checked, e.g. a logger's own Log(err) call:
       #   exclude-functions:
