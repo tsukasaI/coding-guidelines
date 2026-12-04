@@ -122,10 +122,11 @@ cannot rely on it. There, type errors come from `tsc --noEmit` or
 `svelte-check` (a separate lefthook job, see
 `templates/lefthook.yaml.example`), and type-aware lint rules such as
 `no-floating-promises` must come from `typescript-eslint` in the project's
-ESLint config. The Svelte ESLint template does not yet enable such
-rules (Svelte extends `ts.configs.recommended` with `projectService`), so a
-TS 6.x project that wants them adds a `typescript-eslint` type-checked
-config itself.
+ESLint config. The Svelte ESLint template enables
+`@typescript-eslint/no-floating-promises` and
+`@typescript-eslint/switch-exhaustiveness-check` at error (with
+`projectService`), not the whole `recommendedTypeChecked` preset; a TS 6.x
+project that wants further type-aware rules adds them itself.
 
 ## The `(enforced: ...)` convention
 
