@@ -76,7 +76,7 @@ func run(ctx context.Context) (err error) {
     defer func() { err = errors.Join(err, store.Close()) }()
     srv := &http.Server{
         Addr:              cfg.Addr,
-        Handler:           api.NewServer(cfg.API, store), // *Server, concrete
+        Handler:           http.TimeoutHandler(api.NewServer(cfg.API, store), 25*time.Second, "request timed out"),
         ReadHeaderTimeout: 5 * time.Second,
         ReadTimeout:       10 * time.Second,
         WriteTimeout:      30 * time.Second,
@@ -99,6 +99,10 @@ func run(ctx context.Context) (err error) {
     return nil
 }
 ```
+
+Do not wrap streaming routes (SSE, `http.Flusher`, WebSocket) in
+`http.TimeoutHandler`: it buffers the response. Give them a middleware that
+applies `context.WithTimeout(r.Context(), d)` instead.
 
 Ref: Google Go Style Guide, "Global state"
 (https://google.github.io/styleguide/go/best-practices); Go Code Review
