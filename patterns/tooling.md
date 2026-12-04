@@ -64,7 +64,7 @@ schema).
 | TypeScript | oxfmt | oxlint (`templates/oxlintrc.json.example`) + tsgolint (type-aware) | Biome — fallback only |
 | React | oxfmt | as TypeScript, with native react/react-hooks rules (`templates/oxlintrc.react.json.example`) | |
 | Svelte | oxfmt (`.oxfmtrc.json`, `svelte: true` + install `svelte` pkg) | oxlint (script blocks only) + eslint-plugin-svelte (template-syntax gap) | |
-| Solid | oxfmt | oxlint + eslint-plugin-solid (no native oxlint plugin yet) | |
+| Solid | oxfmt | as TypeScript, plus eslint-plugin-solid through oxlint's `jsPlugins` (alpha; no native oxlint plugin; `templates/oxlintrc.solid.json.example`) | |
 
 Why oxlint/oxfmt over `typescript-eslint`+Prettier or Biome: `tsgolint`
 (oxlint's type-aware engine) is a separate Go binary built on
@@ -74,7 +74,8 @@ carve-out `typescript-eslint` would need (see "TypeScript version vs.
 TS-API tools" below). Use `strict-type-checked` + `stylistic-type-checked`
 as the reference severity bar for "maximal strictness". The oxlint
 ESLint-plugin compatibility layer is unproven: treat it as not
-load-bearing. Biome has its own type-aware inference and framework
+load-bearing, except for `eslint-plugin-solid` (verified, see the "oxlint
+Solid plugin" row in "Tool status"; pin oxlint). Biome has its own type-aware inference and framework
 lint domains (see "Tool status"), so it is the fallback if oxlint's
 plugin layer proves unstable for a project — not a co-equal default.
 Maturity, coverage numbers, and dates are in "Tool status"; re-check them on
@@ -97,7 +98,7 @@ the row and its date when the fact changes.
 | pgtyped | Last npm release `@pgtyped/cli` 2.4.3 (2025-03-15; https://registry.npmjs.org/@pgtyped/cli). Check upstream activity before adopting in a new project | 2026-12 |
 | rustfmt `hex_literal_case` | Stable since rustfmt 1.10.0 (rust-lang/rustfmt#6935, merged 2026-06-11, contained in the `v1.10.0` tag), first shipped with Rust 1.99.0. Older toolchains (Rust ≤ 1.98) warn `unstable features are only available in nightly channel` and ignore it; omit `rustfmt.toml` there. Check option stability through a `rustfmt.toml`, not `--config`, which skips rustfmt's stable-only check | rustfmt 1.10.0 (2026-12) |
 | gitleaks version pinning | lefthook runs the `gitleaks` binary found on `PATH` and has no option to install or pin tool binaries (https://lefthook.dev/configuration/); pin the version through the install method (a version-pinning tool such as mise or aqua, a pinned release binary, or a pinned Docker image tag) | 2026-11 |
-| oxlint Solid plugin | No native plugin (oxc `crates/oxc_linter/src/rules` has no `solid` directory); the upstream request oxc-project/oxc#13894 was closed on 2025-11-21. Keep `eslint-plugin-solid` running through ESLint. | 2026-12 |
+| oxlint Solid plugin | No native plugin (oxc `crates/oxc_linter/src/rules` has no `solid` directory); the upstream request oxc-project/oxc#13894 was closed on 2025-11-21. Run `eslint-plugin-solid` through oxlint's `jsPlugins` instead (`templates/oxlintrc.solid.json.example`): the plugin treats ESLint as an optional peer since 0.19.0 and runs under oxlint's `jsPlugins` unmodified since 0.15.0 (eslint-plugin-solid release notes; `engines.node` is `>=22`). Verified on oxlint 1.96.0 + eslint-plugin-solid 0.20.1 + solid-js 2.0.4 + TypeScript 7.0.2 with no ESLint installed: 28 of the 29 `configs/v2` rules fired on violation files with no crash, `solid/jsx-uses-vars` loaded (observable only through an unused-vars rule), a clean file gave no `solid/` output, and `tsc --noEmit` passed. `.oxlintrc.json` cannot import the plugin's JS preset, so the rules are listed by hand, and without `settings.solid.version: 2` they run in 1.x mode. This rests on the alpha JS-plugin layer (row above): pin oxlint and re-run lint after upgrading. | 2026-12 |
 | Solid 2.0 toolchain | solid-js 2.0.4 is `latest` on npm. `@solidjs/vite-plugin` 3.0.0 and 3.0.1 (both 2026-11-17) are stable and peer on `solid-js`, `@solidjs/web` and `@solidjs/babel-plugin` `^2.0.0`, with a `start: {}` mode (generated entries, streaming SSR in dev; https://github.com/solidjs/vite-plugin-solid/releases). It replaces `vite-plugin-solid`, whose `latest` 2.11.17 peers on `solid-js ^1.7.2`. `@solidjs/start` `latest` (2.2.4) peers on `solid-js ^1.9.15`. `eslint-plugin-solid` 0.20.1 ships `configs/v2` and `configs/v2-strict` (https://registry.npmjs.org/eslint-plugin-solid/latest) | 2026-12 |
 | TypeScript 7 | Native compiler, GA July 2026; `latest` is 7.0.2; 7.0 has no stable programmatic API (planned for 7.1, in beta since 2026-10-20); typescript-eslint supports `<6.1.0` | 2026-12 |
 | Biome | Own type-aware inference; has react-hooks-equivalent rules (`useExhaustiveDependencies`, `useHookAtTopLevel`: https://biomejs.dev/linter/rules/use-exhaustive-dependencies/) and Solid and Svelte lint domains (https://biomejs.dev/linter/domains/); Svelte language support is labelled experimental | 2026-12 |
@@ -108,10 +109,12 @@ the row and its date when the fact changes.
 
 Tools that consume the TypeScript programmatic API (`typescript-eslint`,
 `svelte-check`, Svelte/Vue/Astro/MDX integrations, language-service plugins)
-need TS 6.x until 7.1 ships a stable API. Svelte and Solid projects depend on
-that API through ESLint (`templates/eslint.*.config.example`) and therefore
-MUST stay on TS 6.x until then; React and backend TypeScript projects lint
-with oxlint + tsgolint and use TS 7.
+need TS 6.x until 7.1 ships a stable API. Svelte projects depend on that API
+through ESLint (`templates/eslint.svelte.config.example`) and therefore MUST
+stay on TS 6.x until then; React, Solid and backend TypeScript projects lint
+with oxlint + tsgolint and use TS 7. Solid has no ESLint step:
+`eslint-plugin-solid` runs through oxlint's `jsPlugins`
+(`templates/oxlintrc.solid.json.example`) and does not touch the TS API.
 
 Type-aware oxlint (`oxlint --type-aware`, via tsgolint) requires TS 7.0+
 (https://oxc.rs/docs/guide/usage/linter/type-aware.html), so a TS 6.x project
@@ -119,10 +122,10 @@ cannot rely on it. There, type errors come from `tsc --noEmit` or
 `svelte-check` (a separate lefthook job, see
 `templates/lefthook.yaml.example`), and type-aware lint rules such as
 `no-floating-promises` must come from `typescript-eslint` in the project's
-ESLint config. The Svelte and Solid ESLint templates do not yet enable such
-rules (Svelte extends `ts.configs.recommended` with `projectService`; Solid
-adds only the TS parser on top of `configs/v2`), so a TS 6.x project that
-wants them adds a `typescript-eslint` type-checked config itself.
+ESLint config. The Svelte ESLint template does not yet enable such
+rules (Svelte extends `ts.configs.recommended` with `projectService`), so a
+TS 6.x project that wants them adds a `typescript-eslint` type-checked
+config itself.
 
 ## The `(enforced: ...)` convention
 
@@ -169,11 +172,14 @@ wants them adds a `typescript-eslint` type-checked config itself.
 
 - **Lint**: oxlint has no template-syntax linting for `.svelte` files yet
   (only `<script>` blocks are covered), and Solid has no built-in oxlint
-  plugin (status: "Tool status"). Keep `eslint-plugin-svelte` /
-  `eslint-plugin-solid` running — via oxlint's JS-plugin layer, or as a
-  plain ESLint fallback step (`templates/eslint.*.config.example`) — until
-  native support ships. That ESLint step ties these projects to TS 6.x (see
-  "TypeScript version vs. TS-API tools").
+  plugin (status: "Tool status"). Solid's gap is covered by
+  `eslint-plugin-solid` running through oxlint's JS-plugin layer
+  (`templates/oxlintrc.solid.json.example`; alpha, so pin oxlint and re-run
+  lint on upgrades); no ESLint step, so Solid stays on the TS 7 baseline.
+  Svelte keeps `eslint-plugin-svelte` running via oxlint's JS-plugin layer or
+  as a plain ESLint fallback step (`templates/eslint.svelte.config.example`)
+  until native support ships; that ESLint step ties Svelte projects to TS 6.x
+  (see "TypeScript version vs. TS-API tools").
 - **Format**: this is NOT a Svelte gap. `oxfmt` bundles
   `prettier-plugin-svelte` and formats `.svelte` files given `svelte: true`
   in `.oxfmtrc.json`; the only setup requirement is installing the

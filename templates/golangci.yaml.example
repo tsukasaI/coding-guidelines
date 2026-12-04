@@ -28,6 +28,15 @@ linters:
     - tparallel
     - nolintlint                 # enforced: go.md "suppressions MUST carry a reason"
 
+  exclusions:
+    # Doc comments are not required on every exported name. The preset drops
+    # revive's missing-comment and comment-form findings (exported and
+    # package comments) and staticcheck ST1000/ST1020/ST1021/ST1022
+    # (https://golangci-lint.run/docs/linters/false-positives/); revive's
+    # `exported` rule stays on for stutter.
+    presets:
+      - comments
+
   settings:
     staticcheck:
       checks: ["all"]   # v2 does NOT default to "all" — must be explicit
