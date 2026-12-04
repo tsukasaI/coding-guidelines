@@ -34,7 +34,8 @@ linters:
     # `comments` preset, https://golangci-lint.run/docs/linters/false-positives/).
     # The preset itself is not used: it also drops form checks on comments
     # that do exist (ST1020-ST1022, "should be of the form") and its list
-    # changes with upstream. revive's `exported` rule stays on for stutter.
+    # changes with upstream. revive's `exported` rule stays on for stutter
+    # and for the form of comments that exist.
     rules:
       - linters: [revive]
         text: "exported (.+) should have comment( \\(or a comment on this block\\))? or be unexported|should have a package comment"

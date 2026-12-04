@@ -313,8 +313,9 @@ Ref: Google Go Style Guide, best practices, test doubles
   subtracts only ST1000, see next bullet).
 - A doc comment goes on an exported name only when its signature doesn't
   already tell the caller what they need; no lint requires one. The template
-  excludes only the missing-comment findings (revive's "should have comment"
-  texts, staticcheck ST1000), not golangci-lint's whole `comments` preset:
+  excludes only the missing-comment findings (revive's "should have comment
+  ... or be unexported" and "should have a package comment" texts,
+  staticcheck ST1000), not golangci-lint's whole `comments` preset:
   a comment that exists is still checked for form.
 - `linters.settings.govet.enable: [shadow]` catches shadowed variables. Keep it
   enabled per the maximal-strictness stance; suppress a single case with
