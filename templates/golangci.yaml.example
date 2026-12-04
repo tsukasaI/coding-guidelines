@@ -96,9 +96,9 @@ linters:
 
     revive:
       rules:
-        # revive's default rules (defaults.toml), listed explicitly because setting
-        # `settings.revive.rules` at all replaces the defaults rather than
-        # adding to them.
+        # revive's default rules (defaults.toml), listed explicitly
+        # because setting `settings.revive.rules` at all replaces the
+        # defaults rather than adding to them.
         - name: blank-imports
         - name: context-as-argument   # enforced: go.md "context.Context MUST be first parameter"
         - name: context-keys-type
