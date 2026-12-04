@@ -54,14 +54,15 @@ Ref: You Might Not Need an Effect
   `createEffect`) with hand-rolled loading/error state: it races, bypasses
   the framework's caching and Suspense/streaming, and duplicates state the
   data layer already owns. Use the framework's data-loading primitive
-  (server loading, a query library, `load`, `createResource` — see the
-  framework guide). Sole exception: the single centralized custom hook that
-  `frontend/react.md` allows in a tiny app with no other server-state needs.
+  (server loading, a query library, `load`, an async `createMemo` under
+  `<Loading>` — see the framework guide). Sole exception: the single
+  centralized custom hook that `frontend/react.md` allows in a tiny app with
+  no other server-state needs.
 
 Ref: You Might Not Need an Effect, "Fetching data"
 (https://react.dev/learn/you-might-not-need-an-effect); SvelteKit loading
-data (https://svelte.dev/docs/kit/load); Solid `createResource`
-(https://docs.solidjs.com/reference/basic-reactivity/create-resource). The
+data (https://svelte.dev/docs/kit/load); Solid 2.0 async memo
+(https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md). The
 typed API port requirement is a house rule.
 
 ## Injection and global state

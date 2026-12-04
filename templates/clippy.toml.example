@@ -3,14 +3,16 @@
 # print_stderr denies in templates/cargo-lints.toml.example away from test
 # code, per languages/rust.md: "Every `unwrap` outside tests needs to be `?`..."
 #
-# Observed on clippy 0.1.93 (rust-clippy#13981, still open): covered =
+# Observed on clippy 0.1.93 (rust-clippy#13981, open): covered =
 # in-crate #[cfg(test)] code and #[test] functions anywhere, including
 # tests/. Not covered = non-test helper fns in tests/, and examples/ and
 # benches/; those stay subject to the deny. Integration tests exercise the
 # public API like any other caller (languages/rust.md "Testing"), so in
 # helpers use `?`/`.get()` or #[expect(lint, reason = "...")]. rust-clippy
-# PR #16786 ("Detect integration tests in `is_in_test`") may widen
-# coverage; re-check on toolchain bumps.
+# PR #16786 ("Detect integration tests in `is_in_test`") merged 2026-09-07
+# (Rust 1.100); #13981 is still open and coverage of `tests/` helpers,
+# examples/ and benches/ is unconfirmed on current stable
+# (patterns/tooling.md "Tool status"); re-check before relaxing the deny.
 
 allow-unwrap-in-tests = true
 allow-expect-in-tests = true

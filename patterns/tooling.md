@@ -87,21 +87,22 @@ the row and its date when the fact changes.
 
 | Tool | Status | As of |
 |---|---|---|
-| gitleaks | Core binary is MIT OSS (only the `gitleaks-action` wrapper became source-available in v2.0.0, irrelevant when the binary is invoked directly). gitleaks itself is feature-complete and receives security patches only; its successor is **Betterleaks** (source: gitleaks README, https://github.com/gitleaks/gitleaks). | 2026-11 |
+| gitleaks | Core binary is MIT OSS (only the `gitleaks-action` wrapper became source-available in v2.0.0, irrelevant when the binary is invoked directly). gitleaks itself is feature-complete and receives security patches only; its successor is **Betterleaks** (source: gitleaks README, https://github.com/gitleaks/gitleaks). | 2026-12 |
 | gitleaks `detect`/`protect` | Deprecated (hidden from `--help`, still functional) in favor of `git`/`dir`/`stdin` | v8.19.0 |
-| oxlint JS-plugin layer (ESLint v9+ plugin API) | Alpha; existing plugins "should mostly work"; the `import` plugin (`import/no-cycle`) stays behind it | 2026-03 |
-| oxlint type-aware linting (tsgolint) | Stable, announced 2026-07-22 (https://oxc.rs/blog/2026-07-22-type-aware-linting-stable) | 2026-11 |
-| oxfmt | Beta since 2026-02-24; still 0.x (`oxfmt_v0.78.0`, 2026-11-09) (https://github.com/oxc-project/oxc/releases) | 2026-11 |
-| tsgolint | Covers 59/61 of `typescript-eslint`'s type-aware rules (tsgolint README) | 2026-11 |
-| oxc `.svelte` template linting | Not shipped: only `<script>` blocks are linted (https://oxc.rs/compatibility). The oxlint JS-plugins alpha post says limited support for frameworks' custom file formats is "coming later this year" (https://oxc.rs/blog/2026-03-11-oxlint-js-plugins-alpha); no date for template linting. Formatting `.svelte` is separate (oxfmt, "Framework gaps") | 2026-11 |
-| pgtyped | Last npm release `@pgtyped/cli` 2.4.3 (2025-03-15; https://registry.npmjs.org/@pgtyped/cli). Check upstream activity before adopting in a new project | 2026-11 |
+| oxlint JS-plugin layer (ESLint v9+ plugin API) | Alpha; existing plugins "should mostly work"; the `import` plugin (`import/no-cycle`) stays behind it | 2026-12 |
+| oxlint type-aware linting (tsgolint) | Stable, announced 2026-07-22 (https://oxc.rs/blog/2026-07-22-type-aware-linting-stable) | 2026-12 |
+| oxfmt | Beta since 2026-02-24; still 0.x (`oxfmt_v0.81.0`, 2026-11-30) (https://github.com/oxc-project/oxc/releases) | 2026-12 |
+| tsgolint | Covers 61/63 of `typescript-eslint`'s type-aware rules (tsgolint README) | 2026-12 |
+| oxc `.svelte` template linting | Not shipped: only `<script>` blocks are linted (https://oxc.rs/compatibility). The oxlint JS-plugins alpha post says limited support for frameworks' custom file formats is "coming later this year" (https://oxc.rs/blog/2026-03-11-oxlint-js-plugins-alpha); no date for template linting. Formatting `.svelte` is separate (oxfmt, "Framework gaps") | 2026-12 |
+| pgtyped | Last npm release `@pgtyped/cli` 2.4.3 (2025-03-15; https://registry.npmjs.org/@pgtyped/cli). Check upstream activity before adopting in a new project | 2026-12 |
 | rustfmt `hex_literal_case` | Stabilized per upstream changelog, but stable rustfmt 1.10.0 still warns `unstable features are only available in nightly channel`; omit `rustfmt.toml` while it warns | rustfmt 1.10.0 (2026-11-12) |
 | gitleaks version pinning | lefthook runs the `gitleaks` binary found on `PATH` and has no option to install or pin tool binaries (https://lefthook.dev/configuration/); pin the version through the install method (a version-pinning tool such as mise or aqua, a pinned release binary, or a pinned Docker image tag) | 2026-11 |
-| oxlint Solid plugin | No native plugin (oxc `crates/oxc_linter/src/rules` has no `solid` directory); the upstream request oxc-project/oxc#13894 was closed on 2025-11-21. Keep `eslint-plugin-solid` running through ESLint. | 2026-11 |
-| TypeScript 7 | Native compiler, GA July 2026; `latest` is 7.0.2; 7.0 has no stable programmatic API (planned for 7.1, in beta since 2026-10-20); typescript-eslint supports `<6.1.0` | 2026-11 |
-| Biome | Own type-aware inference; has react-hooks-equivalent rules (`useExhaustiveDependencies`, `useHookAtTopLevel`: https://biomejs.dev/linter/rules/use-exhaustive-dependencies/) and Solid and Svelte lint domains (https://biomejs.dev/linter/domains/); Svelte language support is labelled experimental | 2026-11 |
+| oxlint Solid plugin | No native plugin (oxc `crates/oxc_linter/src/rules` has no `solid` directory); the upstream request oxc-project/oxc#13894 was closed on 2025-11-21. Keep `eslint-plugin-solid` running through ESLint. | 2026-12 |
+| Solid 2.0 toolchain | solid-js 2.0.4 is `latest` on npm. `@solidjs/vite-plugin` 3.0.0 and 3.0.1 (both 2026-11-17) are stable and peer on `solid-js`, `@solidjs/web` and `@solidjs/babel-plugin` `^2.0.0`, with a `start: {}` mode (generated entries, streaming SSR in dev; https://github.com/solidjs/vite-plugin-solid/releases). It replaces `vite-plugin-solid`, whose `latest` 2.11.17 peers on `solid-js ^1.7.2`. `@solidjs/start` `latest` (2.2.4) peers on `solid-js ^1.9.15`. `eslint-plugin-solid` 0.20.1 ships `configs/v2` and `configs/v2-strict` (https://registry.npmjs.org/eslint-plugin-solid/latest) | 2026-12 |
+| TypeScript 7 | Native compiler, GA July 2026; `latest` is 7.0.2; 7.0 has no stable programmatic API (planned for 7.1, in beta since 2026-10-20); typescript-eslint supports `<6.1.0` | 2026-12 |
+| Biome | Own type-aware inference; has react-hooks-equivalent rules (`useExhaustiveDependencies`, `useHookAtTopLevel`: https://biomejs.dev/linter/rules/use-exhaustive-dependencies/) and Solid and Svelte lint domains (https://biomejs.dev/linter/domains/); Svelte language support is labelled experimental | 2026-12 |
 | google/wire | Archived, unmaintained | 2025-08 |
-| clippy `allow-*-in-tests` keys | Cover in-crate `#[cfg(test)]` code and `#[test]` fns incl. in `tests/`; not non-test helpers in `tests/`, `examples/`, `benches/` (rust-clippy#13981). Re-check after rust-clippy#16786 reaches stable | clippy 0.1.93 |
+| clippy `allow-*-in-tests` keys | rust-clippy#16786 (integration-test detection in `is_in_test`) merged 2026-09-07 and is listed in the Rust 1.100 clippy changelog (`unwrap_used`). rust-clippy#13981 is still open; coverage of `tests/` helpers, `examples/` and `benches/` is unconfirmed on current stable. Re-check before relaxing the deny (https://github.com/rust-lang/rust-clippy/issues/13981) | clippy 0.1.100 (2026-12) |
 
 ### TypeScript version vs. TS-API tools
 
@@ -120,8 +121,8 @@ cannot rely on it. There, type errors come from `tsc --noEmit` or
 `no-floating-promises` must come from `typescript-eslint` in the project's
 ESLint config. The Svelte and Solid ESLint templates do not yet enable such
 rules (Svelte extends `ts.configs.recommended` with `projectService`; Solid
-sets only the parser), so a TS 6.x project that wants them adds a
-`typescript-eslint` type-checked config itself.
+adds only the TS parser on top of `configs/v2`), so a TS 6.x project that
+wants them adds a `typescript-eslint` type-checked config itself.
 
 ## The `(enforced: ...)` convention
 
