@@ -9,7 +9,9 @@
 [lints.rust]
 unsafe_code = "forbid"
 # missing_docs: every public item gets a doc comment (Google Rust Style Guide).
-missing_docs = "warn"
+# Uncomment only in a library crate consumed by other teams; in an
+# application crate it forces docs that restate the signature.
+# missing_docs = "warn"
 
 [lints.clippy]
 correctness = { level = "deny", priority = -1 }
