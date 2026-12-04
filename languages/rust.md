@@ -322,29 +322,32 @@ other Rust features (https://google.github.io/styleguide/rustguide.html).
 
 ## Documentation
 
-- In a library crate consumed by other teams or crates, every public item
-  gets a `///` doc comment; modules and crates get `//!`. Enable rustc's
-  `missing_docs` in `[lints.rust]` there to enforce it. In an application crate,
-  including a workspace-internal crate only the same application uses, leave
-  `missing_docs` off and write a doc comment only when the signature doesn't
-  tell the caller what they need: preconditions, units, ownership, or the
-  port contract an adapter implementer must honor. Write Markdown with full
-  sentences. Implementation notes use `//`.
-- Document the failure contract: `# Errors` for every `Result`-returning
-  public fn, `# Panics` for every one that can panic on bad input, `# Safety`
-  for every `unsafe` one. (enforced: `clippy::missing_errors_doc`,
-  `clippy::missing_panics_doc`, `clippy::missing_safety_doc`.)
-- Include runnable examples for non-trivial public APIs (doctests are tests).
+- Put a `///` doc comment on a public item only when the signature (name and
+  types) doesn't already tell the caller what they need: preconditions,
+  panics, units, ownership, or the port contract an adapter implementer must
+  honor. NEVER require one on every public item: no `missing_docs`, in a
+  library or an application crate. Never document private items, fields, or
+  modules just because `///` exists. Write Markdown with full sentences.
+  Implementation notes use `//`.
+- When a doc comment is warranted, document the failure contract it owes:
+  `# Panics` for a public fn that can panic on bad input, `# Safety` for every
+  `unsafe` one, and `# Errors` only when the error type doesn't already say
+  when each variant is returned. (enforced: `clippy::missing_panics_doc`,
+  `clippy::missing_safety_doc`.) No lint enforces `# Errors`: the clippy lint
+  for it would demand a doc comment on every public fn that returns a
+  `Result`.
+- Where a doc comment shows how to use a non-trivial API, make the example
+  runnable (doctests are tests).
 - NEVER write docs that restate the item name ("Returns the id." on `id()`)
-  or explain language basics. A one-line doc that adds no information is
-  worse than none: in a library crate, put `#[expect(missing_docs, reason =
-  "...")]` on a self-evident item instead.
+  or explain language basics. A doc that adds no information is worse than
+  none.
 - Prefer plain doc comments over macro-generated documentation.
 
 Ref: The rustdoc book, documentation tests
 (https://doc.rust-lang.org/rustdoc/write-documentation/documentation-tests.html);
-Google Rust Style Guide, when and how to write documentation
-(https://google.github.io/styleguide/rustguide.html).
+Rust API Guidelines C-FAILURE, panic and safety sections
+(https://rust-lang.github.io/api-guidelines/documentation.html). When a doc
+comment is warranted is a house rule (no external source).
 
 ## Testing
 
@@ -382,8 +385,8 @@ are house rules.
   hook. Add a small, explicit, cherry-picked set of pedantic/nursery/
   restriction lints via Cargo's `[lints.clippy]` table (stable since 1.74) —
   `clippy::unwrap_used`, `clippy::expect_used` (outside `#[cfg(test)]`),
-  `clippy::missing_errors_doc`, `clippy::dbg_macro`, `clippy::todo`,
-  `clippy::unimplemented` are a reasonable starting set. This reinforces,
+  `clippy::dbg_macro`, `clippy::todo`, `clippy::unimplemented` are a
+  reasonable starting set. This reinforces,
   rather than restates, the `unwrap()` anti-pattern below — the lint makes
   it a compile-time-visible warning instead of a code-review catch.
 - NEVER blanket-enable `clippy::pedantic` or `clippy::nursery` as whole
@@ -412,9 +415,10 @@ are house rules.
   project has a documented, narrowly-scoped exception: `forbid` cannot be
   locally overridden by `#[allow(unsafe_code)]` (that's the point), so a
   real exception means downgrading the crate-wide lint to `deny` instead.
-- Lints added for the Google Rust Style Guide rules: `[lints.rust]
-  missing_docs` (library crates consumed by other teams only, like
-  `exhaustive_enums` below; the template ships it commented out);
+- `missing_docs` and `clippy::missing_errors_doc` stay off: each demands a doc
+  comment on every public item (or every `Result`-returning one), against the
+  Documentation rule above.
+- Lints added for the Google Rust Style Guide rules:
   `missing_panics_doc`, `fn_params_excessive_bools` (bool
   flags), `ref_option` (`&Option<T>` params), `needless_for_each` (all
   pedantic); `string_add`, `undocumented_unsafe_blocks` (only live under the `unsafe_code`
