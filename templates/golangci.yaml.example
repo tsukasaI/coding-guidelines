@@ -96,7 +96,7 @@ linters:
 
     revive:
       rules:
-        # revive's 23 default rules, listed explicitly because setting
+        # revive's default rules (defaults.toml), listed explicitly because setting
         # `settings.revive.rules` at all replaces the defaults rather than
         # adding to them.
         - name: blank-imports
