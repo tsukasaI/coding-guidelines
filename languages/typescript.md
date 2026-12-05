@@ -57,7 +57,9 @@ Choosing Compiler Options
 - `oxlint` + `oxfmt` are the default lint/format stack — Rust-based, with
   native React and React Hooks rules (no gap for plain TS/React). Format
   and lint both MUST fail the pre-commit hook on any warning, not only
-  errors (see `patterns/tooling.md`).
+  errors (see `patterns/tooling.md`). One exception: oxfmt write mode,
+  under the conditions in `patterns/tooling.md` "Maximal strictness
+  stance".
 - Type-aware linting runs through `tsgolint`, which works with the TS7
   baseline without the 6.x carve-out. The oxlint-vs-`typescript-eslint`
   rationale, the plugin-layer caveat, and Biome's fallback role are in
@@ -221,6 +223,16 @@ the `satisfies` operator
     whose JSON schema validates the request needs no extra schema; an
     `openapi-fetch` response from a third party does, because its generated
     type only states what the wire promised.
+  - Exception, only where the module must stay dependency-free (e.g. a pure
+    core meant to be portable): a hand-written parser MAY replace the schema
+    library. "Dependency-free" is a checkable fact: the package's runtime
+    `dependencies` in `package.json` are empty AND that policy is recorded
+    in the project's CLAUDE.md or README. A project that merely has not
+    installed a schema library does not qualify. Conditions, all of them:
+    exactly one parser per boundary; its input is typed `unknown`; it
+    returns a `Result` with typed errors and never throws; it uses no `as`
+    casts; it drops unknown keys; and table tests cover it, malformed input
+    included.
   - Sources the project controls and checks at build time (e.g. pgtyped rows
     typed against the project's own DB schema): the generated type is the wire
     type and the domain constructor/parse function is the parse; no extra
@@ -251,7 +263,8 @@ defining schemas (https://zod.dev/api) and inferring types
 (https://zod.dev/basics); Valibot (https://valibot.dev/); Fastify,
 validation and serialization
 (https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/).
-The untrusted-versus-controlled-source split is a house rule.
+The untrusted-versus-controlled-source split and the dependency-free parser
+exception are house rules.
 
 ## Error handling
 
@@ -308,7 +321,10 @@ type-level assertion bullet only. The rest is house rule.
    combinations unrepresentable.
 4. **Hand-rolled boundary checks** (`if (typeof body.email === "string")`)
    drifting from the type they claim to guarantee. One schema per boundary,
-   type inferred from it.
+   type inferred from it. Besides a schema library, the accepted forms are
+   listed under "Boundaries and validation": a framework's schema (e.g.
+   Fastify JSON schema), build-time-checked generated types for controlled
+   sources, and the dependency-free single-parser exception.
 5. **TS `enum`, `namespace`, and CommonJS patterns** (`require`, `module.exports`,
    default-export objects as pseudo-modules) in new code. ESM named exports,
    literal unions, plain objects.

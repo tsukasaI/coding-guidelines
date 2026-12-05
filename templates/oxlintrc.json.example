@@ -89,6 +89,49 @@
       }
     ]
   },
+  // Example (commented out): enforce "the domain imports nothing from the
+  // edges" (principles.md "Dependency direction"). Adjust the globs to the
+  // project's layout; the package list is illustrative, not exhaustive.
+  // The `files` glob assumes a layer-first layout (`src/domain/`); for a
+  // feature-first layout use `"files": ["src/*/domain/**"]` instead.
+  // "overrides": [
+  //   {
+  //     "files": ["src/domain/**"],
+  //     "rules": {
+  //       // An override's `no-restricted-imports` replaces the base rule's
+  //       // options, it does not merge with them. The base `**/internal/**`
+  //       // group is therefore repeated below on purpose.
+  //       "eslint/no-restricted-imports": [
+  //         "error",
+  //         {
+  //           "paths": [
+  //             { "name": "fastify", "message": "domain must not import frameworks" }
+  //           ],
+  //           "patterns": [
+  //             {
+  //               "group": ["**/internal/**"],
+  //               "message": "deep import into another feature's internals; use its public surface"
+  //             },
+  //             {
+  //               "group": ["**/adapters/**", "**/http/**", "**/db/**"],
+  //               "message": "domain must not import from the edges"
+  //             },
+  //             {
+  //               "group": ["node:*", "node:*/**", "fs", "fs/**"],
+  //               "message": "domain must not do I/O"
+  //             }
+  //           ]
+  //         }
+  //       ],
+  //       // `Date` is optional: ban it too if the clock is a port.
+  //       "eslint/no-restricted-globals": [
+  //         "error",
+  //         { "name": "fetch", "message": "I/O belongs in an adapter" },
+  //         { "name": "process", "message": "read config at the edge" }
+  //       ]
+  //     }
+  //   }
+  // ],
   "env": {
     "builtin": true
   }

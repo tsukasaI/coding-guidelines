@@ -96,6 +96,13 @@ plugin layer proves unstable for a project — not a co-equal default.
 Maturity, coverage numbers, and dates are in "Tool status"; re-check them on
 version bumps, same as the config-schema caveat in the oxlint template.
 
+A project MAY enforce "the domain imports nothing from the edges"
+(principles.md "Dependency direction") mechanically: scope
+`no-restricted-imports` and `no-restricted-globals` to the domain directory
+with an `overrides` entry (`src/domain/**` layer-first, `src/*/domain/**`
+feature-first); see the commented example in
+`templates/oxlintrc.json.example`.
+
 ## Tool status (as of: per row)
 
 The single home for dated tool-status facts. Other files point here; update
@@ -153,7 +160,10 @@ project that wants further type-aware rules adds them itself.
   catch versus which still rely on code review.
 - Some rules are architectural judgment calls with no tool (dependency
   direction, "consumer owns the port", DI-container bans). Those stay
-  prose-only; don't invent a fake enforcement tag for them.
+  prose-only; don't invent a fake enforcement tag for them. (Dependency
+  direction is only partly mechanical: Go's `depguard` rule is tagged in
+  `languages/go.md`; the oxlint `overrides` example above is opt-in and
+  bans only listed imports, so the TypeScript rule carries no tag.)
 - A directory-naming ban (Go's `pkg/`, TypeScript's `src/utils/`-by-kind)
   has no linter equivalent, existing linters check import paths and
   identifiers, not directory names. Enforce these with a plain glob-scoped
@@ -174,10 +184,21 @@ project that wants further type-aware rules adds them itself.
   `languages/rust.md`) are too slow or tool-heavy for pre-commit, not
   optional. A project without CI MUST run them from a lefthook `pre-push`
   job instead (commented examples in `templates/lefthook.yaml.example`).
-- Deliberate exceptions to the zero-warnings gate, both by decision:
+- Deliberate exceptions to the zero-warnings gate, each by decision:
   - `gofumpt` auto-fixes (`-w` + `stage_fixed`) instead of failing: its
     rewrite is deterministic and semantics-free, so auto-fixing loses
     nothing and saves a round trip.
+  - `oxfmt` MAY run in write mode with `stage_fixed: true` instead of
+    `--check`, only if (a) the oxfmt version is pinned exactly (no range) in
+    `package.json`, and (b) the format job and every job that reads the
+    same files (oxlint, and eslint/`svelte-check` where present) sit in one
+    `piped: true` group, format first, so no linter reads a file
+    mid-rewrite (in parallel it would). CI, where present, keeps
+    `oxfmt --check`: write mode exits 0, so a copied write-mode command
+    would never fail there. oxfmt is beta (see "Tool status"), so it is not
+    assumed semantics-free: its output is deterministic for a pinned
+    version, and the pin is what makes the auto-fix reviewable. See the
+    commented piped example in `templates/lefthook.yaml.example`.
   - `cargo-deny` `bans.multiple-versions = "warn"`
     (`templates/deny.toml.example`): duplicate transitive versions are often
     unfixable by the project itself, so they warn instead of blocking.

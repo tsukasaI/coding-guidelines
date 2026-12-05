@@ -167,9 +167,10 @@ where they cost nothing and skips premature generality.
   inherent method alongside the trait impl is fine. Pair an important `From`
   impl with a named constructor (`from_foo()`) so call sites can be explicit.
 - `#[derive]` whenever the derived impl is correct; NEVER hand-write what a
-  derive produces. Trait choice: `Copy` only if the type will stay `Copy`
-  (error enums without payloads usually can); `Clone` for everything except
-  handles to external resources; `Default` when a default state exists
+  derive produces (the one exception is the dependency-free error impls
+  under "Error handling"). Trait choice: `Copy` only if the type will stay
+  `Copy` (error enums without payloads usually can); `Clone` for everything
+  except handles to external resources; `Default` when a default state exists
   (always for all-public-field options structs); `PartialEq`/`PartialOrd`
   unless total equality/order really holds, then add `Eq`/`Ord`; `Hash` +
   `Eq` for types likely to be map keys.
@@ -229,7 +230,12 @@ Rust features (https://google.github.io/styleguide/rustguide.html).
   the default for any function that can fail ("To panic! or Not to panic!").
 - Library-style crates (domain, adapters, anything with callers that branch)
   define dedicated error types with `thiserror`. Application edges (`main`,
-  handlers, CLI commands) MAY use `anyhow`, adding context per hop.
+  handlers, CLI commands) MAY use `anyhow`, adding context per hop. A crate
+  whose `[dependencies]` is empty and whose CLAUDE.md or README records
+  that as policy (typically the domain crate) MAY hand-write the impls
+  `thiserror` would generate, with the same shape: one error enum per
+  seam, a `Display` per variant, and `source()` returning the wrapped
+  cause.
 - `panic!`/`unwrap`/`expect` are for bugs and broken invariants only. NEVER
   unwrap on I/O, parsing, or any input-derived path. `expect("reason")` is
   acceptable where the invariant is locally provable — say why in the message.
@@ -272,7 +278,8 @@ Ref: The Rust Book ch. 9.2
 and ch. 9.3
 (https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html);
 thiserror (https://docs.rs/thiserror) and anyhow (https://docs.rs/anyhow)
-docs ("library" vs "application" framing is the crates' own).
+docs ("library" vs "application" framing is the crates' own). The
+dependency-free hand-written-impl allowance is a house rule.
 
 ## Implementation
 
