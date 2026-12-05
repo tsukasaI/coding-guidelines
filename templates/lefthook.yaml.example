@@ -76,6 +76,20 @@ pre-commit:
       # (Svelte) add a separate `npx --no -- svelte-check` job instead.
       # --deny-warnings: a rule downgraded to "warn" must still fail the hook
       run: npx --no -- oxlint --type-aware --type-check --deny-warnings -c .oxlintrc.json {staged_files}
+    # Alternative to ts-format + ts-lint above: replaces those two jobs when
+    # the project opts into oxfmt auto-fix. Requires an exactly pinned oxfmt
+    # version (patterns/tooling.md "Maximal strictness stance"). piped, so
+    # oxlint never reads a file oxfmt is rewriting.
+    # - name: ts
+    #   glob: "*.{ts,tsx,mts,cts,svelte}"
+    #   group:
+    #     piped: true
+    #     jobs:
+    #       - name: ts-format
+    #         run: npx --no -- oxfmt -c .oxfmtrc.json {staged_files}
+    #         stage_fixed: true
+    #       - name: ts-lint
+    #         run: npx --no -- oxlint --type-aware --type-check --deny-warnings -c .oxlintrc.json {staged_files}
     - name: eslint
       # Svelte projects only: eslint-plugin-svelte stays on ESLint
       # (patterns/tooling.md "Framework gaps"). Solid runs eslint-plugin-solid
