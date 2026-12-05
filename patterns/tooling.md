@@ -96,10 +96,12 @@ plugin layer proves unstable for a project — not a co-equal default.
 Maturity, coverage numbers, and dates are in "Tool status"; re-check them on
 version bumps, same as the config-schema caveat in the oxlint template.
 
-To enforce "the domain imports nothing from the edges" (principles.md
-"Dependency direction") mechanically, scope `no-restricted-imports` and
-`no-restricted-globals` to the domain directory with an `overrides` entry;
-see the commented example in `templates/oxlintrc.json.example`.
+A project MAY enforce "the domain imports nothing from the edges"
+(principles.md "Dependency direction") mechanically: scope
+`no-restricted-imports` and `no-restricted-globals` to the domain directory
+with an `overrides` entry (`src/domain/**` layer-first, `src/*/domain/**`
+feature-first); see the commented example in
+`templates/oxlintrc.json.example`.
 
 ## Tool status (as of: per row)
 
@@ -158,7 +160,10 @@ project that wants further type-aware rules adds them itself.
   catch versus which still rely on code review.
 - Some rules are architectural judgment calls with no tool (dependency
   direction, "consumer owns the port", DI-container bans). Those stay
-  prose-only; don't invent a fake enforcement tag for them.
+  prose-only; don't invent a fake enforcement tag for them. (Dependency
+  direction is only partly mechanical: the oxlint `overrides` example above
+  can ban specific imports in the domain, but it is opt-in and does not
+  check the direction in general, so it carries no tag.)
 - A directory-naming ban (Go's `pkg/`, TypeScript's `src/utils/`-by-kind)
   has no linter equivalent, existing linters check import paths and
   identifiers, not directory names. Enforce these with a plain glob-scoped
@@ -183,8 +188,14 @@ project that wants further type-aware rules adds them itself.
   - `gofumpt` auto-fixes (`-w` + `stage_fixed`) instead of failing: its
     rewrite is deterministic and semantics-free, so auto-fixing loses
     nothing and saves a round trip.
-  - `oxfmt` MAY likewise run in write mode with `stage_fixed: true` instead
-    of `--check`, for the same reason (deterministic, semantics-free).
+  - `oxfmt` MAY run in write mode with `stage_fixed: true` instead of
+    `--check`, only if (a) the oxfmt version is pinned exactly (no range) in
+    `package.json`, and (b) the format and lint jobs sit in a `piped: true`
+    group, so the linter never reads a file mid-rewrite (in parallel it
+    would). oxfmt is beta (see "Tool status"), so it is not assumed
+    semantics-free: its output is deterministic for a pinned version, and
+    the pin is what makes the auto-fix reviewable. See the commented piped
+    example in `templates/lefthook.yaml.example`.
   - `cargo-deny` `bans.multiple-versions = "warn"`
     (`templates/deny.toml.example`): duplicate transitive versions are often
     unfixable by the project itself, so they warn instead of blocking.

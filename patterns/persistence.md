@@ -12,11 +12,13 @@ truth; typed access code is generated from them (`patterns/codegen.md`).
   adapter-internal; converting a row into a domain value is a parse — it goes
   through the domain constructor and can fail (a corrupt row is a boundary
   error, not a panic).
-  - A read path that aggregates or lists rows MAY skip a row whose stored
-    JSON column fails to parse (and SHOULD log it), so one corrupt row does
-    not break the whole read. A path that writes a value derived from stored
-    data back MUST parse strictly and fail without writing; NEVER substitute
-    a default there, because the default would overwrite real data.
+  - A list/display read MAY skip a row whose stored JSON fails to parse, so
+    one corrupt row does not break the whole view; the skipped row MUST be
+    logged with the row's key. A read whose aggregate is presented or used
+    as a correct total, or whose result feeds a decision or a write, MUST
+    fail instead of skipping. NEVER substitute a default for an unparseable
+    stored value, on any path: the default would pass for real data. A write
+    path MUST NOT be built on the result of a row-skipping read.
 - Read models MAY bypass the domain: a report/list view gets its own small
   read port returning purpose-built DTOs. Do not reconstruct aggregates just
   to flatten them again.

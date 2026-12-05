@@ -223,10 +223,14 @@ the `satisfies` operator
     type only states what the wire promised.
   - Exception, only where the module must stay dependency-free (e.g. a pure
     core meant to be portable): a hand-written parser MAY replace the schema
-    library, under all of these conditions. Exactly one parser per boundary;
-    its input is typed `unknown`; it returns a `Result` with typed errors and
-    never throws; it uses no `as` casts; it drops unknown keys; and table
-    tests cover it, malformed input included.
+    library. "Dependency-free" is a checkable fact: the package's runtime
+    `dependencies` in `package.json` are empty AND that policy is recorded
+    in the project's CLAUDE.md or README. A project that merely has not
+    installed a schema library does not qualify. Conditions, all of them:
+    exactly one parser per boundary; its input is typed `unknown`; it
+    returns a `Result` with typed errors and never throws; it uses no `as`
+    casts; it drops unknown keys; and table tests cover it, malformed input
+    included.
   - Sources the project controls and checks at build time (e.g. pgtyped rows
     typed against the project's own DB schema): the generated type is the wire
     type and the domain constructor/parse function is the parse; no extra
@@ -315,8 +319,10 @@ type-level assertion bullet only. The rest is house rule.
    combinations unrepresentable.
 4. **Hand-rolled boundary checks** (`if (typeof body.email === "string")`)
    drifting from the type they claim to guarantee. One schema per boundary,
-   type inferred from it (the dependency-free single-parser exception under
-   "Boundaries and validation" is the only alternative).
+   type inferred from it. The accepted forms are listed under "Boundaries
+   and validation": a framework's schema (e.g. Fastify JSON schema),
+   build-time-checked generated types for controlled sources, and the
+   dependency-free single-parser exception.
 5. **TS `enum`, `namespace`, and CommonJS patterns** (`require`, `module.exports`,
    default-export objects as pseudo-modules) in new code. ESM named exports,
    literal unions, plain objects.
