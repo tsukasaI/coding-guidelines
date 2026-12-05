@@ -79,10 +79,19 @@ never-edit-an-applied-migration rules are house rules.
 | Go | sqlc (typed Go generated from SQL) on pgx | golang-migrate or goose |
 | Rust | sqlx `query!`/`query_as!` (compile-time checked; commit the `.sqlx` offline data from `cargo sqlx prepare`) | `sqlx::migrate!` with `migrations/` |
 | TypeScript | pgtyped (types generated from SQL queries); kysely as the typed query builder where queries must be composed dynamically | any versioned-SQL runner; keep files in `migrations/` |
+| Cloudflare D1 (TS, Rust) | hand-written SQL via `db.prepare(sql).bind(...)` (TS) / `D1Database::prepare(..).bind(&[..])` (`worker` crate) | numbered SQL files, `wrangler d1 migrations apply` (`migrations_dir`) |
 
 - All three follow the same rule: SQL is written by hand and checked against
   the real schema; the typed access layer is generated, NEVER hand-rolled
   string concatenation. Generated-code handling rules: `patterns/codegen.md`.
+- Exception, Cloudflare D1: no query generator targets it (sqlx has no D1
+  driver and does not build for Workers' Wasm; pgtyped is Postgres-only). Hand-written `prepare(..).bind(..)` is allowed there
+  under these rules: every value is bound; SQL text comes only from
+  constants, NEVER interpolated input; row types are declared in the adapter
+  next to the query (TS projects MAY generate row types from the schema,
+  e.g. kysely-codegen, and use only the types).
+- D1 has no interactive transactions: a multi-statement atomic write is one
+  `db.batch([...])` call, which is the transaction (see Transactions).
 
 - pgtyped's release activity: see "Tool status" in `patterns/tooling.md`
   before adopting it in a new project.
@@ -90,7 +99,10 @@ never-edit-an-applied-migration rules are house rules.
 Ref: sqlc (https://docs.sqlc.dev/en/latest/); sqlx offline mode
 (https://docs.rs/sqlx/latest/sqlx/macro.query.html) and `migrate!`
 (https://docs.rs/sqlx/latest/sqlx/macro.migrate.html); PgTyped
-(https://pgtyped.dev/); OWASP SQL Injection Prevention Cheat Sheet
+(https://pgtyped.dev/); D1 Worker API
+(https://developers.cloudflare.com/d1/worker-api/d1-database/) and D1
+migrations (https://developers.cloudflare.com/d1/reference/migrations/);
+OWASP SQL Injection Prevention Cheat Sheet
 (https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html).
 
 ## Anti-patterns AI agents produce around persistence
@@ -103,6 +115,7 @@ Ref: sqlc (https://docs.sqlc.dev/en/latest/); sqlx offline mode
 3. **Repository-per-table with CRUD×N**: mechanical `GetX/SaveX/DeleteX` for
    every table. Ports exist per aggregate and per consumer need.
 4. **Hand-built SQL strings** with interpolated input: NEVER do this
-   (injection); parameterize, or better, use the generated query layer.
+   (injection); parameterize, or better, use the generated query layer
+   (on D1, bound parameters over constant SQL).
 5. **Editing an applied migration** to "fix" it. Applied migrations are
    history; write the next one.

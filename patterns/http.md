@@ -86,9 +86,18 @@ Trace-context propagation and the consumer-owned client port are house rules.
 | Rust | axum (tower middleware, `IntoResponse`, `with_graceful_shutdown`) | reqwest with `.timeout(..)`; generated client via progenitor |
 | TypeScript | Fastify (JSON-schema-validated routes) or Hono; validation per `languages/typescript.md` boundaries | `fetch` + `AbortSignal.timeout(..)`; typed client via openapi-fetch |
 
+- Cloudflare Workers (TS or Rust): the platform's `fetch` handler is the
+  server, so there is no axum or Fastify. Request-size and CPU-time limits
+  come from the platform, which satisfies the server-timeout rules. Outbound
+  calls still need an explicit timeout (`AbortSignal.timeout(ms)` in TS;
+  `AbortController`/`AbortSignal` with the `worker` crate's `Fetch` in Rust).
+  Keep one error-to-status mapping.
+
 Ref: Routing Enhancements for Go 1.22 (https://go.dev/blog/routing-enhancements);
 axum (https://docs.rs/axum); Fastify (https://fastify.dev/); Hono
-(https://hono.dev/).
+(https://hono.dev/); Workers limits
+(https://developers.cloudflare.com/workers/platform/limits/) and `fetch`
+handler (https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/).
 
 ## Anti-patterns AI agents produce around HTTP
 
