@@ -57,7 +57,9 @@ Choosing Compiler Options
 - `oxlint` + `oxfmt` are the default lint/format stack — Rust-based, with
   native React and React Hooks rules (no gap for plain TS/React). Format
   and lint both MUST fail the pre-commit hook on any warning, not only
-  errors (see `patterns/tooling.md`).
+  errors (see `patterns/tooling.md`). One exception: oxfmt write mode,
+  under the conditions in `patterns/tooling.md` "Maximal strictness
+  stance".
 - Type-aware linting runs through `tsgolint`, which works with the TS7
   baseline without the 6.x carve-out. The oxlint-vs-`typescript-eslint`
   rationale, the plugin-layer caveat, and Biome's fallback role are in
@@ -319,10 +321,10 @@ type-level assertion bullet only. The rest is house rule.
    combinations unrepresentable.
 4. **Hand-rolled boundary checks** (`if (typeof body.email === "string")`)
    drifting from the type they claim to guarantee. One schema per boundary,
-   type inferred from it. The accepted forms are listed under "Boundaries
-   and validation": a framework's schema (e.g. Fastify JSON schema),
-   build-time-checked generated types for controlled sources, and the
-   dependency-free single-parser exception.
+   type inferred from it. Besides a schema library, the accepted forms are
+   listed under "Boundaries and validation": a framework's schema (e.g.
+   Fastify JSON schema), build-time-checked generated types for controlled
+   sources, and the dependency-free single-parser exception.
 5. **TS `enum`, `namespace`, and CommonJS patterns** (`require`, `module.exports`,
    default-export objects as pseudo-modules) in new code. ESM named exports,
    literal unions, plain objects.

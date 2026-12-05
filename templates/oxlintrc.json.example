@@ -117,7 +117,7 @@
   //               "message": "domain must not import from the edges"
   //             },
   //             {
-  //               "group": ["node:*", "fs", "fs/*"],
+  //               "group": ["node:*", "node:*/**", "fs", "fs/**"],
   //               "message": "domain must not do I/O"
   //             }
   //           ]

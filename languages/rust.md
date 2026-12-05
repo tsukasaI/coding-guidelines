@@ -231,10 +231,11 @@ Rust features (https://google.github.io/styleguide/rustguide.html).
 - Library-style crates (domain, adapters, anything with callers that branch)
   define dedicated error types with `thiserror`. Application edges (`main`,
   handlers, CLI commands) MAY use `anyhow`, adding context per hop. A crate
-  whose `[dependencies]` is empty by policy (typically the domain crate)
-  MAY hand-write the impls `thiserror` would generate, with the same shape:
-  one error enum per seam, a `Display` per variant, and `source()`
-  returning the wrapped cause.
+  whose `[dependencies]` is empty and whose CLAUDE.md or README records
+  that as policy (typically the domain crate) MAY hand-write the impls
+  `thiserror` would generate, with the same shape: one error enum per
+  seam, a `Display` per variant, and `source()` returning the wrapped
+  cause.
 - `panic!`/`unwrap`/`expect` are for bugs and broken invariants only. NEVER
   unwrap on I/O, parsing, or any input-derived path. `expect("reason")` is
   acceptable where the invariant is locally provable — say why in the message.

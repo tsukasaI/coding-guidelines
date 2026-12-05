@@ -161,9 +161,9 @@ project that wants further type-aware rules adds them itself.
 - Some rules are architectural judgment calls with no tool (dependency
   direction, "consumer owns the port", DI-container bans). Those stay
   prose-only; don't invent a fake enforcement tag for them. (Dependency
-  direction is only partly mechanical: the oxlint `overrides` example above
-  can ban specific imports in the domain, but it is opt-in and does not
-  check the direction in general, so it carries no tag.)
+  direction is only partly mechanical: Go's `depguard` rule is tagged in
+  `languages/go.md`; the oxlint `overrides` example above is opt-in and
+  bans only listed imports, so the TypeScript rule carries no tag.)
 - A directory-naming ban (Go's `pkg/`, TypeScript's `src/utils/`-by-kind)
   has no linter equivalent, existing linters check import paths and
   identifiers, not directory names. Enforce these with a plain glob-scoped
@@ -190,12 +190,15 @@ project that wants further type-aware rules adds them itself.
     nothing and saves a round trip.
   - `oxfmt` MAY run in write mode with `stage_fixed: true` instead of
     `--check`, only if (a) the oxfmt version is pinned exactly (no range) in
-    `package.json`, and (b) the format and lint jobs sit in a `piped: true`
-    group, so the linter never reads a file mid-rewrite (in parallel it
-    would). oxfmt is beta (see "Tool status"), so it is not assumed
-    semantics-free: its output is deterministic for a pinned version, and
-    the pin is what makes the auto-fix reviewable. See the commented piped
-    example in `templates/lefthook.yaml.example`.
+    `package.json`, and (b) the format job and every job that reads the
+    same files (oxlint, and eslint/`svelte-check` where present) sit in one
+    `piped: true` group, format first, so no linter reads a file
+    mid-rewrite (in parallel it would). CI, where present, keeps
+    `oxfmt --check`: write mode exits 0, so a copied write-mode command
+    would never fail there. oxfmt is beta (see "Tool status"), so it is not
+    assumed semantics-free: its output is deterministic for a pinned
+    version, and the pin is what makes the auto-fix reviewable. See the
+    commented piped example in `templates/lefthook.yaml.example`.
   - `cargo-deny` `bans.multiple-versions = "warn"`
     (`templates/deny.toml.example`): duplicate transitive versions are often
     unfixable by the project itself, so they warn instead of blocking.
