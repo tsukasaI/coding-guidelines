@@ -38,11 +38,26 @@ variable (https://lefthook.dev/usage/envs/LEFTHOOK/; `LEFTHOOK`,
   both were deprecated in v8.19.0 (hidden from `--help`, still functional,
   but not the interface new setups should standardize on) in favor of the
   `git`/`dir`/`stdin` subcommands. A full-tree audit (e.g. onboarding an
-  existing repo) uses `gitleaks dir . -c .gitleaks.toml`.
-- Config lives in `.gitleaks.toml`: `[extend] useDefault = true` to keep
+  existing repo) uses `gitleaks dir . -c .gitleaks.toml` (with a shared
+  config: `-c <path> --ignore-gitleaks-allow`).
+- By default, config lives in `.gitleaks.toml`: `[extend] useDefault = true` to keep
   the built-in rule set, plus project-specific custom `[[rules]]` and an
   `[[allowlists]]` entry for known non-secrets (test fixtures, documented example
   keys) — NEVER for a real leaked credential (rotate it instead).
+- Alternative: a shared config kept outside the repo (e.g. one installed by
+  the owner's dotfiles at `~/.config/gitleaks/gitleaks.toml`), passed as
+  `gitleaks git --staged --redact --config <path> --ignore-gitleaks-allow`.
+  `--config` outranks a repo `.gitleaks.toml`, so the project ships none and
+  a repo config cannot weaken the rules; `--ignore-gitleaks-allow` disables
+  inline `gitleaks:allow` comments. Two in-repo bypasses remain: a
+  `.gitleaksignore` of finding fingerprints at the repo root is still read,
+  and the hook file itself is in the repo, so review changes to either. The
+  shared file keeps `[extend] useDefault = true`, and fixture allowlists go
+  there, where they apply to every repo that uses it. Every machine and
+  cloud session that runs the hook MUST have the shared file; CI scans the
+  pushed range (`gitleaks git`, or `gitleaks dir`) with the same flags,
+  since `--staged` sees nothing there. Record the choice in the project's
+  `CLAUDE.md`.
 - Test paths are scanned like any other path: the template allowlists no
   directories or file globs. A dummy value in a test is allowlisted by that
   specific value (`regexes` / `stopwords`, see the commented example in
