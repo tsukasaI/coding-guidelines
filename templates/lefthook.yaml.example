@@ -15,6 +15,9 @@ pre-commit:
   parallel: true
   jobs:
     - name: gitleaks
+      # Repo config (.gitleaks.toml). With a shared config outside the repo
+      # (patterns/tooling.md "Secret scanning"), use instead:
+      # gitleaks git --staged --redact --config "$HOME/.config/gitleaks/gitleaks.toml" --ignore-gitleaks-allow
       run: gitleaks git --staged --redact
 
     - name: go
@@ -97,24 +100,24 @@ pre-commit:
 #
 # pre-push:
 #   parallel: true
-#   commands:
-#     rust-deny:
+#   jobs:
+#     - name: rust-deny
 #       glob: "{Cargo.toml,Cargo.lock,deny.toml}"
 #       run: cargo deny check
-#     rust-audit:
+#     - name: rust-audit
 #       glob: "{Cargo.toml,Cargo.lock}"
 #       run: cargo audit
 #     # Generic codegen drift check (patterns/codegen.md): regenerate, then
 #     # fail if the committed output differs. Replace `make generate` with the
 #     # project's generator command (e.g. `sqlc generate`).
-#     codegen-drift:
+#     - name: codegen-drift
 #       run: make generate && git diff --exit-code
 #     # Spec lint (patterns/codegen.md), e.g. spectral:
-#     # openapi-lint:
+#     # - name: openapi-lint
 #     #   glob: "openapi/**"
 #     #   run: npx --no -- spectral lint openapi/openapi.yaml
 #     # Breaking-change gate (patterns/codegen.md): compare the changed spec
 #     # with the base revision, e.g. oasdiff. Replace the base ref and path.
-#     # openapi-breaking:
+#     # - name: openapi-breaking
 #     #   glob: "openapi/**"
 #     #   run: git show origin/main:openapi/openapi.yaml > /tmp/base-openapi.yaml && oasdiff breaking /tmp/base-openapi.yaml openapi/openapi.yaml --fail-on ERR

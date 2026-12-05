@@ -43,6 +43,15 @@ variable (https://lefthook.dev/usage/envs/LEFTHOOK/; `LEFTHOOK`,
   the built-in rule set, plus project-specific custom `[[rules]]` and an
   `[[allowlists]]` entry for known non-secrets (test fixtures, documented example
   keys) — NEVER for a real leaked credential (rotate it instead).
+- Alternative: a shared config kept outside the repo (e.g. one installed by
+  the owner's dotfiles at `~/.config/gitleaks/gitleaks.toml`), passed as
+  `gitleaks git --staged --redact --config <path> --ignore-gitleaks-allow`.
+  `--config` outranks a repo `.gitleaks.toml`, so the project ships none, and
+  a change inside the scanned repo cannot weaken its own scan;
+  `--ignore-gitleaks-allow` closes the other in-repo bypass, inline
+  `gitleaks:allow` comments. Every environment that runs the hook (each
+  clone, cloud session, CI) MUST have the shared file; record the choice in
+  the project's `CLAUDE.md`.
 - Test paths are scanned like any other path: the template allowlists no
   directories or file globs. A dummy value in a test is allowlisted by that
   specific value (`regexes` / `stopwords`, see the commented example in
