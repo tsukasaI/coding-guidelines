@@ -150,6 +150,9 @@ errors at layer boundaries and the handle-once rule are house rules.
 - Prefer fakes (in-memory implementations with real behavior) over
   record/replay mocks. A fake survives refactors; an expectation script
   re-states the implementation.
+- At an I/O seam, a real local instance of the dependency (a local DB, an
+  official emulator or test pool) is an acceptable alternative to a fake when
+  it is fast and deterministic; mocking internals stays banned.
 - Test behavior, not implementation: assert on outputs and observable state
   transitions, not on which internal methods were called.
 - The domain, being pure, SHOULD be tested with plain unit tests and no test
@@ -162,7 +165,8 @@ Ref: Test Behavior, Not Implementation
 Prefer Testing Public APIs Over Implementation-Detail Classes
 (https://testing.googleblog.com/2015/01/testing-on-toilet-prefer-testing-public.html);
 Software Engineering at Google ch. 13, Test Doubles
-(https://abseil.io/resources/swe-book/html/ch13.html).
+(https://abseil.io/resources/swe-book/html/ch13.html). The real-instance
+allowance at I/O seams is a house rule.
 
 ## Simplicity
 

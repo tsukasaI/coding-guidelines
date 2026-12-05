@@ -89,6 +89,37 @@
       }
     ]
   },
+  // Example (commented out): enforce "the domain imports nothing from the
+  // edges" (principles.md "Dependency direction"). Adjust the globs to the
+  // project's layout; the package list is illustrative, not exhaustive.
+  // "overrides": [
+  //   {
+  //     "files": ["src/domain/**"],
+  //     "rules": {
+  //       "eslint/no-restricted-imports": [
+  //         "error",
+  //         {
+  //           "paths": [
+  //             { "name": "fastify", "message": "domain must not import frameworks" },
+  //             { "name": "node:fs", "message": "domain must not do I/O" }
+  //           ],
+  //           "patterns": [
+  //             {
+  //               "group": ["**/adapters/**", "**/http/**", "**/db/**"],
+  //               "message": "domain must not import from the edges"
+  //             }
+  //           ]
+  //         }
+  //       ],
+  //       // `Date` is optional: ban it too if the clock is a port.
+  //       "eslint/no-restricted-globals": [
+  //         "error",
+  //         { "name": "fetch", "message": "I/O belongs in an adapter" },
+  //         { "name": "process", "message": "read config at the edge" }
+  //       ]
+  //     }
+  //   }
+  // ],
   "env": {
     "builtin": true
   }

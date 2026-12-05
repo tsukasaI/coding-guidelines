@@ -96,6 +96,11 @@ plugin layer proves unstable for a project — not a co-equal default.
 Maturity, coverage numbers, and dates are in "Tool status"; re-check them on
 version bumps, same as the config-schema caveat in the oxlint template.
 
+To enforce "the domain imports nothing from the edges" (principles.md
+"Dependency direction") mechanically, scope `no-restricted-imports` and
+`no-restricted-globals` to the domain directory with an `overrides` entry;
+see the commented example in `templates/oxlintrc.json.example`.
+
 ## Tool status (as of: per row)
 
 The single home for dated tool-status facts. Other files point here; update
@@ -174,10 +179,12 @@ project that wants further type-aware rules adds them itself.
   `languages/rust.md`) are too slow or tool-heavy for pre-commit, not
   optional. A project without CI MUST run them from a lefthook `pre-push`
   job instead (commented examples in `templates/lefthook.yaml.example`).
-- Deliberate exceptions to the zero-warnings gate, both by decision:
+- Deliberate exceptions to the zero-warnings gate, each by decision:
   - `gofumpt` auto-fixes (`-w` + `stage_fixed`) instead of failing: its
     rewrite is deterministic and semantics-free, so auto-fixing loses
     nothing and saves a round trip.
+  - `oxfmt` MAY likewise run in write mode with `stage_fixed: true` instead
+    of `--check`, for the same reason (deterministic, semantics-free).
   - `cargo-deny` `bans.multiple-versions = "warn"`
     (`templates/deny.toml.example`): duplicate transitive versions are often
     unfixable by the project itself, so they warn instead of blocking.

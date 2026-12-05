@@ -221,6 +221,12 @@ the `satisfies` operator
     whose JSON schema validates the request needs no extra schema; an
     `openapi-fetch` response from a third party does, because its generated
     type only states what the wire promised.
+  - Exception, only where the module must stay dependency-free (e.g. a pure
+    core meant to be portable): a hand-written parser MAY replace the schema
+    library, under all of these conditions. Exactly one parser per boundary;
+    its input is typed `unknown`; it returns a `Result` with typed errors and
+    never throws; it uses no `as` casts; it drops unknown keys; and table
+    tests cover it, malformed input included.
   - Sources the project controls and checks at build time (e.g. pgtyped rows
     typed against the project's own DB schema): the generated type is the wire
     type and the domain constructor/parse function is the parse; no extra
@@ -251,7 +257,8 @@ defining schemas (https://zod.dev/api) and inferring types
 (https://zod.dev/basics); Valibot (https://valibot.dev/); Fastify,
 validation and serialization
 (https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/).
-The untrusted-versus-controlled-source split is a house rule.
+The untrusted-versus-controlled-source split and the dependency-free parser
+exception are house rules.
 
 ## Error handling
 
@@ -308,7 +315,8 @@ type-level assertion bullet only. The rest is house rule.
    combinations unrepresentable.
 4. **Hand-rolled boundary checks** (`if (typeof body.email === "string")`)
    drifting from the type they claim to guarantee. One schema per boundary,
-   type inferred from it.
+   type inferred from it (the dependency-free single-parser exception under
+   "Boundaries and validation" is the only alternative).
 5. **TS `enum`, `namespace`, and CommonJS patterns** (`require`, `module.exports`,
    default-export objects as pseudo-modules) in new code. ESM named exports,
    literal unions, plain objects.

@@ -229,7 +229,10 @@ Rust features (https://google.github.io/styleguide/rustguide.html).
   the default for any function that can fail ("To panic! or Not to panic!").
 - Library-style crates (domain, adapters, anything with callers that branch)
   define dedicated error types with `thiserror`. Application edges (`main`,
-  handlers, CLI commands) MAY use `anyhow`, adding context per hop.
+  handlers, CLI commands) MAY use `anyhow`, adding context per hop. A crate
+  that is deliberately dependency-free (typically the domain crate) MAY
+  hand-write `Display` and `std::error::Error` impls with the same shape
+  instead of `thiserror`.
 - `panic!`/`unwrap`/`expect` are for bugs and broken invariants only. NEVER
   unwrap on I/O, parsing, or any input-derived path. `expect("reason")` is
   acceptable where the invariant is locally provable — say why in the message.
@@ -272,7 +275,8 @@ Ref: The Rust Book ch. 9.2
 and ch. 9.3
 (https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html);
 thiserror (https://docs.rs/thiserror) and anyhow (https://docs.rs/anyhow)
-docs ("library" vs "application" framing is the crates' own).
+docs ("library" vs "application" framing is the crates' own). The
+dependency-free hand-written-impl allowance is a house rule.
 
 ## Implementation
 

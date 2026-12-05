@@ -12,6 +12,11 @@ truth; typed access code is generated from them (`patterns/codegen.md`).
   adapter-internal; converting a row into a domain value is a parse — it goes
   through the domain constructor and can fail (a corrupt row is a boundary
   error, not a panic).
+  - A read path that aggregates or lists rows MAY skip a row whose stored
+    JSON column fails to parse (and SHOULD log it), so one corrupt row does
+    not break the whole read. A path that writes a value derived from stored
+    data back MUST parse strictly and fail without writing; NEVER substitute
+    a default there, because the default would overwrite real data.
 - Read models MAY bypass the domain: a report/list view gets its own small
   read port returning purpose-built DTOs. Do not reconstruct aggregates just
   to flatten them again.
@@ -22,7 +27,8 @@ truth; typed access code is generated from them (`patterns/codegen.md`).
 Ref: Repository (https://martinfowler.com/eaaCatalog/repository.html); DDD
 Aggregate (https://martinfowler.com/bliki/DDD_Aggregate.html); CQRS
 (https://martinfowler.com/bliki/CQRS.html). The consumer-defined port and
-repository-per-aggregate-not-table rules are house rules.
+repository-per-aggregate-not-table rules and the corrupt-JSON-row rule are
+house rules.
 
 ## Transactions
 
