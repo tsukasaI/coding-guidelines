@@ -84,8 +84,9 @@ reviewable diffs instead of silently changing agent behavior.
 
 Per `patterns/tooling.md`, lint/format/pre-commit is mandatory: copy
 `templates/lefthook.yaml.example` → `lefthook.yaml` and
-`templates/gitleaks.toml.example` → `.gitleaks.toml` at the project root,
-then run `lefthook install`. Also copy or paste (per each template's own
+`templates/gitleaks.toml.example` → `.gitleaks.toml` at the project root
+(skip it when the project uses a shared gitleaks config, `patterns/tooling.md`
+"Secret scanning"), then run `lefthook install`. Also copy or paste (per each template's own
 header) the config template(s) for the project's stack:
 `golangci.yaml.example`; `cargo-lints.toml.example` + `clippy.toml.example` +
 `rustfmt.toml.example` + `deny.toml.example`; `oxlintrc.json.example` + `oxfmtrc.json.example` +
