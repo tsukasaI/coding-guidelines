@@ -119,7 +119,8 @@ rule are house rules.
 - Dependencies are function parameters — usually one `deps` object. Effectful
   modules export factories: `makeCheckout(deps): Checkout`. Pure modules
   export plain functions.
-- Per principles.md "Composition root": wiring happens in the entry file.
+- Per principles.md "Composition root": wiring happens in the entry file
+  (on Workers, the exported `fetch` handler).
   TypeScript-specific bans: decorator injection, module-level singletons that
   construct their own dependencies on import, and import-time side effects.
 - Ports are TypeScript interfaces (or object types).

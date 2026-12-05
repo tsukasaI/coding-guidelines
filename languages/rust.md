@@ -48,7 +48,8 @@ Rust Style Guide, code organization
 
 - Per principles.md "Composition root": wire everything in `main`,
   constructing concrete adapters and passing them into constructors. No
-  `lazy_static`/`OnceLock` service singletons.
+  `lazy_static`/`OnceLock` service singletons. On Workers the root is the
+  `#[event(fetch)]` function.
 - Ports are traits — defined ONLY at genuine seams: persistence, external
   services, clock, randomness. Everything else depends on concrete types.
 - Prefer generics (`struct Service<R: OrderRepo>`) over `dyn Trait` for ports:

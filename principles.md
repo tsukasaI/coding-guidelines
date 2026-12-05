@@ -72,6 +72,9 @@ port and minimal-port rules are house rules.
 
 - All wiring — constructing adapters, injecting them into services — MUST
   happen in the composition root (`main`, the server entry file, etc.).
+  On Cloudflare Workers the bindings (`env`) arrive per request, so the
+  composition root is the `fetch` handler, wiring adapters per request from
+  `env`; module-level singletons are still banned.
 - Dependencies MUST be passed explicitly (constructor arguments, function
   parameters, a deps object). NEVER resolve them from global mutable state,
   a service locator, or a DI container. Why: explicit wiring is readable,
