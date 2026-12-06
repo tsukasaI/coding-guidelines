@@ -53,8 +53,8 @@ frontmatter is the source of truth for which files trigger it. A
 project then imports only what extensions cannot select: `frontend/react.md`
 or `frontend/solid.md` (both use `.tsx`), `patterns/http.md` and
 `patterns/codegen.md`. Adapter code that the persistence globs do not match
-(other file names) is covered by the project's own rule or CLAUDE.md
-pointing to `patterns/persistence.md`.
+(other file names) needs a project rule (`.claude/rules/`, with `paths:`) or
+a CLAUDE.md line telling the agent to read `patterns/persistence.md`.
 
 **Ownership boundary.** This repo owns what code should look like: principles,
 language and framework conventions, patterns, and lint/format/CI settings. How
