@@ -320,7 +320,8 @@ Ref: Google Go Style Guide, best practices, test doubles
   excludes only the missing-comment findings (revive's "should have comment
   ... or be unexported" and "should have a package comment" texts,
   staticcheck ST1000), not golangci-lint's whole `comments` preset:
-  a comment that exists is still checked for form.
+  a comment that exists is still checked for form. General comment policy:
+  `comments.md`.
 - `linters.settings.govet.enable: [shadow]` catches shadowed variables. Keep it
   enabled per the maximal-strictness stance; suppress a single case with
   `//nolint:govet` plus a reason (see `nolintlint` below), don't disable
