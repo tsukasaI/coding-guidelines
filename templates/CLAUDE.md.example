@@ -21,9 +21,12 @@ Ref: https://code.claude.com/docs/en/memory
 
 Where the owner's dotfiles already link the guidelines into
 `~/.claude/rules/` (see README, "Auto-loading in Claude Code"), skip
-`principles.md`, the `languages/` files, `frontend/common.md` and
-`frontend/svelte.md`: they load on their own. Import only `frontend/react.md`
-or `frontend/solid.md` and the `patterns/` files the project needs.
+`principles.md`, the `languages/` files, `frontend/common.md`,
+`frontend/svelte.md`, `patterns/persistence.md` and `patterns/tooling.md`:
+they load on their own. Import only `frontend/react.md` or
+`frontend/solid.md` and the `patterns/http.md` / `patterns/codegen.md` the
+project needs, and point to `patterns/persistence.md` from adapter code its
+`paths:` globs do not match.
 
 ---
 

@@ -1,3 +1,11 @@
+---
+paths:
+  - "**/*.sql"
+  - "**/migrations/**"
+  - "**/*-store.ts"
+  - "**/d1.rs"
+---
+
 # Persistence
 
 Specializes `principles.md` for database access. Load with the language file

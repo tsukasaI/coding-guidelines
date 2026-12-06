@@ -1,3 +1,17 @@
+---
+paths:
+  - "**/lefthook.*"
+  - "**/.oxlintrc.json"
+  - "**/.oxfmtrc.json"
+  - "**/clippy.toml"
+  - "**/deny.toml"
+  - "**/rustfmt.toml"
+  - "**/.gitleaks.toml"
+  - "**/.gitleaksignore"
+  - "**/.golangci.yaml"
+  - "**/eslint.config.*"
+---
+
 # Tooling
 
 Specializes `principles.md` for lint/format/pre-commit tooling. Load when

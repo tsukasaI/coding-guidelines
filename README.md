@@ -41,14 +41,20 @@ once; each language file is self-contained on top of `principles.md`. See
 `templates/CLAUDE.md.example` for how a project should reference this repo.
 
 **Auto-loading in Claude Code.** The owner's dotfiles link `principles.md`,
-the three `languages/` files, `frontend/common.md` and `frontend/svelte.md`
-into `~/.claude/rules/coding-guidelines/` (cloud sessions install them from
+the three `languages/` files, `frontend/common.md`, `frontend/svelte.md`,
+`patterns/persistence.md` and `patterns/tooling.md` into
+`~/.claude/rules/coding-guidelines/` (cloud sessions install them from
 a clone of `main`). Each carries `paths:` frontmatter, so it loads only
-when a matching file is read (`principles.md` on application source, not on shell,
-Nix or Lua config); each file's `paths:`
+when a matching file is read (`principles.md` on application source, not on
+shell, Nix or Lua config; `patterns/persistence.md` on SQL, migrations and
+`*-store.ts` / `d1.rs` adapters; `patterns/tooling.md` on lint, format, hook
+and secret-scanning config files); each file's `paths:`
 frontmatter is the source of truth for which files trigger it. A
 project then imports only what extensions cannot select: `frontend/react.md`
-or `frontend/solid.md` (both use `.tsx`) and the `patterns/` files.
+or `frontend/solid.md` (both use `.tsx`), `patterns/http.md` and
+`patterns/codegen.md`. Adapter code that the persistence globs do not match
+(other file names) is covered by the project's own rule or CLAUDE.md
+pointing to `patterns/persistence.md`.
 
 **Ownership boundary.** This repo owns what code should look like: principles,
 language and framework conventions, patterns, and lint/format/CI settings. How
