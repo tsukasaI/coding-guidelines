@@ -14,16 +14,21 @@ adjust the path. Two ways to reference the repo:
   always-on context small.
 
 `@`-imported files always load in full: the `paths:` frontmatter on this
-repo's language files is honoured only for files under `.claude/rules/`, not
+repo's guide files is honoured only for files under `.claude/rules/`, not
 for `@` imports.
 
 Ref: https://code.claude.com/docs/en/memory
 
 Where the owner's dotfiles already link the guidelines into
 `~/.claude/rules/` (see README, "Auto-loading in Claude Code"), skip
-`principles.md`, the `languages/` files, `frontend/common.md` and
-`frontend/svelte.md`: they load on their own. Import only `frontend/react.md`
-or `frontend/solid.md` and the `patterns/` files the project needs.
+`principles.md`, the `languages/` files, `frontend/common.md`,
+`frontend/svelte.md`, `patterns/persistence.md` and `patterns/tooling.md`:
+they load on their own. Import only `frontend/react.md` or
+`frontend/solid.md` and the `patterns/http.md` / `patterns/codegen.md` the
+project needs. For adapter files the `paths:` globs of
+`patterns/persistence.md` do not match, add a project rule (`.claude/rules/`,
+with `paths:` for those files) or a CLAUDE.md line telling the agent to read
+`patterns/persistence.md`.
 
 ---
 

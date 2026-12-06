@@ -1,8 +1,24 @@
+---
+paths:
+  - "**/lefthook.*"
+  - "**/.oxlintrc.json"
+  - "**/.oxfmtrc.json"
+  - "**/clippy.toml"
+  - "**/deny.toml"
+  - "**/rustfmt.toml"
+  - "**/.gitleaks.toml"
+  - "**/.gitleaksignore"
+  - "**/.golangci.yaml"
+  - "**/eslint.config.*"
+---
+
 # Tooling
 
 Specializes `principles.md` for lint/format/pre-commit tooling. Load when
 setting up or auditing a project's toolchain, alongside the language file(s)
-for the project's stack.
+for the project's stack. When this file was auto-loaded on its own from a
+config file, read the language guide too: it holds the concrete flag lists
+and the Tools row.
 
 ## Pre-commit mechanism (mandatory)
 
@@ -203,7 +219,8 @@ project that wants further type-aware rules adds them itself.
     (`templates/deny.toml.example`): duplicate transitive versions are often
     unfixable by the project itself, so they warn instead of blocking.
 - Concrete flag lists ("what maximal strictness means") live in each
-  language file's own `## Tooling` section — not duplicated here.
+  language file's own `## Tooling` section — not duplicated here. Read that
+  file too when this one was auto-loaded on its own.
 
 ## Framework gaps (Svelte / Solid)
 

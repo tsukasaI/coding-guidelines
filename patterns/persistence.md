@@ -1,7 +1,17 @@
+---
+paths:
+  - "**/*.sql"
+  - "**/migrations/**"
+  - "**/*-store.ts"
+  - "**/d1.rs"
+---
+
 # Persistence
 
 Specializes `principles.md` for database access. Load with the language file
-for the task. Schema-first: the SQL schema and queries are the source of
+for the task; when this file was auto-loaded on its own (from a SQL or
+adapter file), read the language guide too for the language-specific adapter
+rules. Schema-first: the SQL schema and queries are the source of
 truth; typed access code is generated from them (`patterns/codegen.md`).
 
 ## Repository design
