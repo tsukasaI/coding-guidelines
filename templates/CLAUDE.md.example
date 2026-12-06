@@ -19,16 +19,28 @@ for `@` imports.
 
 Ref: https://code.claude.com/docs/en/memory
 
-Where the owner's dotfiles already link the guidelines into
-`~/.claude/rules/` (see README, "Auto-loading in Claude Code"), skip
-`principles.md`, `comments.md`, the `languages/` files, `frontend/common.md`,
-`frontend/svelte.md`, `patterns/persistence.md` and `patterns/tooling.md`:
-they load on their own. Import only `frontend/react.md` or
-`frontend/solid.md` and the `patterns/http.md` / `patterns/codegen.md` the
-project needs. For adapter files the `paths:` globs of
-`patterns/persistence.md` do not match, add a project rule (`.claude/rules/`,
-with `paths:` for those files) or a CLAUDE.md line telling the agent to read
-`patterns/persistence.md`.
+Where the owner's dotfiles install the guidelines under `~/.claude/` (see
+README, "Auto-loading in Claude Code"), use the block below instead of
+Variants A–C: no checkout, submodule or `~/engineer` path. The files in
+`install/autoload.txt` load on their own, so the block names only the files
+in `install/reference.txt` that the project needs. For adapter files the
+`paths:` globs of `patterns/persistence.md` do not match, add a project rule
+(`.claude/rules/`, with `paths:` for those files) or a CLAUDE.md line telling
+the agent to read `~/.claude/rules/coding-guidelines/patterns-persistence.md`.
+
+```markdown
+# Coding guidelines
+
+The guidelines in ~/.claude/rules/coding-guidelines/ load on their own.
+Also read before the matching work:
+
+- ~/.claude/coding-guidelines/frontend/react.md   (UI components)
+- ~/.claude/coding-guidelines/patterns/http.md   (HTTP handlers and clients)
+- ~/.claude/coding-guidelines/patterns/codegen.md   (generated code)
+```
+
+Variants A–C are for environments without those dotfiles, or for agents
+other than Claude Code.
 
 ---
 

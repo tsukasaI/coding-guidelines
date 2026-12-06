@@ -44,19 +44,25 @@ once; each language file is self-contained on top of `principles.md` and
 `comments.md`. See `templates/CLAUDE.md.example` for how a project should
 reference this repo.
 
-**Auto-loading in Claude Code.** The owner's dotfiles link `principles.md`,
-`comments.md`, the three `languages/` files, `frontend/common.md`,
-`frontend/svelte.md`, `patterns/persistence.md` and `patterns/tooling.md` into
-`~/.claude/rules/coding-guidelines/` (cloud sessions install them from
-a clone of `main`). Each carries `paths:` frontmatter, so it loads only
+**Auto-loading in Claude Code.** The owner's dotfiles install the files
+listed in `install/autoload.txt` (`principles.md`, `comments.md`, the three
+`languages/` files, `frontend/common.md`, `frontend/svelte.md`,
+`patterns/persistence.md` and `patterns/tooling.md`) into
+`~/.claude/rules/coding-guidelines/`, and the files in
+`install/reference.txt` into `~/.claude/coding-guidelines/<path>`, outside
+`rules/` so they never auto-load. The Mac links them from a checkout; cloud
+sessions copy them from a clone of `main`. The two lists are the source of
+truth: adding a guide file here means adding it to one of them. Each
+auto-loaded file carries `paths:` frontmatter, so it loads only
 when a matching file is read (`principles.md` on application source, not on
 shell, Nix or Lua config; `comments.md` on code and toml/yaml config,
 including shell, Nix and Lua; `patterns/persistence.md` on SQL, migrations and
 `*-store.ts` / `d1.rs` adapters; `patterns/tooling.md` on lint, format, hook
 and secret-scanning config files); each file's `paths:`
 frontmatter is the source of truth for which files trigger it. A
-project then imports only what extensions cannot select: `frontend/react.md`
-or `frontend/solid.md` (both use `.tsx`), `patterns/http.md` and
+project then names only what extensions cannot select, by its
+`~/.claude/coding-guidelines/` path: `frontend/react.md` or
+`frontend/solid.md` (both use `.tsx`), `patterns/http.md` and
 `patterns/codegen.md`. Adapter code that the persistence globs do not match
 (other file names) needs a project rule (`.claude/rules/`, with `paths:`) or
 a CLAUDE.md line telling the agent to read `patterns/persistence.md`.
@@ -112,6 +118,8 @@ patterns/http.md         HTTP server & client patterns
 patterns/codegen.md      schema-first code generation (OpenAPI, SQL)
 patterns/tooling.md      lint/format tool choice and status, mandatory pre-commit + gitleaks
 templates/CLAUDE.md.example  how a project references this repo
+install/autoload.txt     files dotfiles install into ~/.claude/rules/coding-guidelines/
+install/reference.txt    files dotfiles install into ~/.claude/coding-guidelines/
 scripts/check-enforced-tags.sh  checks (enforced: ...) tags name real template rules
 templates/golangci.yaml.example  Go lint config
 templates/cargo-lints.toml.example, clippy.toml.example, rustfmt.toml.example, deny.toml.example
