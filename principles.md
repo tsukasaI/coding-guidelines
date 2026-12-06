@@ -24,8 +24,8 @@ paths:
 
 Language-agnostic rules that every guide in this repository specializes.
 Precedence when guides appear to conflict: frontend guide > language guide >
-patterns guide (`patterns/`) > this file — the more specific guide encodes the
-same principle under tighter constraints.
+patterns guide (`patterns/`) > `comments.md` > this file — the more specific
+guide encodes the same principle under tighter constraints.
 
 ## Terminology
 
@@ -179,7 +179,8 @@ isolation").
   genuine seams).
 - Code MUST be written for the reader: prefer boring, explicit code over
   clever constructs. Optimize only after measuring.
-- Comments follow `comments.md`: default to none; keep only "why not".
+- Comments follow `comments.md`: default to none; keep only why-not comments
+  and the doc comments it allows.
 
 Ref: Yagni (https://martinfowler.com/bliki/Yagni.html).
 

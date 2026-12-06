@@ -336,7 +336,8 @@ other Rust features (https://google.github.io/styleguide/rustguide.html).
   honor. NEVER require one on every public item: no `missing_docs`, in a
   library or an application crate. Never document private items, fields, or
   modules just because `///` exists. Write Markdown with full sentences.
-  Implementation notes use `//`.
+  A comment that is not caller documentation (a why-not per `comments.md`)
+  uses `//`, never `///`.
 - When a doc comment is warranted, document the failure contract it owes:
   `# Panics` for a public fn that can panic on bad input, `# Safety` for every
   `unsafe` one, and `# Errors` only when the error type doesn't already say

@@ -35,18 +35,23 @@ judgment, the line reads `Ref: house rule (no external source).`
 | Setting up OpenAPI/SQL codegen | `patterns/codegen.md` + the language file |
 | Setting up or auditing lint/format/pre-commit tooling | `patterns/tooling.md` + the language file(s) |
 
+`comments.md` goes with every row that writes code or config; no row replaces
+it.
+
 When several rows match, load the union of the matching rows; a more specific
 row replaces the general one it extends. Do not load all files at
-once; each language file is self-contained on top of `principles.md`. See
-`templates/CLAUDE.md.example` for how a project should reference this repo.
+once; each language file is self-contained on top of `principles.md` and
+`comments.md`. See `templates/CLAUDE.md.example` for how a project should
+reference this repo.
 
 **Auto-loading in Claude Code.** The owner's dotfiles link `principles.md`,
-`comments.md`, the three `languages/` files, `frontend/common.md`, `frontend/svelte.md`,
-`patterns/persistence.md` and `patterns/tooling.md` into
+`comments.md`, the three `languages/` files, `frontend/common.md`,
+`frontend/svelte.md`, `patterns/persistence.md` and `patterns/tooling.md` into
 `~/.claude/rules/coding-guidelines/` (cloud sessions install them from
 a clone of `main`). Each carries `paths:` frontmatter, so it loads only
 when a matching file is read (`principles.md` on application source, not on
-shell, Nix or Lua config; `patterns/persistence.md` on SQL, migrations and
+shell, Nix or Lua config; `comments.md` on code and toml/yaml config,
+including shell, Nix and Lua; `patterns/persistence.md` on SQL, migrations and
 `*-store.ts` / `d1.rs` adapters; `patterns/tooling.md` on lint, format, hook
 and secret-scanning config files); each file's `paths:`
 frontmatter is the source of truth for which files trigger it. A

@@ -314,9 +314,11 @@ type-level assertion bullet only. The rest is house rule.
   types) doesn't already tell the caller what they need: preconditions, units,
   ownership, invariants, and `@throws` for what it throws. NEVER require one
   on every export. NEVER document non-exported items, fields, or modules just
-  because TSDoc exists. Implementation notes use `//`.
+  because TSDoc exists; a property of an exported type is a public item and
+  takes the same test. A comment that is not caller documentation (a why-not
+  per `comments.md`) uses `//`, never `/** */`.
 - NEVER write JSDoc type annotations (`@param {string} id`, `@returns
-  {Order}`) in `.ts` files: types live in the signature.
+  {Order}`) in TypeScript files: types live in the signature.
 - NEVER write docs that restate the item name ("Returns the id." on `id()`).
 - General comment policy (Why not, deletion test, doc-comment failures):
   `comments.md`.
