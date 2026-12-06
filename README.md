@@ -22,7 +22,7 @@ judgment, the line reads `Ref: house rule (no external source).`
 
 | Task | Load |
 |---|---|
-| Any backend/shared code change | `principles.md` + the language file for the task's language |
+| Any backend/shared code change | `principles.md`, `comments.md` + the language file for the task's language |
 | Go service | `principles.md`, `languages/go.md` |
 | Rust service/library | `principles.md`, `languages/rust.md` |
 | TypeScript backend/shared code | `principles.md`, `languages/typescript.md` |
@@ -41,7 +41,7 @@ once; each language file is self-contained on top of `principles.md`. See
 `templates/CLAUDE.md.example` for how a project should reference this repo.
 
 **Auto-loading in Claude Code.** The owner's dotfiles link `principles.md`,
-the three `languages/` files, `frontend/common.md`, `frontend/svelte.md`,
+`comments.md`, the three `languages/` files, `frontend/common.md`, `frontend/svelte.md`,
 `patterns/persistence.md` and `patterns/tooling.md` into
 `~/.claude/rules/coding-guidelines/` (cloud sessions install them from
 a clone of `main`). Each carries `paths:` frontmatter, so it loads only
@@ -94,6 +94,7 @@ guide ends with the anti-patterns AI agents most often produce in that stack.
 
 ```
 principles.md            language-agnostic core (read first)
+comments.md              comment policy (why-not only, doc-comment rules)
 languages/go.md          Go
 languages/rust.md        Rust (2024 edition)
 languages/typescript.md  TypeScript (strict, ESM)

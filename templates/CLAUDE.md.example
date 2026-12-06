@@ -21,7 +21,7 @@ Ref: https://code.claude.com/docs/en/memory
 
 Where the owner's dotfiles already link the guidelines into
 `~/.claude/rules/` (see README, "Auto-loading in Claude Code"), skip
-`principles.md`, the `languages/` files, `frontend/common.md`,
+`principles.md`, `comments.md`, the `languages/` files, `frontend/common.md`,
 `frontend/svelte.md`, `patterns/persistence.md` and `patterns/tooling.md`:
 they load on their own. Import only `frontend/react.md` or
 `frontend/solid.md` and the `patterns/http.md` / `patterns/codegen.md` the
@@ -40,6 +40,7 @@ with `paths:` for those files) or a CLAUDE.md line telling the agent to read
 This project follows ../coding-guidelines. Load before writing code:
 
 @../coding-guidelines/principles.md
+@../coding-guidelines/comments.md
 @../coding-guidelines/languages/go.md
 ```
 
@@ -56,6 +57,7 @@ This project follows the rules in ~/engineer/coding-guidelines.
 Before writing or reviewing code, read:
 
 - ~/engineer/coding-guidelines/principles.md   (always)
+- ~/engineer/coding-guidelines/comments.md   (always)
 - ~/engineer/coding-guidelines/languages/typescript.md
 - ~/engineer/coding-guidelines/frontend/common.md
 - ~/engineer/coding-guidelines/frontend/react.md
@@ -79,6 +81,7 @@ git submodule add https://example.com/you/coding-guidelines docs/guidelines
 # Coding guidelines
 
 @docs/guidelines/principles.md
+@docs/guidelines/comments.md
 @docs/guidelines/languages/rust.md
 ```
 

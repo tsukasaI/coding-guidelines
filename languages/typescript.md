@@ -308,6 +308,22 @@ Ref: TSConfig Reference, `useUnknownInCatchVariables` (part of `strict`)
 Ref: expect-type (https://github.com/mmkal/expect-type) supports the
 type-level assertion bullet only. The rest is house rule.
 
+## Documentation
+
+- Put a TSDoc comment on an exported item only when the signature (name and
+  types) doesn't already tell the caller what they need: preconditions, units,
+  ownership, invariants, and `@throws` for what it throws. NEVER require one
+  on every export. NEVER document non-exported items, fields, or modules just
+  because TSDoc exists. Implementation notes use `//`.
+- NEVER write JSDoc type annotations (`@param {string} id`, `@returns
+  {Order}`) in `.ts` files: types live in the signature.
+- NEVER write docs that restate the item name ("Returns the id." on `id()`).
+- General comment policy (Why not, deletion test, doc-comment failures):
+  `comments.md`.
+
+Ref: TSDoc (https://tsdoc.org/). When a doc comment is warranted is a house
+rule (no external source).
+
 ## Anti-patterns AI agents produce in TypeScript
 
 1. **`as` to make errors go away**: casting `JSON.parse`, `unknown`, or a

@@ -179,6 +179,7 @@ isolation").
   genuine seams).
 - Code MUST be written for the reader: prefer boring, explicit code over
   clever constructs. Optimize only after measuring.
+- Comments follow `comments.md`: default to none; keep only "why not".
 
 Ref: Yagni (https://martinfowler.com/bliki/Yagni.html).
 

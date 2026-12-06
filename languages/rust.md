@@ -351,6 +351,8 @@ other Rust features (https://google.github.io/styleguide/rustguide.html).
   or explain language basics. A doc that adds no information is worse than
   none.
 - Prefer plain doc comments over macro-generated documentation.
+- General comment policy (Why not, deletion test, doc-comment failures):
+  `comments.md`.
 
 Ref: The rustdoc book, documentation tests
 (https://doc.rust-lang.org/rustdoc/write-documentation/documentation-tests.html);
