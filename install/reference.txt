@@ -1,4 +1,0 @@
-frontend/react.md
-frontend/solid.md
-patterns/http.md
-patterns/codegen.md

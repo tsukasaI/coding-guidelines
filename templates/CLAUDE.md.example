@@ -1,8 +1,11 @@
 # Example: referencing coding-guidelines from a project
 
 Copy the relevant block into the project's `CLAUDE.md` (or `AGENTS.md`) and
-adjust the path. Two ways to reference the repo:
+adjust the path. Three ways to reference the repo:
 
+- **Dotfiles install** (the block below) — the owner's dotfiles mirror this
+  repo at `~/.claude/coding-guidelines/` and link the auto-loading guides
+  into `~/.claude/rules/`. Claude Code only.
 - **Checkout / submodule** (Variants A and C) — clone this repo next to (or
   inside) the project and point at files with `@` imports, so the content is
   loaded automatically. `@path` imports are Claude Code-specific: other agents
@@ -21,26 +24,29 @@ Ref: https://code.claude.com/docs/en/memory
 
 Where the owner's dotfiles install the guidelines under `~/.claude/` (see
 README, "Auto-loading in Claude Code"), use the block below instead of
-Variants A–C: no checkout, submodule or `~/engineer` path. The files in
-`install/autoload.txt` load on their own, so the block names only the files
-in `install/reference.txt` that the project needs. For adapter files the
-`paths:` globs of `patterns/persistence.md` do not match, add a project rule
-(`.claude/rules/`, with `paths:` for those files) or a CLAUDE.md line telling
-the agent to read `~/.claude/rules/coding-guidelines/patterns-persistence.md`.
+Variants A–C: no checkout, submodule or `~/engineer` path. The guides in
+`install/autoload.txt` load when a file matching their `paths:` is read, so
+the block names only what those globs cannot select.
 
 ```markdown
 # Coding guidelines
 
-The guidelines in ~/.claude/rules/coding-guidelines/ load on their own.
-Also read before the matching work:
+Source: https://github.com/tsukasaI/coding-guidelines (installed under ~/.claude by the owner's dotfiles).
+
+The guides linked in ~/.claude/rules/coding-guidelines/ load when a file
+matching their `paths:` is read. Also read before the matching work:
 
 - ~/.claude/coding-guidelines/frontend/react.md   (UI components)
 - ~/.claude/coding-guidelines/patterns/http.md   (HTTP handlers and clients)
 - ~/.claude/coding-guidelines/patterns/codegen.md   (generated code)
+
+For files that an auto-loaded guide's `paths:` do not match (persistence
+adapters with other file names, a vanilla-TS UI), read that guide by its
+~/.claude/coding-guidelines/ path before working on them.
 ```
 
-Variants A–C are for environments without those dotfiles, or for agents
-other than Claude Code.
+Variants A–C are for environments without those dotfiles; for an agent other
+than Claude Code, use Variant B.
 
 ---
 
