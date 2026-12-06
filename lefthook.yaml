@@ -1,8 +1,8 @@
 # This repo is markdown/config only today — no Go/Rust/TS source to lint —
-# so only the mandatory gitleaks job and the enforced-tag consistency check
-# are wired up here. See templates/lefthook.yaml.example for the full
-# per-language job set a consuming project should add once it has source in
-# that language.
+# so only the mandatory gitleaks job and the consistency checks (enforced
+# tags, install lists) are wired up here. See templates/lefthook.yaml.example
+# for the full per-language job set a consuming project should add once it
+# has source in that language.
 
 min_version: 1.10.2
 pre-commit:
@@ -16,3 +16,9 @@ pre-commit:
     enforced-tags-test:
       glob: "{*.md,**/*.md,templates/*,scripts/*.sh}"
       run: scripts/test-check-enforced-tags.sh
+    install-lists:
+      glob: "{install/*,**/*.md,*.md,scripts/*.sh}"
+      run: scripts/check-install-lists.sh
+    install-lists-test:
+      glob: "{install/*,**/*.md,*.md,scripts/*.sh}"
+      run: scripts/test-check-install-lists.sh
