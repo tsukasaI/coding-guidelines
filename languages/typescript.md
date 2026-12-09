@@ -40,9 +40,11 @@ modules of functions and plain data, not class hierarchies.
   linted by oxlint + tsgolint, use TS 7. See `patterns/tooling.md`
   "TypeScript version vs. TS-API tools".
 - NEVER use `any` in first-party code; use `unknown` and narrow. NEVER use
-  `as` except where narrowing is impossible (a content-free brand
-  constructor, see Domain modelling); that cast carries a comment saying why
-  and one suppression. `as const` and `satisfies` are not casts. (enforced:
+  an `as` that narrows (claims more than the compiler can prove), except
+  where narrowing is impossible (a content-free brand constructor, see Domain
+  modelling); that cast carries a comment saying why and one suppression.
+  Widening (`null as User | null`), `as const` and `satisfies` are fine.
+  (enforced, partial:
   `typescript/no-explicit-any`, `typescript/no-unsafe-type-assertion` in
   `templates/oxlintrc.json.example`.) The type-aware rule runs only in TS 7
   repos (tsgolint); Svelte repos on TS 6.x rely on review for casts.
@@ -190,7 +192,7 @@ type Brand<T, B extends string> = T & { readonly __brand: B };
 type UserId = Brand<string, "UserId">;
 
 function isUserId(s: string): s is UserId {
-  return s.length > 0; // the real check for this brand
+  return s.length > 0; // stands in for the brand's real invariant
 }
 
 function parseUserId(s: string): Result<UserId, { kind: "empty" }> {
@@ -268,7 +270,8 @@ the `satisfies` operator
 ```ts
 // Good: schema is the single source of truth at the edge
 const OrderDraft = z.object({
-  // Not `.refine(isUserId)`: it narrows only from zod 4.3.
+  // Not `.refine(isUserId)`: the schema goes through the brand's one
+  // constructor, so its typed error reaches the issue.
   userId: z.string().transform((s, ctx) => {
     const r = parseUserId(s);
     if (!r.ok) {
@@ -358,7 +361,7 @@ rule (no external source).
 1. **`as` to make errors go away**: casting `JSON.parse`, `unknown`, or a
    half-built object to the target type. Parse with a schema or narrow with a
    verifying type guard; every `as` is a hole in the type system. The only
-   `as` left is a content-free brand constructor (Domain modelling).
+   narrowing `as` left is a content-free brand constructor (Domain modelling).
 2. **Class-and-decorator DI habits**: `@Injectable()` services, containers,
    or exported singleton instances. Wire plain factories in the composition
    root instead.

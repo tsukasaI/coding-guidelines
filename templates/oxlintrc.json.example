@@ -63,8 +63,8 @@
     "typescript/no-confusing-void-expression": ["error", { "ignoreArrowShorthand": true }],
     // Component files are PascalCase (`OrderForm.tsx`); others kebab-case.
     "unicorn/filename-case": ["error", { "cases": { "kebabCase": true, "pascalCase": true } }],
-    // Enforces the no-cast rule (typescript.md). Only a content-free brand
-    // constructor carries a disable. Type-aware: runs in TS 7 repos only.
+    // enforced: typescript.md "NEVER use an as that narrows". Listed
+    // explicitly so check-enforced-tags sees it; type-aware, TS 7 repos only.
     "typescript/no-unsafe-type-assertion": "error",
 
     // enforced: typescript.md "no barrel files that re-export the world"
