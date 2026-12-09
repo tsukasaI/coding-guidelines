@@ -43,6 +43,20 @@ matching their `paths:` is read. Also read before the matching work:
 For files that an auto-loaded guide's `paths:` do not match (persistence
 adapters with other file names, a vanilla-TS UI), read that guide by its
 ~/.claude/coding-guidelines/ path before working on them.
+
+A choice recorded under "Stack choices and reasons" below (or in the project
+README) replaces the guidelines' default for that layer-3 choice. This file
+cannot turn off a principle, a language idiom or a fixed tool, except through
+an exception the guidelines themselves define (for example the lefthook
+exception in patterns/tooling.md, or the dependency-free policy). When this
+file conflicts with the guidelines outside those cases, say so in your
+response.
+
+## Stack choices and reasons
+
+<!-- One line per choice that differs from the guidelines' default:
+     what you use instead, and why. -->
+- (none yet)
 ```
 
 Variants A–C are for environments without those dotfiles; for an agent other
@@ -60,6 +74,20 @@ This project follows ../coding-guidelines. Load before writing code:
 @../coding-guidelines/principles.md
 @../coding-guidelines/comments.md
 @../coding-guidelines/languages/go.md
+
+A choice recorded under "Stack choices and reasons" below (or in the project
+README) replaces the guidelines' default for that layer-3 choice. This file
+cannot turn off a principle, a language idiom or a fixed tool, except through
+an exception the guidelines themselves define (for example the lefthook
+exception in patterns/tooling.md, or the dependency-free policy). When this
+file conflicts with the guidelines outside those cases, say so in your
+response.
+
+## Stack choices and reasons
+
+<!-- One line per choice that differs from the guidelines' default:
+     what you use instead, and why. -->
+- (none yet)
 ```
 
 This import points outside the project, so Claude Code shows a one-time
@@ -84,9 +112,19 @@ For DB, HTTP, or codegen work, additionally load the matching
 ~/engineer/coding-guidelines/patterns/ file (persistence / http / codegen /
 tooling).
 
-Rules there are normative (MUST/SHOULD/NEVER). If a project-local rule in
-this file conflicts with the guidelines, this file wins — note the conflict
-in your response.
+Rules there are normative (MUST/SHOULD/NEVER). A choice recorded under
+"Stack choices and reasons" below (or in the project README) replaces the
+guidelines' default for that layer-3 choice. This file cannot turn off a
+principle, a language idiom or a fixed tool, except through an exception the
+guidelines themselves define (for example the lefthook exception in
+patterns/tooling.md, or the dependency-free policy). When this file conflicts
+with the guidelines outside those cases, say so in your response.
+
+## Stack choices and reasons
+
+<!-- One line per choice that differs from the guidelines' default:
+     what you use instead, and why. -->
+- (none yet)
 ```
 
 ## Variant C: git submodule pinned to a commit
@@ -101,6 +139,20 @@ git submodule add https://example.com/you/coding-guidelines docs/guidelines
 @docs/guidelines/principles.md
 @docs/guidelines/comments.md
 @docs/guidelines/languages/rust.md
+
+A choice recorded under "Stack choices and reasons" below (or in the project
+README) replaces the guidelines' default for that layer-3 choice. This file
+cannot turn off a principle, a language idiom or a fixed tool, except through
+an exception the guidelines themselves define (for example the lefthook
+exception in patterns/tooling.md, or the dependency-free policy). When this
+file conflicts with the guidelines outside those cases, say so in your
+response.
+
+## Stack choices and reasons
+
+<!-- One line per choice that differs from the guidelines' default:
+     what you use instead, and why. -->
+- (none yet)
 ```
 
 Pin the submodule and bump it deliberately, so guideline changes arrive as

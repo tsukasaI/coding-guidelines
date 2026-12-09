@@ -1,9 +1,11 @@
 # coding-guidelines
 
-Opinionated coding guidelines for backend (TypeScript, Go, Rust) and frontend
-(React, Svelte, Solid) work. The primary consumer is an AI coding agent that
-loads these files as context from a project's `CLAUDE.md` / `AGENTS.md`; the
-secondary consumer is a human studying the architecture decisions.
+Defaults for backend (TypeScript, Go, Rust) and frontend (React, Svelte, Solid)
+work. Principles and language idiom always apply; the product choices are
+defaults a project may replace by recording its own choice, with its reason.
+The primary consumer is an AI coding agent that loads these files as context
+from a project's `CLAUDE.md` / `AGENTS.md`; the secondary consumer is a human
+studying the architecture decisions.
 
 Rules are normative (MUST / MUST NOT / SHOULD / MAY / NEVER), grounded in
 primary sources (official docs, style guides, and team blogs), and kept short
@@ -14,7 +16,45 @@ may be departed from for a stated reason, and MAY a truly optional choice.
 NEVER is this repository's emphatic form of MUST NOT, used where a rule
 is a hard ban. Where a rule follows from a specific source, its section
 ends with a reference line of URLs; where the rule is this repository's own
-judgment, the line reads `Ref: house rule (no external source).`
+judgment, the line reads `Ref: house rule (no external source).` A MUST that
+states a layer-3 choice (see "Layers") is a default that a recorded choice
+replaces; it is not an absolute requirement.
+
+## Layers
+
+Every rule belongs to one layer or to one of the two groups below. The test:
+does the rule stay correct if the stack is swapped?
+
+1. **Principles**: language-independent (`principles.md`, `comments.md`,
+   `frontend/common.md` except the products its Testing section names, and
+   the stack-independent sections of `patterns/`). Never overridden.
+2. **Language idiom**: what a language's own ecosystem treats as standard
+   (for example `thiserror`/`anyhow` in Rust). Never overridden.
+3. **Choice**: which product to use: the frontend framework, the schema
+   library (zod/valibot), the HTTP framework (Fastify), the query and
+   migration tools (pgtyped, sqlc, sqlx, kysely, golang-migrate, goose), the
+   runtime (e.g. Workers/D1), test libraries (Testing Library, MSW). A
+   project that records a different choice, with its reason, in its CLAUDE.md
+   or README follows that instead. zod is a choice because TypeScript has no
+   standard equivalent.
+
+Two further groups sit beside the layers:
+
+- **Rules that depend on a layer-3 choice**: the rules in the Svelte, React
+  and Solid guides (a library product those guides name, such as a query or
+  test library, is still a layer-3 choice), the D1 bind rules, "Svelte stays
+  on TS 6.x". They apply only to projects that made that choice, and are not
+  overridable.
+- **Fixed tools** (oxlint, oxfmt, tsgolint, golangci-lint, gofumpt, clippy,
+  rustfmt, cargo-deny, cargo-audit, lefthook, gitleaks; plus, once the
+  framework is chosen, eslint-plugin-svelte, svelte-check and
+  eslint-plugin-solid) are the same in every repo of that language and stay
+  MUST. The only exits are the two that `patterns/tooling.md` defines: the
+  recorded lefthook exception ("Pre-commit mechanism") and the Biome fallback
+  ("Lint and format by language"). A TS 6.x Svelte repo cannot run tsgolint
+  and uses ESLint with typescript-eslint per the Svelte template.
+
+Overriding covers only which product, never whether a rule applies.
 
 ## How to consume this repo
 
@@ -85,6 +125,10 @@ rule it qualifies:
 - The requester-communication clauses of the reuse ladder in `principles.md`
   ("name what you skipped" and "anything the requester explicitly asked
   for"): they bound what the ladder may cut.
+- The override procedure for a layer-3 choice: record the choice and its
+  reason in the project's `CLAUDE.md` or README (the "Stack choices and
+  reasons" slot in `templates/CLAUDE.md.example`). The fixed tools have only
+  the two exits named under "Layers".
 
 **Humans** — read `principles.md` end to end once; treat the guide files as
 lookup references. Language files cover project layout, composition/DI, domain

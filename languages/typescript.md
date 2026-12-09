@@ -219,7 +219,11 @@ the `satisfies` operator
   - Untrusted input (HTTP bodies and query params, env, queue messages,
     third-party API responses, including `openapi-fetch` responses from a
     third party): runtime schema validation, either a schema library (zod 4
-    or valibot 1) or the framework's own schema validation. A Fastify route
+    or valibot 1) or the framework's own schema validation. Default choice:
+    a project that records a different schema library (with its reason) in
+    its CLAUDE.md or README follows that instead; the hand-written-parser
+    exception below keeps its own conditions; validating untrusted input
+    stays required. A Fastify route
     whose JSON schema validates the request needs no extra schema; an
     `openapi-fetch` response from a third party does, because its generated
     type only states what the wire promised.
