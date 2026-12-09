@@ -1,5 +1,7 @@
 # React
 
+Applies only to projects that use React.
+
 Specializes `principles.md`, `languages/typescript.md`, and
 `frontend/common.md` for React. Baseline: React 19+, React Compiler enabled,
 TypeScript strict, function components only.

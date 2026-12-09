@@ -145,6 +145,9 @@ the row and its date when the fact changes.
 
 ### TypeScript version vs. TS-API tools
 
+Applies only to projects that use Svelte, or any other tool that consumes the
+TypeScript programmatic API.
+
 Tools that consume the TypeScript programmatic API (`typescript-eslint`,
 `svelte-check`, Svelte/Vue/Astro/MDX integrations, language-service plugins)
 need TS 6.x until 7.1 ships a stable API. Svelte projects depend on that API
@@ -186,6 +189,30 @@ project that wants further type-aware rules adds them itself.
   lefthook job that always fails when a matching path is staged, see the
   `*-layout-ban` jobs in `templates/lefthook.yaml.example`.
 
+## Principles and their checks
+
+Which principle has a mechanical check, and where it is tagged. The language
+files' enforced tags are the source of truth for rule names; this table only
+points at their sections and never copies a name, so it cannot drift from them.
+"pstack counterpart" names the matching principle in the pstack skill set, or
+"house rule" where this repository's own judgment has no external source.
+
+| Principle | pstack counterpart | Checked by (language-file sections) | Review-only part |
+|---|---|---|---|
+| Dependency direction (`principles.md` "Dependency direction") | principle-boundary-discipline | Go: "Domain modelling" (the depguard tag). TypeScript: the opt-in `overrides` in `templates/oxlintrc.json.example`, untagged. Rust: none | Consumer-owned ports, what counts as an edge; all of it in Rust |
+| Composition root, no global state | house rule | Go: "Composition and dependency injection" | Wiring in one place, no DI container, in every language |
+| Config read once at the root | house rule | TypeScript: the existing opt-in restricted-globals example in `templates/oxlintrc.json.example`. Go, Rust: review-only | Who reads the environment, and where, in Go and Rust |
+| Parse, don't validate; no casts | principle-type-system-discipline | TypeScript: "Compiler baseline" | Whether a boundary yields a typed value or an error |
+| Exhaustiveness | principle-type-system-discipline | TypeScript: "Domain modelling". Rust: the compiler | Wildcard arms that hide a new variant |
+| Domain modelling, newtypes | principle-model-the-domain | Mostly none | Almost all of it |
+| Errors as values | house rule | Go, Rust, TypeScript: "Error handling" | Translating errors once at each boundary |
+| Suppressions carry a reason (separate from the comment policy in `comments.md`) | house rule | Go: "Tooling". Rust: "Tooling" | Whether the stated reason is true |
+| Tests assert behavior, not implementation | principle-test-behavior-not-implementation | Go: "Testing" | Seams faked, public API tested, in all languages |
+| Zero-warnings gate, secret scanning | house rule | This file: "Maximal strictness stance", "Secret scanning (mandatory)" | None |
+
+Type-aware TypeScript checks run only in TS 7 repos; Svelte repos stay on
+TS 6.x (see "TypeScript version vs. TS-API tools").
+
 ## Maximal strictness stance
 
 - Every language's lint/format check is a zero-warnings gate in the
@@ -223,6 +250,8 @@ project that wants further type-aware rules adds them itself.
   file too when this one was auto-loaded on its own.
 
 ## Framework gaps (Svelte / Solid)
+
+Applies only to projects that use Svelte or Solid.
 
 - **Lint**: oxlint has no template-syntax linting for `.svelte` files yet
   (only `<script>` blocks are covered), and Solid has no built-in oxlint

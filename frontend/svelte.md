@@ -10,6 +10,8 @@ paths:
 
 # Svelte
 
+Applies only to projects that use Svelte.
+
 Specializes `principles.md`, `languages/typescript.md`, and
 `frontend/common.md` for Svelte.
 Baseline: Svelte 5 with runes (+ SvelteKit 3.x for apps), TypeScript strict.

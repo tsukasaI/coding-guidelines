@@ -228,6 +228,9 @@ Rust features (https://google.github.io/styleguide/rustguide.html).
 
 - Expected failures return `Result`; propagate with `?`. Returning `Result` is
   the default for any function that can fail ("To panic! or Not to panic!").
+- `thiserror` and `anyhow` are the Rust ecosystem's standard error crates
+  (language idiom), not a stack choice: the rules below apply regardless of
+  project preferences.
 - Library-style crates (domain, adapters, anything with callers that branch)
   define dedicated error types with `thiserror`. Application edges (`main`,
   handlers, CLI commands) MAY use `anyhow`, adding context per hop. A crate

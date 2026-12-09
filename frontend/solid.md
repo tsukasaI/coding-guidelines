@@ -1,5 +1,7 @@
 # Solid
 
+Applies only to projects that use Solid.
+
 Specializes `principles.md`, `languages/typescript.md`, and
 `frontend/common.md` for Solid.
 Baseline: solid-js 2.0+ (DOM APIs from `@solidjs/web`; set

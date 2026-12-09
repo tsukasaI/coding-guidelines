@@ -84,9 +84,17 @@ For DB, HTTP, or codegen work, additionally load the matching
 ~/engineer/coding-guidelines/patterns/ file (persistence / http / codegen /
 tooling).
 
-Rules there are normative (MUST/SHOULD/NEVER). If a project-local rule in
-this file conflicts with the guidelines, this file wins — note the conflict
-in your response.
+Rules there are normative (MUST/SHOULD/NEVER). A choice recorded under
+"Stack choices and reasons" below replaces the guidelines' default for that
+layer-3 choice (which framework, library, database or runtime product). In
+every other case the guidelines win: this file cannot turn off a principle,
+a language idiom or a fixed tool. Note any such conflict in your response.
+
+## Stack choices and reasons
+
+<!-- One line per choice that differs from the guidelines' default:
+     what you use instead, and why. -->
+- (none yet)
 ```
 
 ## Variant C: git submodule pinned to a commit

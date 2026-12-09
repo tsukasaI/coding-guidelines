@@ -11,8 +11,10 @@ paths:
 Specializes `principles.md` for database access. Load with the language file
 for the task; when this file was auto-loaded on its own (from a SQL or
 adapter file), read the language guide too for the language-specific adapter
-rules. Schema-first: the SQL schema and queries are the source of
-truth; typed access code is generated from them (`patterns/codegen.md`).
+rules. Default choice: a project that records a different choice (with its
+reason) in its CLAUDE.md or README follows that instead. Schema-first: the SQL
+schema and queries are the source of truth; typed access code is generated
+from them (`patterns/codegen.md`).
 
 ## Repository design
 
@@ -92,12 +94,19 @@ never-edit-an-applied-migration rules are house rules.
 
 ## Tools
 
+Default choice: a project that records a different choice (with its reason) in
+its CLAUDE.md or README follows that instead.
+
 | Language | Query layer | Migrations |
 |---|---|---|
 | Go | sqlc (typed Go generated from SQL) on pgx | golang-migrate or goose |
 | Rust | sqlx `query!`/`query_as!` (compile-time checked; commit the `.sqlx` offline data from `cargo sqlx prepare`) | `sqlx::migrate!` with `migrations/` |
 | TypeScript | pgtyped (types generated from SQL queries); kysely as the typed query builder where queries must be composed dynamically | any versioned-SQL runner; keep files in `migrations/` |
 | Cloudflare D1 (TS, Rust) | hand-written SQL via `db.prepare(sql).bind(...)` (TS) / `D1Database::prepare(..).bind(&[..])` (`worker` crate) | numbered SQL files, `wrangler d1 migrations apply` (`migrations_dir`) |
+
+Only the table is the choice. The rules below it (no hand-built SQL strings,
+the D1 bind rules) are not overridable: a different tool replaces a product,
+never a rule. The D1 rules apply only to projects that use D1.
 
 - All three follow the same rule: SQL is written by hand and checked against
   the real schema; the typed access layer is generated, NEVER hand-rolled

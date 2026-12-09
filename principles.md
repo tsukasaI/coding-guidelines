@@ -23,9 +23,14 @@ paths:
 # Principles
 
 Language-agnostic rules that every guide in this repository specializes.
-Precedence when guides appear to conflict: frontend guide > language guide >
-patterns guide (`patterns/`) > `comments.md` > this file — the more specific
-guide encodes the same principle under tighter constraints.
+Precedence when guides appear to conflict: within a principle's scope the
+more specific guide wins (frontend guide > language guide > patterns guide
+(`patterns/`) > `comments.md` > this file), because it encodes the same
+principle under tighter constraints. A layer-3 choice (which framework,
+library, database or runtime product; see README "Layers") yields to a choice
+the project records, with its reason, in its CLAUDE.md or README. Rules that
+depend on a choice apply only to projects that made it. Overriding replaces a
+product, never a rule: whether a rule applies is not up for override.
 
 ## Terminology
 
