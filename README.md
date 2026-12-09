@@ -1,11 +1,11 @@
 # coding-guidelines
 
 Defaults for backend (TypeScript, Go, Rust) and frontend (React, Svelte, Solid)
-work, applied when a project has not decided otherwise: where a project has no
-stated preference, these files say what to do. The primary consumer is an AI
-coding agent that loads these files as context from a project's `CLAUDE.md` /
-`AGENTS.md`; the secondary consumer is a human studying the architecture
-decisions.
+work. Principles and language idiom always apply; the product choices are
+defaults a project may replace by recording its own choice, with its reason.
+The primary consumer is an AI coding agent that loads these files as context
+from a project's `CLAUDE.md` / `AGENTS.md`; the secondary consumer is a human
+studying the architecture decisions.
 
 Rules are normative (MUST / MUST NOT / SHOULD / MAY / NEVER), grounded in
 primary sources (official docs, style guides, and team blogs), and kept short
@@ -22,32 +22,37 @@ replaces; it is not an absolute requirement.
 
 ## Layers
 
-Every rule belongs to one layer. The test: does the rule stay correct if the
-stack is swapped?
+Every rule belongs to one layer or to one of the two groups below. The test:
+does the rule stay correct if the stack is swapped?
 
 1. **Principles**: language-independent (`principles.md`, `comments.md`,
-   `frontend/common.md`, and the stack-independent sections of `patterns/`).
-   Never overridden.
+   `frontend/common.md` except the products its Testing section names, and
+   the stack-independent sections of `patterns/`). Never overridden.
 2. **Language idiom**: what a language's own ecosystem treats as standard
    (for example `thiserror`/`anyhow` in Rust). Never overridden.
-3. **Choice**: which framework, library, database or runtime product to use
-   (Svelte, zod/valibot, Fastify, pgtyped, sqlc, sqlx, kysely, golang-migrate,
-   goose, Workers/D1, Testing Library, MSW). A project that records a
-   different choice, with its reason, in its CLAUDE.md or README follows that
-   instead. zod is a choice because TypeScript has no standard equivalent.
+3. **Choice**: which product to use: the frontend framework, the schema
+   library (zod/valibot), the HTTP framework (Fastify), the query and
+   migration tools (pgtyped, sqlc, sqlx, kysely, golang-migrate, goose), the
+   runtime (e.g. Workers/D1), test libraries (Testing Library, MSW). A
+   project that records a different choice, with its reason, in its CLAUDE.md
+   or README follows that instead. zod is a choice because TypeScript has no
+   standard equivalent.
 
 Two further groups sit beside the layers:
 
-- **Rules that depend on a layer-3 choice** (the Svelte, React and Solid
-  guides, the D1 bind rules, "Svelte stays on TS 6.x") apply only to projects
-  that made that choice, and are not overridable.
+- **Rules that depend on a layer-3 choice**: the rules in the Svelte, React
+  and Solid guides (a library product those guides name, such as a query or
+  test library, is still a layer-3 choice), the D1 bind rules, "Svelte stays
+  on TS 6.x". They apply only to projects that made that choice, and are not
+  overridable.
 - **Fixed tools** (oxlint, oxfmt, tsgolint, golangci-lint, gofumpt, clippy,
   rustfmt, cargo-deny, cargo-audit, lefthook, gitleaks; plus, once the
   framework is chosen, eslint-plugin-svelte, svelte-check and
-  eslint-plugin-solid) are the same in every repo and stay MUST. The only
-  exits are the two that `patterns/tooling.md` defines: the recorded lefthook
-  exception ("Pre-commit mechanism") and the Biome fallback ("Lint and format
-  by language").
+  eslint-plugin-solid) are the same in every repo of that language and stay
+  MUST. The only exits are the two that `patterns/tooling.md` defines: the
+  recorded lefthook exception ("Pre-commit mechanism") and the Biome fallback
+  ("Lint and format by language"). A TS 6.x Svelte repo cannot run tsgolint
+  and uses ESLint with typescript-eslint per the Svelte template.
 
 Overriding covers only which product, never whether a rule applies.
 

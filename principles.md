@@ -30,7 +30,9 @@ principle under tighter constraints. A layer-3 choice (which framework,
 library, database or runtime product; see README "Layers") yields to a choice
 the project records, with its reason, in its CLAUDE.md or README. Rules that
 depend on a choice apply only to projects that made it. Overriding replaces a
-product, never a rule: whether a rule applies is not up for override.
+product, never a rule: whether a rule applies is not up for override. Lint,
+format, hook and secret-scanning tools are not a layer-3 choice: they are
+fixed, with only the exits `patterns/tooling.md` defines.
 
 ## Terminology
 
