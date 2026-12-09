@@ -35,7 +35,6 @@ cd "$(dirname "$0")/.."
 # `*`, regexes, expressions, anything containing spaces) are skipped
 # automatically by the shape check below.
 SKIP_TOKENS=(
-  'as'              # the TS keyword, named in prose ("comment-on-`as`")
   'never'           # the TS type, named in prose (exhaustiveness check)
   'files:'          # YAML key of the depguard rule, not a rule name
   'internal/'       # directory convention for no-restricted-imports

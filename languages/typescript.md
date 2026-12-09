@@ -39,11 +39,13 @@ modules of functions and plain data, not class hierarchies.
   (eslint-plugin-solid through oxlint's `jsPlugins`) and backend projects,
   linted by oxlint + tsgolint, use TS 7. See `patterns/tooling.md`
   "TypeScript version vs. TS-API tools".
-- NEVER use `any` in first-party code; use `unknown` and narrow. `as` casts
-  need a comment justifying why narrowing is impossible; `as const` and
-  `satisfies` are not casts. (enforced:
-  `typescript/no-explicit-any` in `templates/oxlintrc.json.example`; the
-  comment-on-`as` requirement has no linter, code review still catches it.)
+- NEVER use `any` in first-party code; use `unknown` and narrow. NEVER use
+  `as` except where narrowing is impossible (a content-free brand
+  constructor, see Domain modelling); that cast carries a comment saying why
+  and one suppression. `as const` and `satisfies` are not casts. (enforced:
+  `typescript/no-explicit-any`, `typescript/no-unsafe-type-assertion` in
+  `templates/oxlintrc.json.example`.) The type-aware rule runs only in TS 7
+  repos (tsgolint); Svelte repos on TS 6.x rely on review for casts.
 
 Ref: Announcing TypeScript 6.0
 (https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/) and 7.0
@@ -187,11 +189,24 @@ function fee(p: Payment): number {
 type Brand<T, B extends string> = T & { readonly __brand: B };
 type UserId = Brand<string, "UserId">;
 
-// The single sanctioned bare `as`: a brand has no runtime representation,
-// so the one constructor per brand is the only place a cast can live.
-// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- brand constructor
-const UserId = (s: string) => s as UserId;
+function isUserId(s: string): s is UserId {
+  return s.length > 0; // the real check for this brand
+}
+
+function parseUserId(s: string): Result<UserId, { kind: "empty" }> {
+  return isUserId(s) ? { ok: true, value: s } : { ok: false, error: { kind: "empty" } };
+}
 ```
+
+- Keep one constructor per brand. It narrows with a type guard that verifies
+  the claim and returns a `Result` (defined under Error handling); a guard
+  that returns `true` unconditionally is a worse lie than `as`. NEVER use
+  `as` for a brand that has something to check.
+- The one exception is a brand with no runtime content to check (a pure
+  tag): its single constructor uses `as`, with a why-not comment and one
+  `oxlint-disable-next-line typescript/no-unsafe-type-assertion -- <reason>`.
+- Do not use zod's own `.brand<"UserId">()`: it ties the domain type to zod
+  and breaks "use one helper".
 
 - Prefer unions over structs of mutually exclusive optionals; prefer
   `readonly` fields and arrays in domain types; treat all data as immutable —
@@ -253,7 +268,15 @@ the `satisfies` operator
 ```ts
 // Good: schema is the single source of truth at the edge
 const OrderDraft = z.object({
-  userId: z.string().min(1).transform(UserId), // the brand constructor
+  // Not `.refine(isUserId)`: it narrows only from zod 4.3.
+  userId: z.string().transform((s, ctx) => {
+    const r = parseUserId(s);
+    if (!r.ok) {
+      ctx.issues.push({ code: "custom", message: `invalid user id: ${r.error.kind}`, input: s });
+      return z.NEVER;
+    }
+    return r.value;
+  }),
   // zod 4: `z.array(...).nonempty()` is a runtime check only and infers
   // `Line[]`; the tuple-with-rest form infers `[Line, ...Line[]]`.
   lines: z.tuple([Line], Line),
@@ -334,7 +357,8 @@ rule (no external source).
 
 1. **`as` to make errors go away**: casting `JSON.parse`, `unknown`, or a
    half-built object to the target type. Parse with a schema or narrow with a
-   type guard; every `as` is a hole in the type system.
+   verifying type guard; every `as` is a hole in the type system. The only
+   `as` left is a content-free brand constructor (Domain modelling).
 2. **Class-and-decorator DI habits**: `@Injectable()` services, containers,
    or exported singleton instances. Wire plain factories in the composition
    root instead.
