@@ -69,8 +69,8 @@ pre-commit:
       run: npx --no -- oxfmt -c .oxfmtrc.json --check {staged_files}
     - name: ts-lint
       glob: "*.{ts,tsx,mts,cts,svelte}"
-      # --type-aware is required for no-floating-promises and
-      # switch-exhaustiveness-check (needs the oxlint-tsgolint devDependency).
+      # --type-aware is required for the type-aware rules in .oxlintrc.json
+      # (needs the oxlint-tsgolint devDependency).
       # --type-check also reports TypeScript compiler errors, so tsconfig.json
       # is a real gate (languages/typescript.md). Projects pinned to TS 6.x
       # (Svelte) add a separate `npx --no -- svelte-check` job instead.
@@ -94,8 +94,12 @@ pre-commit:
       # Svelte projects only: eslint-plugin-svelte stays on ESLint
       # (patterns/tooling.md "Framework gaps"). Solid runs eslint-plugin-solid
       # inside ts-lint via oxlint's jsPlugins. Delete this job in other projects.
-      glob: "{*.svelte,*.svelte.ts,*.svelte.js}"
-      run: npx --no -- eslint --max-warnings 0 {staged_files}
+      # Plain .ts files are included because type-aware oxlint needs TS 7, so
+      # on TS 6.x the type-aware rules run only here.
+      # --no-warn-ignored: a staged file listed in the config's `ignores` would
+      # otherwise print a warning and fail --max-warnings 0.
+      glob: "*.{ts,mts,cts,svelte,svelte.js}"
+      run: npx --no -- eslint --max-warnings 0 --no-warn-ignored {staged_files}
     - name: ts-layout-ban
       # typescript.md "group by domain feature, not by kind" — no linter
       # covers directory naming, so this is a plain glob-triggered shell job.
