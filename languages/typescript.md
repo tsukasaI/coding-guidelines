@@ -46,8 +46,10 @@ modules of functions and plain data, not class hierarchies.
   Widening (`null as User | null`), `as const` and `satisfies` are fine.
   (enforced, partial:
   `typescript/no-explicit-any`, `typescript/no-unsafe-type-assertion` in
-  `templates/oxlintrc.json.example`.) The type-aware rule runs only in TS 7
-  repos (tsgolint); Svelte repos on TS 6.x rely on review for casts.
+  `templates/oxlintrc.json.example`.) The type-aware rule runs through
+  tsgolint in TS 7 repos only; the Svelte ESLint template
+  (`templates/eslint.svelte.config.example`) enforces the same rule on TS 6.x
+  as `@typescript-eslint/no-unsafe-type-assertion`.
 
 Ref: Announcing TypeScript 6.0
 (https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/) and 7.0
@@ -206,7 +208,9 @@ function parseUserId(s: string): Result<UserId, { kind: "empty" }> {
   `as` for a brand that has something to check.
 - The one exception is a brand with no runtime content to check (a pure
   tag): its single constructor uses `as`, with a why-not comment and one
-  `oxlint-disable-next-line typescript/no-unsafe-type-assertion -- <reason>`.
+  `oxlint-disable-next-line typescript/no-unsafe-type-assertion -- <reason>`
+  (a Svelte repo uses `eslint-disable-next-line
+  @typescript-eslint/no-unsafe-type-assertion -- <reason>`).
 - Do not use zod's own `.brand<"UserId">()`: it ties the domain type to zod
   and breaks "use one helper".
 
