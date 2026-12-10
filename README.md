@@ -29,7 +29,8 @@ does the rule stay correct if the stack is swapped?
    `frontend/common.md` except the products its Testing section names, and
    the stack-independent sections of `patterns/`). Never overridden.
 2. **Language idiom**: what a language's own ecosystem treats as standard
-   (for example `thiserror`/`anyhow` in Rust). Never overridden.
+   (for example `thiserror`/`anyhow` in Rust, or the package-manager rules in
+   `patterns/tooling.md` for JavaScript). Never overridden.
 3. **Choice**: which product to use: the frontend framework, the schema
    library (zod/valibot), the HTTP framework (Fastify), the query and
    migration tools (pgtyped, sqlc, sqlx, kysely, golang-migrate, goose), the
@@ -77,6 +78,7 @@ Overriding covers only which product, never whether a rule applies.
 | HTTP endpoint or API client | `principles.md`, the language file, `patterns/http.md` |
 | Setting up OpenAPI/SQL codegen | `patterns/codegen.md` + the language file |
 | Setting up or auditing lint/format/pre-commit tooling | `patterns/tooling.md` + the language file(s) |
+| Choosing a JavaScript package manager, adding or upgrading a dependency, or writing an install step | `patterns/tooling.md` |
 
 `comments.md` goes with every row that writes code or config; no row replaces
 it.
