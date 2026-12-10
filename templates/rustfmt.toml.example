@@ -4,7 +4,7 @@
 # is not repeated here.
 
 # Stable since Rust 1.99 (rustfmt 1.10.0); on older toolchains omit this
-# file (patterns/tooling.md "Tool status").
+# file (patterns/tool-status.md).
 hex_literal_case = "Lower"
 
 # Nightly-only (rustfmt "Stable: No"). Uncomment only if the project

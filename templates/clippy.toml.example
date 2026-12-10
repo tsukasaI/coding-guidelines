@@ -12,7 +12,7 @@
 # PR #16786 ("Detect integration tests in `is_in_test`") merged 2026-09-07
 # (Rust 1.100); #13981 is still open and coverage of `tests/` helpers,
 # examples/ and benches/ is unconfirmed on current stable
-# (patterns/tooling.md "Tool status"); re-check before relaxing the deny.
+# (patterns/tool-status.md); re-check before relaxing the deny.
 
 allow-unwrap-in-tests = true
 allow-expect-in-tests = true

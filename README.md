@@ -78,7 +78,7 @@ Overriding covers only which product, never whether a rule applies.
 | HTTP endpoint or API client | `principles.md`, the language file, `patterns/http.md` |
 | Setting up OpenAPI/SQL codegen | `patterns/codegen.md` + the language file |
 | Setting up or auditing lint/format/pre-commit tooling | `patterns/tooling.md` + the language file(s) |
-| Choosing a JavaScript package manager, adding or upgrading a dependency, or writing an install step | `patterns/tooling.md` |
+| Choosing a JavaScript package manager, adding or upgrading a dependency, or writing an install step | `patterns/tooling.md` + the manager's row in `patterns/tool-status.md` |
 
 `comments.md` goes with every row that writes code or config; no row replaces
 it.
@@ -169,7 +169,8 @@ frontend/solid.md        Solid 2.0+
 patterns/persistence.md  DB access: repositories, transactions, migrations
 patterns/http.md         HTTP server & client patterns
 patterns/codegen.md      schema-first code generation (OpenAPI, SQL)
-patterns/tooling.md      lint/format tool choice and status, package-manager rules, mandatory pre-commit + gitleaks
+patterns/tooling.md      lint/format tool choice, package-manager rules, mandatory pre-commit + gitleaks
+patterns/tool-status.md  dated tool-status facts and package-manager setting names (read when a guide points at it)
 templates/CLAUDE.md.example  how a project references this repo
 install/autoload.txt     guides linked into ~/.claude/rules/coding-guidelines/ (auto-load)
 scripts/check-enforced-tags.sh  checks (enforced: ...) tags name real template rules

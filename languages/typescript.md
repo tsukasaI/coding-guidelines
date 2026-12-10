@@ -11,7 +11,7 @@ paths:
 # TypeScript
 
 Specializes `principles.md` for TypeScript. Baseline: TypeScript 7 (native
-compiler; status in `patterns/tooling.md` "Tool status"), ESM only, strict only. Style: functional-first —
+compiler; status in `patterns/tool-status.md`), ESM only, strict only. Style: functional-first —
 modules of functions and plain data, not class hierarchies.
 
 ## Compiler baseline
@@ -69,7 +69,7 @@ Choosing Compiler Options
 - Type-aware linting runs through `tsgolint`, which works with the TS7
   baseline without the 6.x carve-out. The oxlint-vs-`typescript-eslint`
   rationale, the plugin-layer caveat, and Biome's fallback role are in
-  `patterns/tooling.md`; maturity facts are in its "Tool status" table.
+  `patterns/tooling.md`; maturity facts are in `patterns/tool-status.md`.
 - `categories.style` MUST be `error`, not `warn`, per the maximal-strictness
   stance in `patterns/tooling.md`; there is no severity carve-out for style.
 - `oxc/no-barrel-file` is a native oxlint rule (the `oxc` plugin, not the
@@ -78,8 +78,8 @@ Choosing Compiler Options
   tune the rule's `threshold` option for a project's actual index-module
   size.
   Import-cycle detection (`import/no-cycle`) still needs the `import`
-  plugin, which stays on oxlint's JS-plugin layer (`patterns/tooling.md`
-  "Tool status").
+  plugin, which stays on oxlint's JS-plugin layer
+  (`patterns/tool-status.md`).
 - `tsconfig.json` is itself a mechanical gate: `strict`,
   `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`,
   `verbatimModuleSyntax`, `noImplicitOverride`, and `erasableSyntaxOnly` are

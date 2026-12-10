@@ -120,7 +120,7 @@ use D1.
 - D1 has no interactive transactions: a multi-statement atomic write is one
   `db.batch([...])` call, which is the transaction (see Transactions).
 
-- pgtyped's release activity: see "Tool status" in `patterns/tooling.md`
+- pgtyped's release activity: see `patterns/tool-status.md`
   before adopting it in a new project.
 
 Ref: sqlc (https://docs.sqlc.dev/en/latest/); sqlx offline mode
