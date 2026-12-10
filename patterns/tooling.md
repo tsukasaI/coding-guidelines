@@ -160,8 +160,9 @@ names for each manager are in "Tool status".
   in "Tool status". Set it explicitly even where the manager's default is
   on, so it does not depend on the version. A compromised release is often
   found and pulled soon after it is published. An urgent security fix MAY be
-  exempted by package and version where the manager supports that, and the
-  exemption is removed once the wait has passed.
+  exempted by exact version, or by package name where the manager supports
+  only names (npm). The exemption MUST be removed once the wait has passed:
+  a name-only one lets every later release of that package skip the wait.
 
 Ref: house rule (no external source); the product facts and their sources
 are in "Tool status".
