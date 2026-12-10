@@ -10,7 +10,7 @@
 // Shape follows the eslint-plugin-svelte user guide, "TypeScript project":
 // https://sveltejs.github.io/eslint-plugin-svelte/user-guide/
 // (the guide's `@eslint/js` and `globals` entries are left out: this file
-// closes the Svelte lint gap and supplies the two type-aware rules tsgolint
+// closes the Svelte lint gap and supplies the three type-aware rules tsgolint
 // cannot run on TS 6.x; oxlint owns the rest).
 //
 // npm install -D eslint eslint-plugin-svelte typescript-eslint svelte typescript@6
@@ -49,6 +49,7 @@ export default defineConfig(
     },
     rules: {
       "@typescript-eslint/no-floating-promises": "error",
+      "@typescript-eslint/no-unsafe-type-assertion": "error",
       "@typescript-eslint/switch-exhaustiveness-check": "error",
     },
   },
