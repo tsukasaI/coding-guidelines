@@ -388,11 +388,12 @@ are house rules.
   (`templates/rustfmt.toml.example`) and nothing else: `max_width = 100`
   (already rustfmt's default, so not written) and `hex_literal_case =
   "Lower"` (stable from a minimum toolchain; see
-  `patterns/tool-status.md`). Google's other two, `format_macro_matchers = true` and
-  `imports_granularity = "Module"`, are nightly-only and stay commented out:
-  on stable rustfmt they print a warning on every run. Without them, the
-  one-module-per-`use` rule above is code-review-only. Don't add project
-  overrides beyond this set; canonical formatting is the point.
+  `patterns/tool-status.md`). Google's other two,
+  `format_macro_matchers = true` and `imports_granularity = "Module"`, are
+  nightly-only and stay commented out: on stable rustfmt they print a warning
+  on every run. Without them, the one-module-per-`use` rule above is
+  code-review-only. Don't add project overrides beyond this set; canonical
+  formatting is the point.
 - `#[rustfmt::skip]` only for deliberate manual alignment (tables,
   matrices) or generated code, NEVER for personal style.
 - `clippy`'s default groups (`correctness`, `suspicious`, `complexity`,

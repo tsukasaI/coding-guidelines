@@ -78,7 +78,7 @@ Overriding covers only which product, never whether a rule applies.
 | HTTP endpoint or API client | `principles.md`, the language file, `patterns/http.md` |
 | Setting up OpenAPI/SQL codegen | `patterns/codegen.md` + the language file |
 | Setting up or auditing lint/format/pre-commit tooling | `patterns/tooling.md` + the language file(s) |
-| Choosing a JavaScript package manager, adding or upgrading a dependency, or writing an install step | `patterns/tooling.md` |
+| Choosing a JavaScript package manager, adding or upgrading a dependency, or writing an install step | `patterns/tooling.md` + the manager's row in `patterns/tool-status.md` |
 
 `comments.md` goes with every row that writes code or config; no row replaces
 it.

@@ -88,6 +88,9 @@ variable (https://lefthook.dev/usage/envs/LEFTHOOK/; `LEFTHOOK`,
   specific value (`regexes` / `stopwords`, see the commented example in
   `templates/gitleaks.toml.example`), so a real credential pasted into a test
   file is still caught.
+- Pin the gitleaks version through its install method: lefthook runs whatever
+  binary is on `PATH` and cannot pin it (see the "gitleaks version pinning"
+  row in `patterns/tool-status.md`).
 - Footnote, not a reason to switch today: gitleaks has a drop-in successor,
   Betterleaks (see `patterns/tool-status.md`). Revisit periodically; drop-in
   compatibility means switching later costs little.
@@ -161,11 +164,12 @@ manager in use before writing the config.
   so a version published moments ago is not resolved; one day is a
   reasonable start. Units differ per manager, so take the value from its row
   in `patterns/tool-status.md`. Set it explicitly even where the manager's
-  default is on, so it does not depend on the version. A compromised release is often
-  found and pulled soon after it is published. An urgent security fix MAY be
-  exempted by exact version, or by package name where the manager supports
-  only names (npm). The exemption MUST be removed once the wait has passed:
-  a name-only one lets every later release of that package skip the wait.
+  default is on, so it does not depend on the version. A compromised release
+  is often found and pulled soon after it is published. An urgent security
+  fix MAY be exempted by exact version, or by package name where the manager
+  supports only names (npm). The exemption MUST be removed once the wait has
+  passed: a name-only one lets every later release of that package skip the
+  wait.
 
 Ref: house rule (no external source); the product facts and their sources
 are in `patterns/tool-status.md`.
@@ -270,9 +274,9 @@ from the ESLint template instead (see "TypeScript version vs. TS-API tools").
     mid-rewrite (in parallel it would). CI, where present, keeps
     `oxfmt --check`: write mode exits 0, so a copied write-mode command
     would never fail there. oxfmt is beta (see `patterns/tool-status.md`),
-    so it is not assumed semantics-free: its output is deterministic for a pinned
-    version, and the pin is what makes the auto-fix reviewable. See the
-    commented piped example in `templates/lefthook.yaml.example`.
+    so it is not assumed semantics-free: its output is deterministic for a
+    pinned version, and the pin is what makes the auto-fix reviewable. See
+    the commented piped example in `templates/lefthook.yaml.example`.
   - `cargo-deny` `bans.multiple-versions = "warn"`
     (`templates/deny.toml.example`): duplicate transitive versions are often
     unfixable by the project itself, so they warn instead of blocking.

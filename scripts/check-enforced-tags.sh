@@ -39,7 +39,7 @@ SKIP_TOKENS=(
   'files:'          # YAML key of the depguard rule, not a rule name
   'internal/'       # directory convention for no-restricted-imports
   'import/no-cycle' # deliberately absent: needs the import plugin, which
-                    # stays on oxlint's JS-plugin layer (tooling.md)
+                    # stays on oxlint's JS-plugin layer (tool-status.md)
 )
 
 # Skip template paths named inside a tag (`templates/...`, `*.example`).

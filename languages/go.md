@@ -39,8 +39,8 @@ Style Guide, package names
   dependency graph is too large to wire by hand (say, `run` constructs 30+
   dependencies and their ordering is a recurring source of edits), and note that
   google/wire itself is archived and unmaintained
-  (`patterns/tool-status.md`). In practice: restructure the graph before reaching for a
-  tool.
+  (`patterns/tool-status.md`). In practice: restructure the graph before
+  reaching for a tool.
 - NEVER use package-level mutable state (global `var db *sql.DB`, registries
   mutated in `init`). Pass dependencies explicitly. Why: globals create hidden
   coupling and order-dependent bugs, and make parallel tests impossible.
