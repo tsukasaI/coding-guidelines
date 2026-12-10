@@ -2,7 +2,7 @@
 // This file is JSONC (comments allowed) despite the `.json` name — do NOT
 // validate it with `jq` (strict JSON only); use `oxlint` itself.
 // Type-aware linting (tsgolint) has been stable since 2026-07-22; oxfmt is
-// still beta (0.x) (patterns/tooling.md "Tool status") — re-check this file
+// still beta (0.x) (patterns/tool-status.md) — re-check this file
 // against oxc.rs on version bumps.
 // Base for every TypeScript project. React and Solid projects use
 // templates/oxlintrc.react.json.example / oxlintrc.solid.json.example

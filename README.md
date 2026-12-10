@@ -169,7 +169,8 @@ frontend/solid.md        Solid 2.0+
 patterns/persistence.md  DB access: repositories, transactions, migrations
 patterns/http.md         HTTP server & client patterns
 patterns/codegen.md      schema-first code generation (OpenAPI, SQL)
-patterns/tooling.md      lint/format tool choice and status, package-manager rules, mandatory pre-commit + gitleaks
+patterns/tooling.md      lint/format tool choice, package-manager rules, mandatory pre-commit + gitleaks
+patterns/tool-status.md  dated tool-status facts and package-manager setting names (read when a guide points at it)
 templates/CLAUDE.md.example  how a project references this repo
 install/autoload.txt     guides linked into ~/.claude/rules/coding-guidelines/ (auto-load)
 scripts/check-enforced-tags.sh  checks (enforced: ...) tags name real template rules

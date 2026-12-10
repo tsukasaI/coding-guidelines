@@ -8,7 +8,7 @@
 //
 // npm install -D oxlint oxlint-tsgolint eslint-plugin-solid typescript@7
 //
-// oxlint's JS-plugin layer is alpha (patterns/tooling.md "Tool status"): pin
+// oxlint's JS-plugin layer is alpha (patterns/tool-status.md): pin
 // oxlint and re-run lint after upgrading it.
 //
 // `.oxlintrc.json` cannot import the plugin's JS preset, so the rules are
