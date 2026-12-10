@@ -4,6 +4,8 @@
 #
 # The language-specific jobs below are glob-scoped and no-op harmlessly if
 # that language isn't present in the project — keep only the ones you need.
+# Exception: the `eslint` job is for Svelte projects but matches every .ts
+# file. Delete it in other projects, or every commit of a .ts file fails.
 # Node tools run through `npx --no --`, so a missing devDependency fails the
 # hook instead of downloading an unpinned release (patterns/tooling.md pins
 # lint-tool versions).
@@ -79,7 +81,8 @@ pre-commit:
     # Alternative to ts-format + ts-lint above: replaces those two jobs when
     # the project opts into oxfmt auto-fix. Requires an exactly pinned oxfmt
     # version (patterns/tooling.md "Maximal strictness stance"). piped, so
-    # oxlint never reads a file oxfmt is rewriting.
+    # oxlint never reads a file oxfmt is rewriting. A Svelte project moves the
+    # eslint job into this group too, after ts-format.
     # - name: ts
     #   glob: "*.{ts,tsx,mts,cts,svelte}"
     #   group:
@@ -95,7 +98,10 @@ pre-commit:
       # (patterns/tooling.md "Framework gaps"). Solid runs eslint-plugin-solid
       # inside ts-lint via oxlint's jsPlugins. Delete this job in other projects.
       # Plain .ts files are included because type-aware oxlint needs TS 7, so
-      # on TS 6.x the type-aware rules run only here.
+      # on TS 6.x the type-aware rules run only here. In a monorepo, set `root:`
+      # to the Svelte package so that other packages' files are not linted.
+      # A .ts file outside the tsconfig fails here: see the projectService note
+      # in templates/eslint.svelte.config.example.
       # --no-warn-ignored: a staged file listed in the config's `ignores` would
       # otherwise print a warning and fail --max-warnings 0.
       glob: "*.{ts,mts,cts,svelte,svelte.js}"
