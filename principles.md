@@ -163,6 +163,17 @@ errors at layer boundaries and the handle-once rule are house rules.
   internals stays banned.
 - Test behavior, not implementation: assert on outputs and observable state
   transitions, not on which internal methods were called.
+- Take the expected value from the requirement (a spec, a worked example, a
+  literal the author can justify), NEVER from the code under test or a copy
+  of its logic. A test MUST fail when the behavior it names breaks. A case
+  asserting that something does not happen MUST be paired with a case where
+  it does, under the same setup. Why: a test that re-computes the answer
+  passes whatever the code does, and a "does not happen" case also passes
+  when the feature is dead.
+- When callers branch on an error, assert its type, variant, or code, NEVER
+  the text of its message: message wording is not part of the contract
+  callers use. This covers error values that code returns. Text a user sees
+  is behavior, so a UI test MAY assert it (`frontend/common.md` "Testing").
 - The domain, being pure, SHOULD be tested with plain unit tests and no test
   doubles at all. If domain tests need mocks, dependency direction is broken.
 - Tests MUST be independent: no ordering assumptions, no mutable state shared
@@ -175,7 +186,9 @@ Prefer Testing Public APIs Over Implementation-Detail Classes
 Software Engineering at Google ch. 13, Test Doubles
 (https://abseil.io/resources/swe-book/html/ch13.html), which also grounds
 the real-instance allowance at port seams ("prefer realism over
-isolation").
+isolation"). The rules on requirement-derived expectations and on asserting
+errors are house rules, after pstack
+principle-test-behavior-not-implementation.
 
 ## Simplicity
 
