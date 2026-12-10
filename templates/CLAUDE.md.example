@@ -54,8 +54,9 @@ response.
 
 ## Stack choices and reasons
 
-<!-- One line per choice that differs from the guidelines' default:
-     what you use instead, and why. -->
+<!-- One line per choice that differs from the guidelines' default, or that
+     has no default (the JavaScript package manager): what you use, and
+     why. -->
 - (none yet)
 ```
 
@@ -85,8 +86,9 @@ response.
 
 ## Stack choices and reasons
 
-<!-- One line per choice that differs from the guidelines' default:
-     what you use instead, and why. -->
+<!-- One line per choice that differs from the guidelines' default, or that
+     has no default (the JavaScript package manager): what you use, and
+     why. -->
 - (none yet)
 ```
 
@@ -122,8 +124,9 @@ with the guidelines outside those cases, say so in your response.
 
 ## Stack choices and reasons
 
-<!-- One line per choice that differs from the guidelines' default:
-     what you use instead, and why. -->
+<!-- One line per choice that differs from the guidelines' default, or that
+     has no default (the JavaScript package manager): what you use, and
+     why. -->
 - (none yet)
 ```
 
@@ -150,8 +153,9 @@ response.
 
 ## Stack choices and reasons
 
-<!-- One line per choice that differs from the guidelines' default:
-     what you use instead, and why. -->
+<!-- One line per choice that differs from the guidelines' default, or that
+     has no default (the JavaScript package manager): what you use, and
+     why. -->
 - (none yet)
 ```
 

@@ -20,9 +20,12 @@ for the project's stack. When this file was auto-loaded on its own from a
 config file, read the language guide too: it holds the concrete flag lists
 and the Tools row.
 
-The tools in this file are fixed in every repo; a recorded project choice
-does not replace them. The only exits are the recorded lefthook exception
-(Pre-commit mechanism) and the Biome fallback (Lint and format by language).
+The tools in this file are fixed in every repo, except the package manager;
+a recorded project choice does not replace them. The only exits are the
+recorded lefthook exception (Pre-commit mechanism) and the Biome fallback
+(Lint and format by language). The package manager is a layer-3 choice (see
+"Package manager (JavaScript/TypeScript)"), but the rules in that section
+always apply.
 
 ## Pre-commit mechanism (mandatory)
 
@@ -123,6 +126,40 @@ with an `overrides` entry (`src/domain/**` layer-first, `src/*/domain/**`
 feature-first); see the commented example in
 `templates/oxlintrc.json.example`.
 
+## Package manager (JavaScript/TypeScript)
+
+The package manager (npm, pnpm, Yarn, Bun) is a layer-3 choice with no
+default: the project records its pick and the reason in its CLAUDE.md or
+README. The rules below hold whichever is picked and are not overridable.
+The setting names for each manager are in "Tool status".
+
+- **Pin.** `package.json` MUST name the manager in `packageManager` at an
+  exact version (`<name>@<x.y.z>`, no range). Otherwise each machine and CI
+  may run a different version, with different lockfile output and different
+  security defaults. Not every environment acts on the field (see "Tool
+  status"), so a CI or build setup that ignores it installs that same
+  version explicitly.
+- **Lockfile.** The lockfile MUST be committed, and only the chosen
+  manager's. A CI or deploy install SHOULD use the frozen mode, which fails
+  when the lockfile and `package.json` disagree instead of rewriting the
+  lockfile.
+- **Install scripts.** A dependency's install scripts MUST run only if the
+  package is on an allowlist committed in the repo; NEVER use the allow-all
+  switch. Adding an entry is a reviewed change. If the manager ships its own
+  trusted list, the project sets its own list so that the built-in one does
+  not apply. Install scripts run arbitrary code on the developer's machine
+  and in CI before any of the project's code does.
+- **Wait period.** The repo config MUST set a non-zero minimum release age,
+  so a version published moments ago is not resolved; one day is a
+  reasonable start. Set it explicitly even where the manager's default is
+  on, so it does not depend on the version. A compromised release is often
+  found and pulled soon after it is published. An urgent security fix MAY be
+  exempted by package and version where the manager supports that, and the
+  exemption is removed once the wait has passed.
+
+Ref: house rule (no external source); the product facts and their sources
+are in "Tool status".
+
 ## Tool status (as of: per row)
 
 The single home for dated tool-status facts. Other files point here; update
@@ -146,6 +183,11 @@ the row and its date when the fact changes.
 | Biome | Own type-aware inference; has react-hooks-equivalent rules (`useExhaustiveDependencies`, `useHookAtTopLevel`: https://biomejs.dev/linter/rules/use-exhaustive-dependencies/) and Solid and Svelte lint domains (https://biomejs.dev/linter/domains/); Svelte language support is labelled experimental | 2026-12 |
 | google/wire | Archived, unmaintained | 2025-08 |
 | Brand constructor without `as` (`languages/typescript.md` Domain modelling, Boundaries) | Verified on TypeScript 7.0.2, zod 4.6.7, oxlint 1.97.0, oxlint-tsgolint 7.0.2009 with the shipped `templates/tsconfig.json.example` and `templates/oxlintrc.json.example`: `tsc` exits 0 and `oxlint --type-aware --type-check --deny-warnings` exits 0 on the type-guard form and the `.transform` + `ctx.issues.push` + `z.NEVER` schema; a bare `s as UserId` fails with `typescript/no-unsafe-type-assertion`; `safeParse` rejects an empty id. `.refine(isUserId)` also narrows on 4.6.7, but type-predicate narrowing in `.refine` was added in zod 4.3.0 (release notes, https://github.com/colinhacks/zod/releases/tag/v4.3.0) | 2026-12 |
+| Package manager: npm | Dependency install scripts are blocked by default since 12.0.0 (2026-07-08; https://github.com/npm/cli/releases/tag/v12.0.0); the allowlist is `allowScripts` in `package.json` (https://docs.npmjs.com/cli/v12/commands/npm-install-scripts). Before 12, `ignore-scripts=true` blocks them all. Minimum release age: `min-release-age` in `.npmrc`, in days, since 11.10.0, off by default (https://github.com/npm/cli/releases/tag/v11.10.0; https://docs.npmjs.com/cli/v12/using-npm/config). Frozen install: `npm ci` | 2026-12 |
+| Package manager: pnpm | Scripts are blocked unless the package is in `allowBuilds` in `pnpm-workspace.yaml` (https://pnpm.io/settings/build). Minimum release age: `minimumReleaseAge` in `pnpm-workspace.yaml`, in minutes, since 10.16, default one day since 11.0.0 (https://github.com/pnpm/pnpm/releases/tag/v11.0.0; https://pnpm.io/settings/dependency-resolution). Frozen install: `pnpm install --frozen-lockfile`. Switches itself to the `packageManager` version by default (https://pnpm.io/settings/cli) | 2026-12 |
+| Package manager: Yarn (Berry) | `enableScripts: false` is the default since 4.14; per-package allow through `dependenciesMeta` in `package.json` (https://yarnpkg.com/features/security; https://yarnpkg.com/configuration/yarnrc). Minimum release age: `npmMinimalAgeGate` in `.yarnrc.yml`, default `1d` since 4.15.0 (https://github.com/yarnpkg/berry/releases/tag/%40yarnpkg%2Fcli%2F4.15.0). Frozen install: `yarn install --immutable` | 2026-12 |
+| Package manager: Bun | Runs scripts only for `trustedDependencies` in `package.json`, but when that field is absent a built-in list of popular npm packages is trusted; `trustedDependencies: []` turns the list off (https://bun.com/docs/pm/lifecycle). Minimum release age: `install.minimumReleaseAge` in `bunfig.toml`, in seconds, off by default (https://bun.com/docs/pm/cli/install; https://bun.com/docs/runtime/bunfig). Frozen install: `bun ci` | 2026-12 |
+| Who reads `packageManager` | Corepack covers npm, pnpm and Yarn, not Bun, and is not bundled with Node.js from 25.0.0 (https://github.com/nodejs/corepack#readme). Cloudflare Workers Builds sets the npm, pnpm, Yarn and Bun version from the field and needs an exact version (https://developers.cloudflare.com/workers/ci-cd/builds/build-image/) | 2026-12 |
 | clippy `allow-*-in-tests` keys | rust-clippy#16786 (integration-test detection in `is_in_test`) merged 2026-09-07 and is listed in the Rust 1.100 clippy changelog (`unwrap_used`). rust-clippy#13981 is still open; coverage of `tests/` helpers, `examples/` and `benches/` is unconfirmed on current stable. Re-check before relaxing the deny (https://github.com/rust-lang/rust-clippy/issues/13981) | clippy 0.1.100 (2026-12) |
 
 ### TypeScript version vs. TS-API tools
@@ -214,6 +256,7 @@ column gives the matching pstack principle, or "none".
 | Errors as values | none | Go, Rust, TypeScript: "Error handling" | Translating errors once at each boundary |
 | Suppressions carry a reason (separate from the comment policy in `comments.md`) | none | Go: "Tooling". Rust: "Tooling" | Whether the stated reason is true |
 | Tests assert behavior, not implementation | principle-test-behavior-not-implementation | Go: "Testing" | Seams faked, public API tested, in all languages |
+| Package manager: pin, lockfile, install-script allowlist, release-age wait ("Package manager (JavaScript/TypeScript)") | none | None (no template) | All of it, at the config named in "Tool status" |
 | Zero-warnings gate, secret scanning | none | This file: "Maximal strictness stance", "Secret scanning (mandatory)" | Changes to `.gitleaksignore` and the hook file |
 
 Type-aware oxlint (tsgolint) runs only in TS 7 repos; Svelte repos, on TS

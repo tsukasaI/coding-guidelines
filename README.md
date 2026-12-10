@@ -33,10 +33,13 @@ does the rule stay correct if the stack is swapped?
 3. **Choice**: which product to use: the frontend framework, the schema
    library (zod/valibot), the HTTP framework (Fastify), the query and
    migration tools (pgtyped, sqlc, sqlx, kysely, golang-migrate, goose), the
-   runtime (e.g. Workers/D1), test libraries (Testing Library, MSW). A
-   project that records a different choice, with its reason, in its CLAUDE.md
-   or README follows that instead. zod is a choice because TypeScript has no
-   standard equivalent.
+   runtime (e.g. Workers/D1), test libraries (Testing Library, MSW), the
+   JavaScript package manager (npm, pnpm, Yarn, Bun). A project that records
+   a different choice, with its reason, in its CLAUDE.md or README follows
+   that instead. zod is a choice because TypeScript has no standard
+   equivalent. The package manager has no default yet, so each project
+   records its pick and the reason; the rules around it always apply
+   (`patterns/tooling.md`, "Package manager").
 
 Two further groups sit beside the layers:
 
@@ -164,7 +167,7 @@ frontend/solid.md        Solid 2.0+
 patterns/persistence.md  DB access: repositories, transactions, migrations
 patterns/http.md         HTTP server & client patterns
 patterns/codegen.md      schema-first code generation (OpenAPI, SQL)
-patterns/tooling.md      lint/format tool choice and status, mandatory pre-commit + gitleaks
+patterns/tooling.md      lint/format tool choice and status, package-manager rules, mandatory pre-commit + gitleaks
 templates/CLAUDE.md.example  how a project references this repo
 install/autoload.txt     guides linked into ~/.claude/rules/coding-guidelines/ (auto-load)
 scripts/check-enforced-tags.sh  checks (enforced: ...) tags name real template rules
