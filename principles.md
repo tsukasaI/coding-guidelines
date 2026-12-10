@@ -163,6 +163,23 @@ errors at layer boundaries and the handle-once rule are house rules.
   internals stays banned.
 - Test behavior, not implementation: assert on outputs and observable state
   transitions, not on which internal methods were called.
+- Take the expected value from the requirement (a spec, a worked example, a
+  literal the author can justify, or a property the requirement states such
+  as a round trip, an ordering, or conservation), NEVER from the code under
+  test or a copy of its logic. An independent, simpler reference
+  implementation is not a copy of the logic. A test MUST fail when the
+  behavior it names breaks. Why: a test that re-computes the answer passes
+  whatever the code does.
+- A case asserting that a conditional effect did not occur (no mail sent, no
+  row written) MUST be paired with a case where it does, differing only in
+  the condition that triggers it. Invariants that must never break (a parser
+  that never throws, a total that is never negative) need no pair. Why: an
+  unpaired case also passes when the feature is dead.
+- When callers branch on an error, assert its type, variant, or code, NEVER
+  the text of its message: message wording is not part of the contract
+  callers use. This covers error values that code returns. Text a user sees
+  (UI, CLI output) is behavior, so a test of that surface MAY assert it
+  (`frontend/common.md` "Testing" for UI).
 - The domain, being pure, SHOULD be tested with plain unit tests and no test
   doubles at all. If domain tests need mocks, dependency direction is broken.
 - Tests MUST be independent: no ordering assumptions, no mutable state shared
@@ -175,7 +192,9 @@ Prefer Testing Public APIs Over Implementation-Detail Classes
 Software Engineering at Google ch. 13, Test Doubles
 (https://abseil.io/resources/swe-book/html/ch13.html), which also grounds
 the real-instance allowance at port seams ("prefer realism over
-isolation").
+isolation"). The rules on requirement-derived expectations and on asserting
+errors are house rules, after pstack
+principle-test-behavior-not-implementation.
 
 ## Simplicity
 
