@@ -331,8 +331,11 @@ Ref: TSConfig Reference, `useUnknownInCatchVariables` (part of `strict`)
 - Fakes are hand-written in-memory ports (`OrderRepo`), not auto-mock
   frameworks.
 - Schema round-trips make good table tests: valid inputs parse, invalid inputs
-  produce the expected issues, checked by `code` and `path`, not by message
-  text.
+  produce the expected issues, checked by their machine-readable fields (zod:
+  `code` and `path`), not by message text. A brand's error kinds are tested
+  on its own parse function, because a `custom` issue carries the kind only
+  in its message; the schema test checks that the issue lands on the right
+  path.
 - Type-level regressions: use `expect-type`-style assertions (or `satisfies`)
   for load-bearing inferred types.
 

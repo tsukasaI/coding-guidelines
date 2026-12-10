@@ -261,7 +261,7 @@ column gives the matching pstack principle, or "none".
 | Domain modelling, newtypes | principle-model-the-domain | Mostly none | Almost all of it |
 | Errors as values | none | Go, Rust, TypeScript: "Error handling" | Translating errors once at each boundary |
 | Suppressions carry a reason (separate from the comment policy in `comments.md`) | none | Go: "Tooling". Rust: "Tooling" | Whether the stated reason is true |
-| Tests assert behavior, not implementation | principle-test-behavior-not-implementation | Go: "Testing" | Seams faked, public API tested, in all languages |
+| Tests assert behavior, not implementation | principle-test-behavior-not-implementation | Go: "Testing" | Seams faked, public API tested, in all languages; expected values taken from the requirement; errors asserted by type or code |
 | Package manager: pin, lockfile, install-script allowlist, release-age wait ("Package manager (JavaScript/TypeScript)") | none | None (no template) | All of it, at the config named in "Tool status" |
 | Zero-warnings gate, secret scanning | none | This file: "Maximal strictness stance", "Secret scanning (mandatory)" | Changes to `.gitleaksignore` and the hook file |
 
