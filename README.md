@@ -29,14 +29,18 @@ does the rule stay correct if the stack is swapped?
    `frontend/common.md` except the products its Testing section names, and
    the stack-independent sections of `patterns/`). Never overridden.
 2. **Language idiom**: what a language's own ecosystem treats as standard
-   (for example `thiserror`/`anyhow` in Rust). Never overridden.
+   (for example `thiserror`/`anyhow` in Rust, or the package-manager rules in
+   `patterns/tooling.md` for JavaScript). Never overridden.
 3. **Choice**: which product to use: the frontend framework, the schema
    library (zod/valibot), the HTTP framework (Fastify), the query and
    migration tools (pgtyped, sqlc, sqlx, kysely, golang-migrate, goose), the
-   runtime (e.g. Workers/D1), test libraries (Testing Library, MSW). A
-   project that records a different choice, with its reason, in its CLAUDE.md
-   or README follows that instead. zod is a choice because TypeScript has no
-   standard equivalent.
+   runtime (e.g. Workers/D1), test libraries (Testing Library, MSW), the
+   JavaScript package manager (npm, pnpm, Yarn, Bun). A project that records
+   a different choice, with its reason, in its CLAUDE.md or README follows
+   that instead. zod is a choice because TypeScript has no standard
+   equivalent. The package manager has no default yet, so each project
+   records its pick and the reason; the rules around it always apply
+   (`patterns/tooling.md`, "Package manager").
 
 Two further groups sit beside the layers:
 
@@ -74,6 +78,7 @@ Overriding covers only which product, never whether a rule applies.
 | HTTP endpoint or API client | `principles.md`, the language file, `patterns/http.md` |
 | Setting up OpenAPI/SQL codegen | `patterns/codegen.md` + the language file |
 | Setting up or auditing lint/format/pre-commit tooling | `patterns/tooling.md` + the language file(s) |
+| Choosing a JavaScript package manager, adding or upgrading a dependency, or writing an install step | `patterns/tooling.md` |
 
 `comments.md` goes with every row that writes code or config; no row replaces
 it.
@@ -164,7 +169,7 @@ frontend/solid.md        Solid 2.0+
 patterns/persistence.md  DB access: repositories, transactions, migrations
 patterns/http.md         HTTP server & client patterns
 patterns/codegen.md      schema-first code generation (OpenAPI, SQL)
-patterns/tooling.md      lint/format tool choice and status, mandatory pre-commit + gitleaks
+patterns/tooling.md      lint/format tool choice and status, package-manager rules, mandatory pre-commit + gitleaks
 templates/CLAUDE.md.example  how a project references this repo
 install/autoload.txt     guides linked into ~/.claude/rules/coding-guidelines/ (auto-load)
 scripts/check-enforced-tags.sh  checks (enforced: ...) tags name real template rules
