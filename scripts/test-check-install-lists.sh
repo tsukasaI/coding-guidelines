@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Fixture test for scripts/check-install-lists.sh: copy the repo's tracked
 # files to a temp git repo, break install/autoload.txt one way at a time, and
-# expect the copied checker to exit 1. The unmodified copy must exit 0,
-# otherwise the failing cases prove nothing.
-# Needs bash, git, cp, mktemp, sed, printf.
+# expect the copied checker to exit 1. A listed guide padded to exactly the
+# byte cap must pass and one byte more must fail. The unmodified copy must
+# exit 0, otherwise the failing cases prove nothing.
+# Needs bash, git, cp, mktemp, sed, printf, wc, head, tr.
 set -euo pipefail
 
 # Not inherited: under a git hook these point at the outer repo, so the
@@ -40,19 +41,43 @@ fail() {
   failures=$((failures + 1))
 }
 
+# expect_pass <label> [function that rewrites the fixture]
 expect_pass() {
   fresh_copy
+  if (($# > 1)); then
+    "$2" "$fixture/install/autoload.txt"
+    git -C "$fixture" add -A
+  fi
   run_checker
   if ((status == 0)); then echo "ok: $1"; else fail "$1: expected exit 0, got ${status}"; fi
 }
 
-# expect_fail <label> <function that rewrites the fixture's autoload.txt>
+# expect_fail <label> <function that rewrites the fixture> [text the output must contain]
 expect_fail() {
   fresh_copy
   "$2" "$fixture/install/autoload.txt"
   git -C "$fixture" add -A
   run_checker
-  if ((status == 1)); then echo "ok: $1 (fails as expected)"; else fail "$1: expected exit 1, got ${status}"; fi
+  if ((status != 1)); then
+    fail "$1: expected exit 1, got ${status}"
+  elif (($# > 2)) && [[ $output != *"$3"* ]]; then
+    fail "$1: output lacks '$3'"
+  else
+    echo "ok: $1 (fails as expected)"
+  fi
+}
+
+# Appends to a listed guide so its frontmatter stays valid.
+pad_guide() {
+  local guide="$fixture/comments.md" size
+  size=$(($(wc -c <"$guide")))
+  # Not left to `head`: GNU head reads a negative count as "all but the last
+  # N", which never ends on /dev/zero.
+  if ((size > $1)); then
+    echo "cannot pad comments.md to $1 bytes: it is already $size" >&2
+    exit 1
+  fi
+  head -c "$(($1 - size))" /dev/zero | tr '\0' 'x' >>"$guide"
 }
 
 m_no_newline() { printf '%s' "$(cat "$1")" >"$1"; }
@@ -62,6 +87,8 @@ m_missing_file() { printf 'languages/nonexistent.md\n' >>"$1"; }
 m_duplicate() { printf '%s\n' "$(sed -n '1p' "$1")" >>"$1"; }
 m_dropped() { sed -i.bak '1d' "$1" && rm -f "$1.bak"; }
 m_extra_no_paths() { printf 'patterns/http.md\n' >>"$1"; }
+m_at_cap() { pad_guide 24000; }
+m_over_cap() { pad_guide 24001; }
 
 expect_pass "unmodified copy passes"
 expect_fail "missing trailing newline" m_no_newline
@@ -71,6 +98,8 @@ expect_fail "nonexistent path" m_missing_file
 expect_fail "duplicate line" m_duplicate
 expect_fail "dropped entry" m_dropped
 expect_fail "extra entry without paths:" m_extra_no_paths
+expect_pass "listed guide of exactly 24000 bytes" m_at_cap
+expect_fail "listed guide of 24001 bytes" m_over_cap "over the 24000-byte auto-load cap: comments.md (24001 bytes)"
 
 if ((failures > 0)); then
   echo "${failures} case(s) failed" >&2

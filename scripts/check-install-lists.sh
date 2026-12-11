@@ -2,13 +2,15 @@
 # Check install/autoload.txt: it exists, ends with a newline, has no CR, every
 # line is a flat-nameable `*.md` path naming a tracked regular file, there are
 # no duplicates or flattened-name collisions (`/` -> `-`), and the listed set
-# equals the tracked `*.md` files whose frontmatter has a `paths:` key.
-# Prints each problem and exits 1. Needs bash, git, grep, awk, sort, tr.
+# equals the tracked `*.md` files whose frontmatter has a `paths:` key, and no
+# listed guide is over max_bytes (it is auto-loaded into the agent's context).
+# Prints each problem and exits 1. Needs bash, git, grep, awk, sort, tr, wc.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
 list=install/autoload.txt
+max_bytes=24000
 problems=0
 
 problem() {
@@ -38,6 +40,11 @@ for e in "${entries[@]}"; do
     problem "not tracked by git: $e"
   elif [[ -L $e || ! -f $e ]]; then
     problem "not a regular file: $e"
+  else
+    size=$(($(wc -c <"$e")))
+    if ((size > max_bytes)); then
+      problem "over the ${max_bytes}-byte auto-load cap: $e ($size bytes); move reference material to an on-demand guide without paths:"
+    fi
   fi
 done
 
@@ -71,7 +78,7 @@ while IFS= read -r f; do
 done < <(comm -23 <(printf '%s\n' "$listed") <(printf '%s\n' "$expected"))
 
 if ((problems > 0)); then
-  echo "${problems} problem(s) in $list" >&2
+  echo "${problems} problem(s) found checking $list" >&2
   exit 1
 fi
-echo "OK: ${#entries[@]} entries in $list match the guides with paths: frontmatter"
+echo "OK: ${#entries[@]} entries in $list match the guides with paths: frontmatter, each within ${max_bytes} bytes"
