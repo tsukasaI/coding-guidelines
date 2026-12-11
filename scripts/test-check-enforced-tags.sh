@@ -82,6 +82,10 @@ expect_missing "oxlint rule set to off in array form" typescript/switch-exhausti
   $OX 's{("typescript/switch-exhaustiveness-check":\s*)"error"}{$1\["off"\]}'
 expect_missing "oxlint rule set to off with options" typescript/switch-exhaustiveness-check \
   $OX 's{("typescript/switch-exhaustiveness-check":\s*)"error"}{$1\["off", \{ "x": 1 \}\]}'
+expect_missing "oxlint rule set to off on the line after the bracket" eslint/no-restricted-imports \
+  $OX 'if ($f) { s/"error"/"off"/; $f = 0 } $f = 1 if /^\s*"eslint\/no-restricted-imports": \[\s*$/'
+expect_missing "oxlint rule set to off after a comment line in the array" eslint/no-restricted-imports \
+  $OX 'if ($f && /"error"/) { s/"error"/"off"/; $f = 0 } if (/^(\s*)"eslint\/no-restricted-imports": \[\s*$/) { $_ .= "$1  // note\n"; $f = 1 }'
 expect_missing "oxlint rule set to allow" oxc/no-barrel-file \
   $OX 's{("oxc/no-barrel-file":\s*)"error"}{$1"allow"}'
 expect_pass "oxlint rule with an off line and an enabled line passes" $OX \
