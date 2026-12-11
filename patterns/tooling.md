@@ -20,7 +20,7 @@ manager, adding or upgrading a dependency, or writing an install step,
 alongside the language file(s)
 for the project's stack. When this file was auto-loaded on its own from a
 config file, read the language guide too: it holds the concrete flag lists
-and the Tools row.
+(for Rust, `languages/rust-tooling.md`) and the Tools row.
 
 The tools in this file are fixed in every repo, except the package manager;
 a recorded project choice does not replace them. The only exits are the
@@ -259,7 +259,7 @@ from the ESLint template instead (see "TypeScript version vs. TS-API tools").
   exception above, and CI is a separate, not-required, backstop).
 - Checks that are "CI only" in these guides (codegen drift check and spec
   lint in `patterns/codegen.md`, `cargo deny` / `cargo audit` in
-  `languages/rust.md`) are too slow or tool-heavy for pre-commit, not
+  `languages/rust-tooling.md`) are too slow or tool-heavy for pre-commit, not
   optional. A project without CI MUST run them from a lefthook `pre-push`
   job instead (commented examples in `templates/lefthook.yaml.example`).
 - Deliberate exceptions to the zero-warnings gate, each by decision:
@@ -281,8 +281,9 @@ from the ESLint template instead (see "TypeScript version vs. TS-API tools").
     (`templates/deny.toml.example`): duplicate transitive versions are often
     unfixable by the project itself, so they warn instead of blocking.
 - Concrete flag lists ("what maximal strictness means") live in each
-  language file's own `## Tooling` section — not duplicated here. Read that
-  file too when this one was auto-loaded on its own.
+  language file's own `## Tooling` section (for Rust, `languages/rust-tooling.md`)
+  — not duplicated here. Read that file too when this one was auto-loaded on
+  its own.
 
 ## Framework gaps (Svelte / Solid)
 

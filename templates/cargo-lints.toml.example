@@ -1,5 +1,5 @@
 # Paste into the project's `Cargo.toml`.
-# Per languages/rust.md's Tooling section: default clippy groups promoted
+# Per languages/rust-tooling.md: default clippy groups promoted
 # to deny, plus a small cherry-picked set of pedantic/nursery/restriction
 # lints, NEVER `clippy::pedantic = "warn"` or `clippy::nursery = "warn"`
 # wholesale.

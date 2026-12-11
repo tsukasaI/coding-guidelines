@@ -1,5 +1,5 @@
 # Copy to `rustfmt.toml` at the project root.
-# Per languages/rust.md's Tooling section: the Google Rust Style Guide's
+# Per languages/rust-tooling.md: the Google Rust Style Guide's
 # settings and nothing else. max_width = 100 is rustfmt's default, so it
 # is not repeated here.
 

@@ -1,5 +1,5 @@
 # Copy to `deny.toml` at the project root.
-# Per languages/rust.md's Tooling section: cargo-deny covers
+# Per languages/rust-tooling.md: cargo-deny covers
 # licenses/bans/advisories/sources. Generated as a starting point via
 # `cargo deny init`, then trimmed to an opinionated default — adjust the
 # `licenses.allow` list and `bans` entries for the project's actual

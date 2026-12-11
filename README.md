@@ -77,7 +77,7 @@ Overriding covers only which product, never whether a rule applies.
 | DB access / schema change | `principles.md`, the language file, `patterns/persistence.md` |
 | HTTP endpoint or API client | `principles.md`, the language file, `patterns/http.md` |
 | Setting up OpenAPI/SQL codegen | `patterns/codegen.md` + the language file |
-| Setting up or auditing lint/format/pre-commit tooling | `patterns/tooling.md` + the language file(s) |
+| Setting up or auditing lint/format/pre-commit tooling | `patterns/tooling.md` + the language file(s); for Rust also `languages/rust-tooling.md` |
 | Choosing a JavaScript package manager, adding or upgrading a dependency, or writing an install step | `patterns/tooling.md` + the manager's row in `patterns/tool-status.md` |
 
 `comments.md` goes with every row that writes code or config; no row replaces
@@ -161,6 +161,7 @@ principles.md            language-agnostic core (read first)
 comments.md              comment policy (why-not only, doc-comment rules)
 languages/go.md          Go
 languages/rust.md        Rust (2024 edition)
+languages/rust-tooling.md  Rust lint/format/supply-chain configuration (read when a guide points at it)
 languages/typescript.md  TypeScript (strict, ESM)
 frontend/common.md       rules shared by all frontend guides
 frontend/react.md        React 19+ (Compiler assumed)
