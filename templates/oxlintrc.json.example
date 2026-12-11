@@ -26,13 +26,15 @@
     "typescript/switch-exhaustiveness-check": "error",
     "typescript/consistent-type-imports": "error",
     // `${exhaustive}` on a `never` value is the guide's exhaustiveness idiom
-    // (languages/typescript.md); the default rejects it, so allow `never`.
+    // (languages/typescript-reference.md); the default rejects it, so allow
+    // `never`.
     "typescript/restrict-template-expressions": ["error", { "allowNever": true }],
 
     // Rules the enabled categories would turn on that reject code the guides
     // present as Good. Each is off individually; the categories stay at error.
     // Re-check this list on oxlint upgrades.
-    // Would reject `function` declarations (typescript.md uses them).
+    // Would reject `function` declarations (the examples in
+    // typescript-reference.md use them).
     "eslint/func-style": "off",
     // Would reject short names like `p`, `s`, `z` in the guide's examples.
     "eslint/id-length": "off",

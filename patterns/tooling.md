@@ -20,7 +20,8 @@ manager, adding or upgrading a dependency, or writing an install step,
 alongside the language file(s)
 for the project's stack. When this file was auto-loaded on its own from a
 config file, read the language guide too: it holds the concrete flag lists
-(for Rust, `languages/rust-tooling.md`) and the Tools row.
+(for Rust, `languages/rust-tooling.md`; for TypeScript, also
+`languages/typescript-reference.md`) and the Tools row.
 
 The tools in this file are fixed in every repo, except the package manager;
 a recorded project choice does not replace them. The only exits are the
@@ -205,11 +206,12 @@ project that wants further type-aware rules adds them itself.
 ## The `(enforced: ...)` convention
 
 - When a MUST/NEVER rule in a language file has an off-the-shelf
-  linter/formatter/compiler-flag equivalent, the rule keeps its prose (WHY,
-  Bad/Good examples) and gets a trailing `(enforced: tool/rule-name)`
-  pointer to the config that makes it mechanical. This lets an AI agent
-  reading a language file also know which violations a hook will actually
-  catch versus which still rely on code review.
+  linter/formatter/compiler-flag equivalent, the rule keeps its prose (the WHY
+  and Bad/Good examples may sit in the language's reference file) and gets a
+  trailing `(enforced: tool/rule-name)` pointer to the config that makes it
+  mechanical. This lets an AI agent reading a language file also know which
+  violations a hook will actually catch versus which still rely on code
+  review.
 - Some rules are architectural judgment calls with no tool (dependency
   direction, "consumer owns the port", DI-container bans). Those stay
   prose-only; don't invent a fake enforcement tag for them. (Dependency
@@ -281,7 +283,8 @@ from the ESLint template instead (see "TypeScript version vs. TS-API tools").
     (`templates/deny.toml.example`): duplicate transitive versions are often
     unfixable by the project itself, so they warn instead of blocking.
 - Concrete flag lists ("what maximal strictness means") live in each
-  language file's own `## Tooling` section (for Rust, `languages/rust-tooling.md`)
+  language file's own `## Tooling` section (for Rust, `languages/rust-tooling.md`;
+  for TypeScript, also `languages/typescript-reference.md`)
   — not duplicated here. Read that file too when this one was auto-loaded on
   its own.
 

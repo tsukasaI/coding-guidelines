@@ -16,7 +16,9 @@ may be departed from for a stated reason, and MAY a truly optional choice.
 NEVER is this repository's emphatic form of MUST NOT, used where a rule
 is a hard ban. Where a rule follows from a specific source, its section
 ends with a reference line of URLs; where the rule is this repository's own
-judgment, the line reads `Ref: house rule (no external source).` A MUST that
+judgment, the line reads `Ref: house rule (no external source).` A guide with
+an on-demand reference file (`languages/typescript-reference.md`) may keep
+its `Ref:` lines there. A MUST that
 states a layer-3 choice (see "Layers") is a default that a recorded choice
 replaces; it is not an absolute requirement.
 
@@ -77,7 +79,7 @@ Overriding covers only which product, never whether a rule applies.
 | DB access / schema change | `principles.md`, the language file, `patterns/persistence.md` |
 | HTTP endpoint or API client | `principles.md`, the language file, `patterns/http.md` |
 | Setting up OpenAPI/SQL codegen | `patterns/codegen.md` + the language file |
-| Setting up or auditing lint/format/pre-commit tooling | `patterns/tooling.md` + the language file(s); for Rust also `languages/rust-tooling.md` |
+| Setting up or auditing lint/format/pre-commit tooling | `patterns/tooling.md` + the language file(s); for Rust also `languages/rust-tooling.md`, for TypeScript also `languages/typescript-reference.md` |
 | Choosing a JavaScript package manager, adding or upgrading a dependency, or writing an install step | `patterns/tooling.md` + the manager's row in `patterns/tool-status.md` |
 
 `comments.md` goes with every row that writes code or config; no row replaces
@@ -87,8 +89,9 @@ When several rows match, load the union of the matching rows; a more specific
 row replaces the general one it extends. Do not load all files at
 once; each language file is self-contained on top of `principles.md` and
 `comments.md`; Rust's lint and format configuration is in
-`languages/rust-tooling.md`. See `templates/CLAUDE.md.example` for how a
-project should reference this repo.
+`languages/rust-tooling.md`, and TypeScript's examples, sources and lint
+configuration are in `languages/typescript-reference.md`. See
+`templates/CLAUDE.md.example` for how a project should reference this repo.
 
 **Auto-loading in Claude Code.** The owner's dotfiles mirror this whole repo
 at `~/.claude/coding-guidelines/`: the Mac links it to a checkout, cloud
@@ -142,7 +145,7 @@ modelling, error handling, and testing; frontend files cover component
 boundaries, state management, data fetching, and context/global state. Every
 guide ends with the anti-patterns AI agents most often produce in that stack,
 except the on-demand reference files (`languages/rust-tooling.md`,
-`patterns/tool-status.md`).
+`languages/typescript-reference.md`, `patterns/tool-status.md`).
 
 ## Philosophy (summary; rules live in `principles.md`)
 
@@ -166,6 +169,7 @@ languages/go.md          Go
 languages/rust.md        Rust (2024 edition)
 languages/rust-tooling.md  Rust lint/format/supply-chain configuration (read when a guide points at it)
 languages/typescript.md  TypeScript (strict, ESM)
+languages/typescript-reference.md  TypeScript examples, reasons, sources and lint-config background (read when a guide points at it)
 frontend/common.md       rules shared by all frontend guides
 frontend/react.md        React 19+ (Compiler assumed)
 frontend/svelte.md       Svelte 5 (runes)

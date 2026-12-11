@@ -112,7 +112,8 @@ Before writing or reviewing code, read:
 
 For DB, HTTP, or codegen work, additionally load the matching
 ~/engineer/coding-guidelines/patterns/ file (persistence / http / codegen /
-tooling).
+tooling). For tooling or config work, or when setting up or auditing the
+project, also read ~/engineer/coding-guidelines/languages/typescript-reference.md.
 
 Rules there are normative (MUST/SHOULD/NEVER). A choice recorded under
 "Stack choices and reasons" below (or in the project README) replaces the
@@ -175,4 +176,6 @@ header) the config template(s) for the project's stack:
 `tsconfig.json.example`, plus `oxlintrc.react.json.example` for React,
 `oxlintrc.solid.json.example` for Solid, or `eslint.svelte.config.example`
 for Svelte. For Rust, read `languages/rust-tooling.md` first: it explains the
-settings in those templates.
+settings in those templates. For TypeScript, read
+`languages/typescript-reference.md` first: it has the reasons for the
+compiler, oxlint and oxfmt settings in those templates.
