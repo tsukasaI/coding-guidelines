@@ -4,7 +4,7 @@
 # no duplicates or flattened-name collisions (`/` -> `-`), and the listed set
 # equals the tracked `*.md` files whose frontmatter has a `paths:` key, and no
 # listed guide is over max_bytes (it is auto-loaded into the agent's context).
-# Prints each problem and exits 1. Needs bash, git, grep, awk, sort, tr, wc.
+# Prints each problem and exits 1.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
