@@ -184,7 +184,7 @@ patterns/tool-status.md  dated tool-status facts and package-manager setting nam
 templates/CLAUDE.md.example  how a project references this repo
 install/autoload.txt     guides linked into ~/.claude/rules/coding-guidelines/ (auto-load)
 scripts/check-enforced-tags.sh  checks (enforced: ...) tags name real template rules
-scripts/check-install-lists.sh  checks install/autoload.txt matches the guides with paths: frontmatter and each listed guide is at most 24,000 bytes
+scripts/check-install-lists.sh  checks install/autoload.txt matches the guides with paths: frontmatter and each listed guide is within the byte cap
 templates/golangci.yaml.example  Go lint config
 templates/cargo-lints.toml.example, clippy.toml.example, rustfmt.toml.example, deny.toml.example
                          Rust lint, format and dependency config

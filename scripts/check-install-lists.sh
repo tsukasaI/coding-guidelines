@@ -78,7 +78,7 @@ while IFS= read -r f; do
 done < <(comm -23 <(printf '%s\n' "$listed") <(printf '%s\n' "$expected"))
 
 if ((problems > 0)); then
-  echo "${problems} problem(s) in $list" >&2
+  echo "${problems} problem(s) found checking $list" >&2
   exit 1
 fi
 echo "OK: ${#entries[@]} entries in $list match the guides with paths: frontmatter, each within ${max_bytes} bytes"

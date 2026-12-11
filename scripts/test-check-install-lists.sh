@@ -71,6 +71,12 @@ expect_fail() {
 pad_guide() {
   local guide="$fixture/comments.md" size
   size=$(($(wc -c <"$guide")))
+  # Not left to `head`: GNU head reads a negative count as "all but the last
+  # N", which never ends on /dev/zero.
+  if ((size > $1)); then
+    echo "cannot pad comments.md to $1 bytes: it is already $size" >&2
+    exit 1
+  fi
   head -c "$(($1 - size))" /dev/zero | tr '\0' 'x' >>"$guide"
 }
 
