@@ -2,7 +2,6 @@
 # Check that every rule/job named in an `(enforced: ...)` tag in
 # languages/*.md, frontend/*.md, patterns/*.md and principles.md exists in
 # some templates/*.example file. Prints the missing ones and exits 1.
-# Needs bash, grep, perl, tr.
 #
 # Names are matched literally: they are identifier-shaped, so `.` is the only
 # regex metacharacter, and it is escaped. templates/CLAUDE.md.example is prose

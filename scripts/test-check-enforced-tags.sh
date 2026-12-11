@@ -3,7 +3,6 @@
 # templates to a temp dir, break one enforced rule at a time, and expect the
 # copied checker to exit 1 with "missing: <name>". The unmodified copy must
 # exit 0, otherwise the failing cases prove nothing.
-# Needs bash, perl, cp, mktemp, diff, grep, sed.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
