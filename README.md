@@ -77,7 +77,7 @@ Overriding covers only which product, never whether a rule applies.
 | DB access / schema change | `principles.md`, the language file, `patterns/persistence.md` |
 | HTTP endpoint or API client | `principles.md`, the language file, `patterns/http.md` |
 | Setting up OpenAPI/SQL codegen | `patterns/codegen.md` + the language file |
-| Setting up or auditing lint/format/pre-commit tooling | `patterns/tooling.md` + the language file(s) |
+| Setting up or auditing lint/format/pre-commit tooling | `patterns/tooling.md` + the language file(s); for Rust also `languages/rust-tooling.md` |
 | Choosing a JavaScript package manager, adding or upgrading a dependency, or writing an install step | `patterns/tooling.md` + the manager's row in `patterns/tool-status.md` |
 
 `comments.md` goes with every row that writes code or config; no row replaces
@@ -86,8 +86,9 @@ it.
 When several rows match, load the union of the matching rows; a more specific
 row replaces the general one it extends. Do not load all files at
 once; each language file is self-contained on top of `principles.md` and
-`comments.md`. See `templates/CLAUDE.md.example` for how a project should
-reference this repo.
+`comments.md`; Rust's lint and format configuration is in
+`languages/rust-tooling.md`. See `templates/CLAUDE.md.example` for how a
+project should reference this repo.
 
 **Auto-loading in Claude Code.** The owner's dotfiles mirror this whole repo
 at `~/.claude/coding-guidelines/`: the Mac links it to a checkout, cloud
@@ -139,7 +140,9 @@ rule it qualifies:
 lookup references. Language files cover project layout, composition/DI, domain
 modelling, error handling, and testing; frontend files cover component
 boundaries, state management, data fetching, and context/global state. Every
-guide ends with the anti-patterns AI agents most often produce in that stack.
+guide ends with the anti-patterns AI agents most often produce in that stack,
+except the on-demand reference files (`languages/rust-tooling.md`,
+`patterns/tool-status.md`).
 
 ## Philosophy (summary; rules live in `principles.md`)
 
@@ -161,6 +164,7 @@ principles.md            language-agnostic core (read first)
 comments.md              comment policy (why-not only, doc-comment rules)
 languages/go.md          Go
 languages/rust.md        Rust (2024 edition)
+languages/rust-tooling.md  Rust lint/format/supply-chain configuration (read when a guide points at it)
 languages/typescript.md  TypeScript (strict, ESM)
 frontend/common.md       rules shared by all frontend guides
 frontend/react.md        React 19+ (Compiler assumed)
