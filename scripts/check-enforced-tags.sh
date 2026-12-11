@@ -14,8 +14,7 @@
 #
 # A rule whose template entry switches it off counts as absent: oxlint/eslint
 # `"plugin/rule": "off"` (also `0`, `"allow"`, `["off", ...]`) and cargo
-# `clippy_lint = "allow"` / `{ level = "allow", ... }`. Known limitation: an
-# array value whose "off" sits on a later line is not recognised.
+# `clippy_lint = "allow"` / `{ level = "allow", ... }`.
 #
 # Tag formats handled (tags may span lines and contain nested parentheses):
 #   (enforced: `typescript/no-explicit-any` in `templates/...`)
@@ -70,7 +69,7 @@ done
 strip_comments() {
   perl -pe '$_ .= "\n" if eof && !/\n\z/; s{^\s*(?:\#|//).*$}{}; s{(?<=\s)(?:\#|//).*$}{}' "$@"
 }
-TEMPLATES=$(strip_comments "${TEMPLATE_FILES[@]}")
+TEMPLATES=$(strip_comments "${TEMPLATE_FILES[@]}" | perl -0777 -pe 's/\[\s*\n\s*/[ /g')
 LEFTHOOK_TEMPLATE=$(strip_comments templates/lefthook.yaml.example)
 
 in_templates() { grep -qE -- "$1" <<<"$TEMPLATES"; }
