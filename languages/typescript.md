@@ -206,7 +206,8 @@ sources.
 - Per principles.md "Testing policy": test through each feature's public
   surface; needing `vi.spyOn` on internals means the seam is missing. A
   feature's own tests follow the same rule and NEVER import its `internal/`
-  modules. No lint rule catches that; it is left to code review.
+  modules. Lint does not catch that in a test next to the feature's code; it
+  is left to code review.
 - Fakes are hand-written in-memory ports (e.g. an in-memory `OrderRepo`), not
   auto-mock frameworks.
 - Schema round-trips make good table tests: valid inputs parse, invalid inputs
