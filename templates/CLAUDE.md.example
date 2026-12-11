@@ -174,4 +174,5 @@ header) the config template(s) for the project's stack:
 `rustfmt.toml.example` + `deny.toml.example`; `oxlintrc.json.example` + `oxfmtrc.json.example` +
 `tsconfig.json.example`, plus `oxlintrc.react.json.example` for React,
 `oxlintrc.solid.json.example` for Solid, or `eslint.svelte.config.example`
-for Svelte.
+for Svelte. For Rust, read `languages/rust-tooling.md` first: it explains the
+settings in those templates.
