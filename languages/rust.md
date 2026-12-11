@@ -401,12 +401,13 @@ are house rules.
   `println!`/`eprintln!`: log instead, or in a CLI send user-facing output
   through one output module that carries
   `#[expect(clippy::print_stdout, reason = "...")]`, plus one for
-  `clippy::print_stderr` only if it also writes to stderr. Non-test helpers in
-  `tests/`, and `examples/` and `benches/`, are not exempt. An `expect()` on a
-  provable invariant (see Error handling) carries
-  `#[expect(clippy::expect_used, reason = "...")]`, except in a `const` or
-  `static` initializer or a `const { .. }` block: the lint does not fire
-  there, so the attribute itself would warn. It does fire in a `const fn`.
+  `clippy::print_stderr` only if it also calls `eprintln!`/`eprint!`. Non-test
+  helpers in `tests/`, and `examples/` and `benches/`, are not exempt. An
+  `expect()` on a provable invariant (see Error handling) carries
+  `#[expect(clippy::expect_used, reason = "...")]`, except directly in a
+  `const` or `static` initializer or a `const { .. }` block: the lint does not
+  fire there, so the attribute itself would warn. It does fire in a `const fn`
+  and in a closure inside an initializer (`LazyLock::new(|| ..)`).
 - `todo!` and `unimplemented!` are rejected everywhere, tests included.
 - Don't repeat the module name in a public item: `order::Service`, not
   `order::OrderService` (enforced: `clippy::module_name_repetitions`). An item

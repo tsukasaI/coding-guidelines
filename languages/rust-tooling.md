@@ -40,8 +40,8 @@ before changing `[lints]` in `Cargo.toml`, `clippy.toml`, `rustfmt.toml` or
   service code logs instead of printing; a CLI binary's user-facing output
   goes through one output module with `#[expect(clippy::print_stdout, reason
   = "...")]` there, plus one for `clippy::print_stderr` only if the module
-  also writes to stderr: an `#[expect]` for a lint that never fires is itself
-  a warning), `wildcard_imports`, `indexing_slicing`
+  also calls `eprintln!`/`eprint!`: an `#[expect]` for a lint that never fires
+  is itself a warning), `wildcard_imports`, `indexing_slicing`
   (`v[i]` panics on out-of-bounds; prefer `.get()`), and
   `allow_attributes`/`allow_attributes_without_reason` (forces
   `#[expect(lint, reason = "...")]` over a bare `#[allow(lint)]`, so every
