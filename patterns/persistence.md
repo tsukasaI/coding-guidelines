@@ -23,12 +23,17 @@ truth; typed access code is generated from them (`patterns/codegen.md`).
   through the domain constructor and can fail (a corrupt row is a boundary
   error, not a panic).
   - A list/display read MAY skip a row whose stored JSON fails to parse, so
-    one corrupt row does not break the whole view; the skipped row MUST be
-    logged with the row's key. A read whose aggregate is presented or used
-    as a correct total, or whose result feeds a decision or a write, MUST
-    fail instead of skipping. NEVER substitute a default for an unparseable
-    stored value, on any path: the default would pass for real data. A write
-    path MUST NOT be built on the result of a row-skipping read.
+    one corrupt row does not break the whole view. Such a read MUST be a
+    dedicated read-model port whose name or contract says it may omit rows.
+    The skipped row MUST be logged with its key and the parse error, NEVER
+    the stored value. An error message can quote that value (V8's
+    `JSON.parse` does), so log the error's kind, not its raw message, unless
+    the parser is known not to quote its input. A read whose aggregate is
+    presented or used as a correct total, or whose result feeds a decision
+    or a write, MUST fail instead of skipping. NEVER substitute a default
+    for an unparseable stored value, on any path: the default would pass for
+    real data. A write path MUST NOT be built on the result of a
+    row-skipping read.
 - Read models MAY bypass the domain: a report/list view gets its own small
   read port returning purpose-built DTOs. Do not reconstruct aggregates just
   to flatten them again.
