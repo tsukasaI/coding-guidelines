@@ -145,12 +145,14 @@ sources.
     stays required. A Fastify route whose JSON schema validates the request
     needs no extra schema; an `openapi-fetch` response from a third party
     does, because its generated type only states what the wire promised.
-  - Exception, only where the module must stay dependency-free (e.g. a pure
+  - Exception, only where the package must stay dependency-free (e.g. a pure
     core meant to be portable): a hand-written parser MAY replace the schema
-    library. "Dependency-free" is a checkable fact: the package's runtime
-    `dependencies` in `package.json` are empty AND that policy is recorded
-    in the project's CLAUDE.md or README. A project that merely has not
-    installed a schema library does not qualify. Conditions, all of them:
+    library. "Dependency-free" is a checkable fact, all of: non-test source
+    imports no third-party package; `dependencies`, `peerDependencies` and
+    `optionalDependencies` in `package.json` are empty or absent; nothing
+    from `devDependencies` is bundled into the output; and the policy is
+    recorded in the project's CLAUDE.md or README. A project that merely has
+    not installed a schema library does not qualify. Conditions, all of them:
     exactly one parser per boundary; its input is typed `unknown`; it
     returns a `Result` with typed errors and never throws; it uses no `as`
     casts; it drops unknown keys; and table tests cover it, malformed input
