@@ -76,18 +76,19 @@
     "oxc/no-barrel-file": "error",
 
     // enforced, partial: typescript.md "deep imports into another
-    // feature's internals are forbidden". This only catches imports that
-    // cross an `internal/` directory boundary at any depth; it has no
-    // notion of "feature" on its own, put non-public modules under
-    // `<feature>/internal/` for this to have something to match. Not without
-    // `!./internal/**`: oxlint then also rejects a feature's own top module
-    // importing `./internal/*`.
+    // feature's internals are forbidden". The rule matches paths and has no
+    // notion of "feature", so put non-public modules under
+    // `<feature>/internal/`. A feature's own `./internal/*` and
+    // `../internal/*` pass; `../../internal/*` is still rejected. Not
+    // `**/internal/**` with a `!./internal/**` exclusion: oxlint applies an
+    // exclusion to every group in the rule, so it would also lift the bans in
+    // the override example below.
     "eslint/no-restricted-imports": [
       "error",
       {
         "patterns": [
           {
-            "group": ["**/internal/**", "!./internal/**"],
+            "group": ["*/*/**/internal/**", "[!.]*/internal/**"],
             "message": "deep import into another feature's internals; use its public surface"
           }
         ]
@@ -114,7 +115,7 @@
   //           ],
   //           "patterns": [
   //             {
-  //               "group": ["**/internal/**", "!./internal/**"],
+  //               "group": ["*/*/**/internal/**", "[!.]*/internal/**"],
   //               "message": "deep import into another feature's internals; use its public surface"
   //             },
   //             {
