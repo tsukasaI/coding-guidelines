@@ -31,7 +31,9 @@ unimplemented = "warn"
 module_name_repetitions = "warn"
 # print_stdout / print_stderr: restriction, library and service code should
 # log, not print. A CLI binary's user-facing output goes through one output
-# module with `#[expect(clippy::print_stdout, reason = "...")]` there.
+# module with `#[expect(clippy::print_stdout, reason = "...")]` there, plus a
+# second `#[expect(clippy::print_stderr, reason = "...")]` only if that module
+# calls `eprintln!`/`eprint!`.
 print_stdout = "warn"
 print_stderr = "warn"
 # wildcard_imports: pedantic, `use foo::*` hides where a name came from.

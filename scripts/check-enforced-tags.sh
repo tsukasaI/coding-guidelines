@@ -35,11 +35,7 @@ cd "$(dirname "$0")/.."
 # `*`, regexes, expressions, anything containing spaces) are skipped
 # automatically by the shape check below.
 SKIP_TOKENS=(
-  'never'           # the TS type, named in prose (exhaustiveness check)
   'files:'          # YAML key of the depguard rule, not a rule name
-  'internal/'       # directory convention for no-restricted-imports
-  'import/no-cycle' # deliberately absent: needs the import plugin, which
-                    # stays on oxlint's JS-plugin layer (tool-status.md)
 )
 
 # Skip template paths named inside a tag (`templates/...`, `*.example`).
