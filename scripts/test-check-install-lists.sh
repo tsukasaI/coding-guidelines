@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Fixture test for scripts/check-install-lists.sh: copy the repo's tracked
 # files to a temp git repo, break install/autoload.txt one way at a time, and
-# expect the copied checker to exit 1. A listed guide padded to exactly the
-# byte cap must pass and one byte more must fail. The unmodified copy must
-# exit 0, otherwise the failing cases prove nothing.
+# expect the copied checker to exit 1 with that case's message. A listed guide
+# padded to exactly the byte cap must pass and one byte more must fail. The
+# unmodified copy must exit 0, otherwise the failing cases prove nothing.
 set -euo pipefail
 
 # Not inherited: under a git hook these point at the outer repo, so the
