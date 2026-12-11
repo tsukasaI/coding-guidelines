@@ -177,5 +177,6 @@ header) the config template(s) for the project's stack:
 `oxlintrc.solid.json.example` for Solid, or `eslint.svelte.config.example`
 for Svelte. For Rust, read `languages/rust-tooling.md` first: it explains the
 settings in those templates. For TypeScript, read
-`languages/typescript-reference.md` first: it has the reasons for the
-compiler, oxlint and oxfmt settings in those templates.
+`languages/typescript-reference.md` first: it has the lint-configuration rules
+and the background for the main compiler and oxlint settings. The templates'
+own comments cover the rest.

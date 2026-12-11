@@ -72,8 +72,8 @@ sources.
   that doesn't follow the `internal/` convention isn't covered.
 - NEVER add barrel files that re-export the world. Export from the feature
   root only what other features need. (enforced: `oxc/no-barrel-file`.)
-  Import-cycle detection needs `import/no-cycle` behind oxlint's JS-plugin
-  layer; see Tooling in `languages/typescript-reference.md`.
+  It does not detect import cycles
+  (`languages/typescript-reference.md` "Tooling").
 
 ## Composition and dependency injection
 
@@ -84,8 +84,9 @@ sources.
   (on Workers, the exported `fetch` handler).
   TypeScript-specific bans: decorator injection, module-level singletons that
   construct their own dependencies on import, and import-time side effects.
-- Ports are TypeScript interfaces (or object types). Port methods return
-  `Promise<Result<T, E>>`, where `E` is the port's error union.
+- Ports are TypeScript interfaces (or object types). A port method that can
+  fail returns `Promise<Result<T, E>>`, where `E` is the port's error union;
+  one that cannot (clock, randomness) returns the plain value.
 - Config is parsed once at the entry file into a typed object; `process.env`
   MUST NOT appear in application source outside it; tool config files
   (`vite.config.ts`, `playwright.config.ts`) and test setup are not
@@ -95,9 +96,10 @@ sources.
 
 ## Domain modelling
 
-- Model closed variants as discriminated unions whose tag field is `kind`,
-  and switch on it; get exhaustiveness by assigning the leftover to a `never`
-  const in the `default` branch and throwing an error that names it.
+- Model closed variants as discriminated unions and switch on the tag, named
+  `kind` (`Result` uses `ok`; a wire type keeps the wire's field); get
+  exhaustiveness by assigning the leftover to a `never` const in the
+  `default` branch and throwing an error that names it.
   (enforced: `typescript/switch-exhaustiveness-check`, type-aware.) It
   catches a missing case even before the `never` assignment would.
 - Brand IDs and domain primitives so structurally-identical strings can't be
@@ -163,10 +165,10 @@ sources.
   into the boundary's error value, keeping expected failures as values. A
   throwing `.parse` is reserved for startup config, where invalid input is a
   deploy bug, not an expected failure.
-- A schema for a branded field calls the brand's one constructor in
-  `.transform`, not `.refine(guard)`; on failure it does
+- A schema for a branded field calls the brand's one constructor. In zod 4
+  that is `.transform`, not `.refine(guard)`; on failure it does
   `ctx.issues.push({ code: "custom", message, input })` and then
-  `return z.NEVER`. A non-empty array of a schema `Line` is
+  `return z.NEVER`. A non-empty array of a zod schema `Line` is
   `z.tuple([Line], Line)`, not `.nonempty()`.
 - Validate at the boundary only; internal functions trust their typed inputs
   (see principles.md "Parse, don't validate").
@@ -196,8 +198,8 @@ sources.
 
 - Per principles.md "Testing policy": test through each feature's public
   surface; needing `vi.spyOn` on internals means the seam is missing.
-- Fakes are hand-written in-memory ports (`OrderRepo`), not auto-mock
-  frameworks.
+- Fakes are hand-written in-memory ports (e.g. an in-memory `OrderRepo`), not
+  auto-mock frameworks.
 - Schema round-trips make good table tests: valid inputs parse, invalid inputs
   produce the expected issues, checked by their machine-readable fields (zod:
   `code` and `path`), not by message text. A brand's error kinds are tested

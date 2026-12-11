@@ -182,9 +182,10 @@ that consumes the TypeScript programmatic API; every other TypeScript project
 uses TS 7.
 
 Tools that consume the TypeScript programmatic API (`typescript-eslint`,
-`svelte-check`, Svelte/Vue/Astro/MDX integrations, language-service plugins)
-need TS 6.x until 7.1 ships a stable API. Svelte projects depend on that API
-through ESLint (`templates/eslint.svelte.config.example`) and therefore MUST
+`svelte-check`, Svelte/Vue/Astro/MDX integrations, Angular template checking,
+webpack loaders, language-service plugins) need TS 6.x until 7.1 ships a
+stable API. Svelte projects depend on that API through ESLint
+(`templates/eslint.svelte.config.example`) and therefore MUST
 stay on TS 6.x until then; React, Solid and backend TypeScript projects lint
 with oxlint + tsgolint and use TS 7. Solid has no ESLint step:
 `eslint-plugin-solid` runs through oxlint's `jsPlugins`

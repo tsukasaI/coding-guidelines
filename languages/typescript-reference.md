@@ -30,10 +30,9 @@ Choosing Compiler Options
 ## Tooling
 
 - `oxlint` + `oxfmt` are Rust-based, with native React and React Hooks rules
-  (no gap for plain TS/React). Format and lint both fail the pre-commit hook
-  on any warning, not only errors (`patterns/tooling.md`). The one exception
-  is oxfmt write mode, under the conditions in `patterns/tooling.md`
-  "Maximal strictness stance".
+  (no gap for plain TS/React). The one exception to the guide's
+  fail-on-any-warning rule is oxfmt write mode, under the conditions in
+  `patterns/tooling.md` "Maximal strictness stance".
 - Type-aware linting runs through `tsgolint`, which works with the TS7
   baseline without the 6.x carve-out. The oxlint-vs-`typescript-eslint`
   rationale, the plugin-layer caveat, and Biome's fallback role are in
