@@ -28,6 +28,8 @@ sources.
   runs directly (services and libraries), `module: "esnext"` +
   `moduleResolution: "bundler"` for bundled code and frontends (Vite,
   SvelteKit, Bun, tsx). NEVER use `bundler` for code Node runs directly.
+- Under `nodenext`, relative imports MUST carry the emitted extension:
+  `./order.js`, not `./order` or `./order.ts`.
 - Enable beyond `strict`: `noUncheckedIndexedAccess`,
   `exactOptionalPropertyTypes`, `verbatimModuleSyntax`, `noImplicitOverride`.
 - Options removed in TS 7 (`baseUrl`, `target: es5`, `moduleResolution: node10`,
@@ -64,6 +66,9 @@ sources.
   (`src/types/`, `src/interfaces/`, `src/utils/`). Types live next to the
   functions that use them. (enforced: `ts-layout-ban` job in
   `templates/lefthook.yaml.example`)
+- A helper that several features share gets its own top-level module named
+  for the concept (`src/result.ts`, `src/brand.ts`). NEVER collect such
+  helpers in `src/types/` or `src/utils/`.
 - Each feature exposes a deliberate public surface via its top module; deep
   imports into another feature's internals MUST NOT be used. Put non-public
   modules under `<feature>/internal/` (`src/order/internal/*`).
@@ -199,7 +204,9 @@ sources.
 ## Testing
 
 - Per principles.md "Testing policy": test through each feature's public
-  surface; needing `vi.spyOn` on internals means the seam is missing.
+  surface; needing `vi.spyOn` on internals means the seam is missing. A
+  feature's own tests follow the same rule and NEVER import its `internal/`
+  modules. No lint rule catches that; it is left to code review.
 - Fakes are hand-written in-memory ports (e.g. an in-memory `OrderRepo`), not
   auto-mock frameworks.
 - Schema round-trips make good table tests: valid inputs parse, invalid inputs
