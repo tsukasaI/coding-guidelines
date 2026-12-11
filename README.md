@@ -86,8 +86,9 @@ it.
 When several rows match, load the union of the matching rows; a more specific
 row replaces the general one it extends. Do not load all files at
 once; each language file is self-contained on top of `principles.md` and
-`comments.md`. See `templates/CLAUDE.md.example` for how a project should
-reference this repo.
+`comments.md`; Rust's lint and format configuration is in
+`languages/rust-tooling.md`. See `templates/CLAUDE.md.example` for how a
+project should reference this repo.
 
 **Auto-loading in Claude Code.** The owner's dotfiles mirror this whole repo
 at `~/.claude/coding-guidelines/`: the Mac links it to a checkout, cloud
@@ -139,7 +140,9 @@ rule it qualifies:
 lookup references. Language files cover project layout, composition/DI, domain
 modelling, error handling, and testing; frontend files cover component
 boundaries, state management, data fetching, and context/global state. Every
-guide ends with the anti-patterns AI agents most often produce in that stack.
+guide ends with the anti-patterns AI agents most often produce in that stack,
+except the on-demand reference files (`languages/rust-tooling.md`,
+`patterns/tool-status.md`).
 
 ## Philosophy (summary; rules live in `principles.md`)
 

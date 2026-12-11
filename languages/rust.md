@@ -391,16 +391,26 @@ are house rules.
   up or auditing a project.
 - `#[rustfmt::skip]` only for deliberate manual alignment (tables,
   matrices) or generated code, NEVER for personal style.
-- Suppress a lint with `#[expect(lint, reason = "...")]`, never a bare
-  `#[allow(lint)]`.
+- Suppress a lint with `#[expect(lint, reason = "...")]`, never
+  `#[allow(lint)]`, even with a reason.
 - `unsafe_code` is `forbid` unless the project has a documented,
   narrowly-scoped exception; that exception sets the crate-wide lint to
   `deny`, since `forbid` cannot be overridden locally.
-- Outside tests, the lints also reject `v[i]` indexing (prefer `.get()`),
-  `dbg!`, and `println!`/`eprintln!`: log instead, or in a CLI send
-  user-facing output through one output module. `todo!` and `unimplemented!`
-  are rejected everywhere, tests included. Write `Arc::clone(&x)`, not
-  `x.clone()`, for shared pointers.
+- Outside `#[cfg(test)]` code and `#[test]` functions, the lints also reject
+  `unwrap()`, `expect()`, `v[i]` indexing (prefer `.get()`), `dbg!`, and
+  `println!`/`eprintln!`: log instead, or in a CLI send user-facing output
+  through one output module that carries
+  `#[expect(clippy::print_stdout, reason = "...")]`. Non-test helpers in
+  `tests/`, and `examples/` and `benches/`, are not exempt. An `expect()` on a
+  provable invariant (see Error handling) carries
+  `#[expect(clippy::expect_used, reason = "...")]`.
+- `todo!` and `unimplemented!` are rejected everywhere, tests included.
+- Don't repeat the module name in a public item: `order::Service`, not
+  `order::OrderService` (enforced: `clippy::module_name_repetitions`). An item
+  named exactly after its module (`order_book::OrderBook`) is fine.
+- Write `Arc::clone(&x)`, not `x.clone()`, for shared pointers.
+- A new dependency must pass `cargo deny check` and `cargo audit`, which run
+  in CI or a `pre-push` job, not in the pre-commit hook.
 
 ## Anti-patterns AI agents produce in Rust
 
