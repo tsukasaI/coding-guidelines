@@ -79,13 +79,15 @@
     // feature's internals are forbidden". This only catches imports that
     // cross an `internal/` directory boundary at any depth; it has no
     // notion of "feature" on its own, put non-public modules under
-    // `<feature>/internal/` for this to have something to match.
+    // `<feature>/internal/` for this to have something to match. Not without
+    // `!./internal/**`: oxlint then also rejects a feature's own top module
+    // importing `./internal/*`.
     "eslint/no-restricted-imports": [
       "error",
       {
         "patterns": [
           {
-            "group": ["**/internal/**"],
+            "group": ["**/internal/**", "!./internal/**"],
             "message": "deep import into another feature's internals; use its public surface"
           }
         ]
@@ -102,7 +104,7 @@
   //     "files": ["src/domain/**"],
   //     "rules": {
   //       // An override's `no-restricted-imports` replaces the base rule's
-  //       // options, it does not merge with them. The base `**/internal/**`
+  //       // options, it does not merge with them. The base `internal`
   //       // group is therefore repeated below on purpose.
   //       "eslint/no-restricted-imports": [
   //         "error",
@@ -112,7 +114,7 @@
   //           ],
   //           "patterns": [
   //             {
-  //               "group": ["**/internal/**"],
+  //               "group": ["**/internal/**", "!./internal/**"],
   //               "message": "deep import into another feature's internals; use its public surface"
   //             },
   //             {
